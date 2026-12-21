@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7sEuUzAnJwCtgI2jmcrL7CYEVwJ/KQkkiHe/MzgpQAo='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="description" content="Try a fictional GenAI registry entry, prepare a draft and preview patient and clinician disclosures in English and Traditional Chinese."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M5 11L20 20L35 11V27L20 36L5 27Z M20 20V36' fill='none' stroke='%233e5470' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M11 6L20 11L28 7L19 2Z' fill='%23c0413a'/%3E%3C/svg%3E"><title>Responsible AI · GenAI registry preview</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y2VnDXmoxCBXY0h0j/JBVXW0BJlRoO4mBxUoEuCc0Bo='; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="description" content="Try a fictional GenAI registry entry, prepare a draft and preview patient and clinician disclosures in English and Traditional Chinese."><title>Responsible GenAI · Registry preview</title><style>*{box-sizing:border-box}
 :root{--text:#152c32;--sub:#536871;--light:#ebf1f1;--teal:#3e5470;--deep:#2b3b50;--line:#dfe7e7;--sea:#e9f6f3;--hint:#65767d;--radius:17px}
 html{background:#f7f9f9;color:var(--text);font:16px/1.50 var(--type);-webkit-font-smoothing:antialiased}
 body,h1,h2,h3,h4,p,dl,dd{margin:0}
@@ -143,15 +143,12 @@ html[data-theme]{
  --navInk:var(--text);--navDim:#4d5c6e;--navMark:#304967;--navBg:#fff;
  --heroFill:#e6ebf1;--heroBorder:#d7dfe9;--heroInk:#25374f;--heroDim:#425773;--heroLink:#2b4667;--rule:#b4c1d1;
  --art1:#304b6b;--art2:#6b84a0;--weft:#8ca1b9;--artOpacity:.83;
- --mark1:#3e5470;--mark2:#25374f;--mark3:#c0413a;
+ --mark1:#43617e;--mark2:#263b57;--mark3:#bf423b;
  --bg:#f7f8fa;background:var(--bg)
 }
 html[data-theme] body{background:var(--bg)}
 [data-theme] header{background:var(--navBg)}
 [data-theme] .brand,[data-theme] .lang,[data-theme] .square{color:var(--navInk)}
-[data-theme] .brand svg path:nth-child(1){stroke:var(--mark1)}
-[data-theme] .brand svg path:nth-child(2){stroke:var(--mark2)}
-[data-theme] .brand svg path:nth-child(3){fill:var(--mark3)}
 [data-theme] .tools span{background:var(--navDim);opacity:.32}
 [data-theme] nav button{color:var(--navDim)}
 [data-theme] nav button.current,[data-theme] nav button:hover{color:var(--navMark)}
@@ -355,6 +352,9 @@ aside{align-content:start}
  .chapter .symbol svg{width:17px}.sheetbody .mono{font-size:14px}
  .modalFoot .btn svg{display:none}
 }
+@media(max-width:340px){
+ .brand{font-size:16px;gap:5px}.tools{gap:7px}
+}
 @media print{
  @page{margin:15mm}
  header,footer,#toast,.packetfoot,.modalFoot,.modalHead,dialog[open],body.printing #app{display:none!important}
@@ -421,7 +421,34 @@ const pill=(txt,c='neutral')=>'<span class="tag '+c+'"><i></i>'+txt+'</span>';
 let toastId;
 function toast(m){$('#toast').textContent=m;$('#toast').classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
 function segment(items,act,sel){return '<div class="segment">'+items.map(([k,v,ic])=>button(act+'-'+k,v,sel===k?'selected':'',ic||'','', 'aria-pressed="'+(sel===k)+'"')).join('')+'</div>'}
-const logo='<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"><path d="M19.8 34.6 8.4 28A6.8 6.8 0 0 1 5 22.1V9.9l10.6 6.2a8.2 8.2 0 0 1 4.2 7.2Z" stroke="#008881"/><path d="M20 34.6V20.3c0-3.5 1.5-5.8 4.1-7.4L35 6.6v14.5a7.5 7.5 0 0 1-3.8 6.5Z" stroke="#0b484c"/><path d="m10.7 6 8.9 5.1 6.7-3.9L17.5 2Z" fill="#21b9a2"/></g></svg>';
+// R and G form the face, A the wings and I the red tip. The resting pose also works without motion.
+function owlRight(tuft){
+ return 'M900 327 C906 218 1043 270 1135 '+(192-tuft)+' Q1133 250 1099 282 Q1110 292 1116 307 L1045 310 Q1026 278 988 294 Q952 311 954 353 C954 415 1025 440 1057 376 L1048 376 L1048 340 L1123 336 C1156 558 1042 638 933 696 C1029 596 1064 534 1067 433 C989 497 890 428 900 327Z';
+}
+function owlLeft(tuft){
+ return 'M670 '+(192+tuft)+' C761 264 907 214 906 347 C906 416 849 443 798 440 Q761 439 738 419 C741 541 779 610 864 696 C742 640 628 530 704 283 Q667 252 670 '+(192+tuft)+' Z M752 284 L744 339 C737 424 854 425 854 345 Q854 292 795 287 Z';
+}
+function owlEye(blink){
+ const r=29,h=r*(1-blink)+3.9*blink,bend=10.5*blink;
+ return ['M',-r,0,'C',-r,-h*.55,-r*.55,bend-h,0,bend-h,
+  'C',r*.55,bend-h,r,-h*.55,r,0,'C',r,h*.55,r*.55,h+bend,0,h+bend,
+  'C',-r*.55,h+bend,-r,h*.55,-r,0,'Z'].join(' ');
+}
+const logo='<svg class="rgai-owl" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="596 147 612 612" fill="var(--mark2,#263b57)" fill-rule="evenodd" aria-hidden="true">'+
+ '<g><path fill="var(--mark1,#43617e)" d="M869 469 L946 469 L1035 627 L976 645 L939 578 H859 L826 650 L765 616 Z M904 498 L878 545 H928 Z"/>'+
+ '<path fill="var(--mark3,#bf423b)" d="M873 598 H923 V673 L898 729 L873 674 Z"/>'+
+ '<path class="owl-g" fill="var(--mark1,#43617e)" d="'+owlRight(0)+'"/>'+
+ '<path class="owl-r" d="'+owlLeft(0)+'"/>'+
+ '<path d="M740 409 L799 409 L850 482 L840 500 L801 500 Z"/>'+
+ '<path class="owl-left" transform="translate(803 350)" d="'+owlEye(0)+'"/>'+
+ '<path class="owl-right" transform="translate(1000 350)" d="'+owlEye(0)+'"/></g></svg>';
+// Reuse the same artwork for the browser tab without running a second animation.
+const tabIcon=document.createElement('link');
+tabIcon.rel='icon';
+tabIcon.type='image/svg+xml';
+tabIcon.sizes='any';
+tabIcon.href='data:image/svg+xml,'+encodeURIComponent(logo);
+document.head.append(tabIcon);
 const nav=()=>[['registry',tr('Registry','登錄平台')],['review',tr('Research overview','研究概覽')],['framework',tr('Operational framework','運作架構')],['sheets',tr('Disclosures','說明書')]];
 function artwork(){
  // Elliptical sections form the two connected lobes of a twisted ribbon.
@@ -515,10 +542,10 @@ const status=()=>pill(tr('Coming soon','即將推出'),'amber');
 const printBtn=()=>button('print',tr('Print','列印'),'btn','Printer');
 function render(){
  document.documentElement.lang=lang?'zh-Hant':'en';
- $('#top').innerHTML='<div class="wrap topbar">'+button('go-registry',logo+'Responsible AI','brand')+'<nav>'+nav().map(([k,v])=>button('go-'+k,'<span class="fullnav">'+v+'</span><span class="shortnav">'+(k==='framework'?tr('Framework','運作架構'):k==='review'?tr('Research','研究概覽'):k==='sheets'?tr('Disclosures','說明書'):v)+'</span>',k===page?'current':'','','',k===page?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+button('language',tr('繁體中文','English'),'plain lang','Globe')+'<span></span>'+button('help','','plain square','CircleQuestionMark','','aria-label="'+tr('About this preview','關於此次預覽')+'"')+'</div></div>';
+ $('#top').innerHTML='<div class="wrap topbar">'+button('go-registry',logo+'Responsible GenAI','brand')+'<nav>'+nav().map(([k,v])=>button('go-'+k,'<span class="fullnav">'+v+'</span><span class="shortnav">'+(k==='framework'?tr('Framework','運作架構'):k==='review'?tr('Research','研究概覽'):k==='sheets'?tr('Disclosures','說明書'):v)+'</span>',k===page?'current':'','','',k===page?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+button('language',tr('繁體中文','English'),'plain lang','Globe')+'<span></span>'+button('help','','plain square','CircleQuestionMark','','aria-label="'+tr('About this preview','關於此次預覽')+'"')+'</div></div>';
  $('#app').innerHTML='<div class="wrap main">'+(page==='registry'?home():page==='sheets'?sheets():learn())+'</div>';
  $('#footer').innerHTML='<div class="wrap bottom"><span>'+icon('LockKeyhole',15)+storage()+'</span><span>'+tr('Public demo','公開示範')+button('help',tr('About this preview','關於此次預覽'),'plain','','ArrowUpRight')+'</span></div>';
- document.title=$('main h1').textContent+tr(' · Responsible AI preview',' · 負責任 AI 公開預覽');
+ document.title=$('main h1').textContent+tr(' · Responsible GenAI preview',' · 負責任生成式 AI 公開預覽');
  registryMotion.bind();
 }
 function navigate(next){
@@ -665,18 +692,53 @@ function drawRibbon(root,phase){
   e.setAttribute('opacity',b.toFixed(4));
  }
 }
-function drawMark(root,phase){
- const [left,right,diamond]=root.querySelectorAll('path');
- const t=phase*4.8/(2*Math.PI);
- function pulse(delay,duration){
-  return Math.sin(Math.PI*Math.max(0,Math.min(1,(t-delay)/duration)))**2;
+// The approved loop spans 7.2 seconds on the shared clock, or 4.8 seconds at 1.5×.
+const owlKeys={
+ turn:[[0,0],[.65,0],[1.05,-4.6],[1.9,-4.6],[2.5,0],[3.5,0],[4.07,6.7],[4.75,6.7],[5.28,-.85],[5.62,0]],
+ look:[[0,0],[.45,0],[.69,-10],[1.99,-10],[2.21,0],[3.3,0],[3.56,9.6],[4.8,9.6],[5.04,0]],
+ level:[[0,0],[.45,0],[.7,-4],[1.99,-4],[2.21,0],[3.3,0],[3.56,3],[4.8,3],[5.04,0]],
+ blink:[[0,0],[1.93,0],[2.05,1],[2.12,1],[2.26,0],[5.76,0],[5.9,1],[5.97,1],[6.14,0]],
+ nod:[[0,0],[1.9,0],[2.08,4],[2.39,0],[5.68,0],[5.95,9],[6.23,-1.4],[6.5,0]],
+ tuft:[[0,0],[.6,0],[1.01,6],[1.32,0],[3.54,0],[3.89,-6],[4.24,0]]
+};
+function owlValue(t,keys){
+ for(let i=1;i<keys.length;i++){
+  const [end,to]=keys[i];
+  if(t>end)continue;
+  const [start,from]=keys[i-1];
+  if(from===to)return from;
+  return from+(to-from)*(1-Math.cos(Math.PI*(t-start)/(end-start)))/2;
  }
- [left,right].forEach((path,i)=>{
-  const p=pulse(.08*i,1.92);
-  path.setAttribute('transform','translate(20 34.6) matrix('+(1+.113*p)+' '+((i?1:-1)*.127*p)+' 0 1 0 0) translate(-20 -34.6)');
- });
- const d=pulse(.13,1.72);
- diamond.setAttribute('transform','translate('+(1.15*d)+' '+(-2.15*d)+') rotate('+(-6*d)+' 18.5 6.55)');
+ return keys[keys.length-1][1];
+}
+function bindOwl(root){
+ const head=root.querySelector('g'),g=root.querySelector('.owl-g'),r=root.querySelector('.owl-r');
+ const left=root.querySelector('.owl-left'),right=root.querySelector('.owl-right');
+ let lastTurn,lastNod,lastLook,lastLevel,lastBlink,lastTuft;
+ return elapsed=>{
+  const t=(elapsed%7200)/1000;
+  const turn=owlValue(t,owlKeys.turn),nod=owlValue(t,owlKeys.nod);
+  const look=owlValue(t,owlKeys.look),level=owlValue(t,owlKeys.level);
+  const blink=owlValue(t,owlKeys.blink),tuft=owlValue(t,owlKeys.tuft);
+  if(turn!==lastTurn||nod!==lastNod){
+   head.setAttribute('transform','translate(0 '+nod+') rotate('+turn+' 902 464)');
+   lastTurn=turn;lastNod=nod;
+  }
+  if(look!==lastLook||level!==lastLevel){
+   left.setAttribute('transform','translate('+(803+look)+' '+(350+level)+')');
+   right.setAttribute('transform','translate('+(1000+look*.92)+' '+(350+level)+')');
+   lastLook=look;lastLevel=level;
+  }
+  if(blink!==lastBlink){
+   const d=owlEye(blink);
+   left.setAttribute('d',d);right.setAttribute('d',d);
+   lastBlink=blink;
+  }
+  if(tuft!==lastTuft){
+   r.setAttribute('d',owlLeft(tuft));g.setAttribute('d',owlRight(tuft));
+   lastTuft=tuft;
+  }
+ };
 }
 // The two decorative SVGs share a 1.5× clock and reconnect whenever the app redraws.
 const registryMotion=(()=>{
@@ -690,7 +752,7 @@ const registryMotion=(()=>{
    }
    schedule();
  });
- let ribbon,mark,frame,prev,elapsed=0,enabled;
+ let ribbon,mark,paintOwl,frame,prev,elapsed=0,enabled;
  function readSetting(){
    try{
      const value=localStorage.getItem(setting);
@@ -701,7 +763,7 @@ const registryMotion=(()=>{
  enabled=readSetting();
  function paint(){
    if(visible.has(ribbon))drawRibbon(ribbon,elapsed%9000/9000*2*Math.PI);
-   if(visible.has(mark))drawMark(mark,elapsed%4800/4800*2*Math.PI);
+   if(visible.has(mark))paintOwl(elapsed);
  }
  function tick(now){
    if(prev!=null)elapsed+=Math.min(75,now-prev)*1.5;
@@ -718,8 +780,12 @@ const registryMotion=(()=>{
    observer.disconnect();
    visible.clear();
    ribbon=$('.hero .art');
-   mark=$('.brand svg');
-   if(mark)observer.observe(mark);
+   mark=$('.brand .rgai-owl');
+   if(mark){
+     paintOwl=bindOwl(mark);
+     paintOwl(elapsed);
+     observer.observe(mark);
+   }
    if(ribbon)observer.observe(ribbon);
    schedule();
  }
