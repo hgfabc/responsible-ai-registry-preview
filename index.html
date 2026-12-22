@@ -1013,7 +1013,7 @@ html[data-theme] .studyTabs .active,html[data-theme] .studyTabs button:hover{bac
 .nr-meter+ .nr-meter progress::-webkit-progress-value{background:var(--accent)}
 .nr-meter progress::-moz-progress-bar{background:var(--teal)}
 .nr-meter+ .nr-meter progress::-moz-progress-bar{background:var(--accent)}
-#nf-count{display:grid;gap:13px;margin-top:13px}
+#nf-count{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:13px;margin-top:13px}
 .nr-forms .df-actions{flex-shrink:0}
 .nr-forms .df-top{flex-wrap:wrap}
 .nr-forms .df-heading{flex-wrap:wrap}
@@ -1094,8 +1094,10 @@ dialog.walkthrough{width:min(1000px,95vw);max-height:95vh;max-height:95dvh}
 .watch-choice button:hover{box-shadow:0 0 0 1px var(--primary)}
 .watch-row #watch-language{margin:0;font-size:14px;flex:1 1 250px;color:var(--sub)}
 .walkthrough video{max-height:max(175px,calc(95dvh - 236px))}
-.nr-hospital{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
-.nr-hospital a{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-weight:600;text-decoration:none}
+.nr-hospital{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:0;padding:18px 0;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
+.nr-hospital a{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:normal;color:var(--teal);font-weight:600;text-decoration:none}
+.nr-hospital a svg{flex-shrink:0}
+@media(max-width:800px){.nr-hospital{flex-direction:column;align-items:flex-start}.nr-hospital>span{padding-left:25px;font-size:14px}}
 .nr-hospital a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.watch-choice button{font-size:13px;padding:9px}.watch-row #watch-language{font-size:13px}.walkthrough video{max-height:max(155px,calc(95dvh - 312px))}}
 @media(max-height:530px) and (orientation:landscape){.walkthrough video{max-height:calc(95dvh - 52px)}}
@@ -2562,7 +2564,7 @@ const summaryExample={
     <div class="card nr-list"><div class="df-line"><h2>${tr('Product directory','產品清單')}</h2><div class="nr-filters">${cmd('examples',hideSamples?tr('Show examples','顯示範例'):tr('Hide examples','隱藏範例'),'plain')}<label class="nr-search">${icon('Search',18)}<input type="search" value="${esc(keyword)}" id="nf-search" placeholder="${tr('Product, supplier or version','搜尋產品、供應商或版本')}" aria-label="${tr('Search products','搜尋產品')}"></label></div></div>
 
     <div id="nf-rows">${catalogRows()}</div>
-      <div class="nr-hospital"><a href="hospital/${tr('#en','#zh')}">${icon('Hospital',18)} ${tr('Hospital review and authorization preview','院方審查與授權預覽')} ${icon('ArrowUpRight',15)}</a><span>${tr('Explore a separate fictional EchoNote case.','使用獨立的聽記模擬案例。')}</span></div></div><div class="nr-footnote">${icon('CircleHelp',16)}<p>${countNote()}</p></div></div>`;
+      <div class="nr-hospital"><a href="hospital/${tr('#en','#zh')}">${icon('Building2',18)} ${tr('Hospital review and authorization preview','院方審查與授權預覽')} ${icon('ArrowUpRight',15)}</a><span>${tr('Explore a separate fictional EchoNote case.','使用獨立的聽記模擬案例。')}</span></div></div><div class="nr-footnote">${icon('CircleHelp',16)}<p>${countNote()}</p></div></div>`;
  }
  function field(f,d,edit=false){
    const [k,l,,opts]=f,x=read(d,k);
