@@ -1405,13 +1405,11 @@ const pill=(txt,c='neutral')=>'<span class="tag '+c+'"><i></i>'+txt+'</span>';
 const key='responsible-genai.public-registry.v1';
 
 let lang=0,page='registry',modal=$('#modal'),useStore=true;
-// Separate the display preference from previous institutional packet data.
-try{
- const preference=localStorage.getItem(key+'.disclosures.language');
- lang=Number(preference==='zh');
-}catch{useStore=false}
+// Start the updated registry in English. Remember explicit language changes separately from draft data.
+const languageKey=key+'.disclosures.language.v2';
+try{lang=Number(localStorage.getItem(languageKey)==='zh')}catch{useStore=false}
 function persist(){
- try{localStorage.setItem(key+'.disclosures.language',lang?'zh':'en')}catch{useStore=false}
+ try{localStorage.setItem(languageKey,lang?'zh':'en')}catch{useStore=false}
 }
 let toastId;
 function toast(m){$('#toast').textContent=m;$('#toast').classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
@@ -3124,7 +3122,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    const zh=locale==='zh',marks=[0,10,20,55,65,75,90];
    const labels=[['New product','新增產品'],['Model card','模型卡'],['Guardrails','防護措施'],['Other risks','其他風險'],['Test coverage','佐證統計'],['Register and view sheets','登錄與說明書']];
    const title=tr('EchoNote · Ambient scribe demo','聽記 · 門診病歷助理填表示範');
-   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=4';
+   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=5';
    const time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
    const info=zh?tr('Mandarin narration and Traditional Chinese screens and captions.','國語旁白、繁體中文介面與字幕。'):tr('English narration, screens and captions.','英文旁白、介面與字幕。');
    const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 1:30</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 1:30</button></div>`;
