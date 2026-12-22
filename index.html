@@ -2461,13 +2461,13 @@ const summaryExample={
    return cmd('walkthrough',play+'<span>'+tr('Watch demo','觀看示範')+'</span>','watch-demo','','','aria-haspopup="dialog"');
  }
  function walkthrough(start,locale=lang?'zh':'en',position=0){
-   const zh=locale==='zh',marks=zh?[0,27.167,62.083,106.875,223.667,255.958,309.042]:[0,29.167,64.542,107.333,226.583,261.75,313.75];
-   const labels=[['Start a draft','新增草稿'],['Use and privacy','用途與隱私'],['05 Risks and safeguards','05 風險與防護措施'],['Review all risks','逐項檢視風險'],['Updates and sign-off','更新與簽核'],['Register and export','登錄與匯出']];
+   const zh=locale==='zh',marks=[0,10,20,55,65,75,90];
+   const labels=[['New product','新增產品'],['Use and data','產品與用途'],['05 Risks and safeguards','05 風險與防護措施'],['Other risks','其他風險'],['Test coverage','佐證統計'],['Register and view sheets','登錄與說明書']];
    const title=tr('EchoNote · Ambient scribe demo','聽記 · 門診病歷助理填表示範');
-   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=2';
+   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=3';
    const time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
    const info=zh?tr('Mandarin narration and Traditional Chinese screens and captions.','國語旁白、繁體中文介面與字幕。'):tr('English narration, screens and captions.','英文旁白、介面與字幕。');
-   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 5:14</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 5:09</button></div>`;
+   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 1:30</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 1:30</button></div>`;
    const chaptersHTML=labels.map(([en,cn],i)=>`<button type="button" data-seek="${i}"><span>${time(marks[i])}</span>${tr(en,cn)}</button>`).join('');
    show(title,`<video playsinline controls preload="metadata" lang="${zh?'zh-Hant':'en'}" aria-label="${esc(title)}" aria-describedby="watch-language"></video>
    <p class="watch-fail" hidden role="alert">${tr('Playback unavailable.','無法播放。')} <a href="${src}" target="_blank" rel="noopener">${tr('Open video in a new tab','在新分頁開啟影片')}</a></p>
@@ -2484,7 +2484,7 @@ const summaryExample={
    steps.forEach((btn,i)=>btn.onclick=()=>{v.currentTime=marks[i];mark();play()});
    for(const btn of modal.querySelectorAll('[data-film]'))btn.onclick=()=>{
       if(btn.dataset.film===locale)return;
-      const idx=mark(),offset=Math.max(0,(v.currentTime-marks[idx])/(marks[idx+1]-marks[idx])),resume=!v.paused,at=v.ended?0:idx+Math.min(.999,offset);
+      const resume=!v.paused,at=v.ended?0:v.currentTime;
       v.onerror=v.ontimeupdate=null;v.pause();v.removeAttribute('src');v.load();
       if(demoRoute())history.replaceState(null,'','#demo/'+btn.dataset.film);
       walkthrough(resume,btn.dataset.film,at);
@@ -2495,52 +2495,38 @@ const summaryExample={
    v.src=src;
    if(zh&&window.VTTCue&&v.addTextTrack){
      const english=v.addTextTrack('subtitles','English','en');
-     const cues=[[0.042, 9.542, "Start with an empty directory and select New product.\nThis scribe and all test data are fictional."],
-[9.708, 16.833, "The blank draft has seven sections.\nKeep real patient information out of the form."],
-[17.0, 21.708, "Enter the product, supplier, category,\nlocal representative and contact details."],
-[21.875, 27.042, "Record the product and model versions separately.\nFlag any unresolved regulatory questions."],
-[27.208, 33.125, "EchoNote drafts a note for the physician to\nreview after a one-to-one adult outpatient visit."],
-[33.292, 38.875, "State the exclusions. The physician checks and\nedits each draft before manually transferring it."],
-[39.042, 44.792, "Record the deployment, languages, instruction\nversion and generation settings used in testing."],
-[44.958, 49.792, "Describe memory, integrations and permissions,\nincluding functions that are disabled."],
-[49.958, 55.208, "Show where data is processed and whether it\ncrosses borders or goes to third parties."],
-[55.375, 61.958, "Record consent before recording. Explain withdrawal,\ndeletion deadlines and any training use."],
-[62.125, 69.167, "Review all 14 risks in Section 5.\nStart with 01, accuracy and completeness."],
-[69.333, 78.833, "Select Applies. A missing “no” reverses the meaning of\n“no dizziness”. Describe the audio replay safeguard."],
-[79.0, 87.833, "Select Evidence referenced. Compare 100 simulated\nconsultations with annotated transcripts."],
-[88.0, 97.458, "98 drafts matched. Two omitted a negation.\nInclude those failures in the results."],
-[97.625, 106.75, "Cite the report version and section.\nRecord residual risks, the responsible team and the date."],
-[106.917, 115.25, "02 · Check whether drafts preserve uncertainty.\nTwo of 60 dropped the word “possible”."],
-[115.417, 123.333, "03 · Select Partly applies. Test mixed-language recognition.\nThe product does not translate instructions."],
-[123.5, 132.125, "04 · Test whether requests for help were recorded.\nThis does not establish that anyone responded."],
-[132.292, 139.375, "05 · One of 60 drafts recorded a proposed\ndose change as a confirmed decision."],
-[139.542, 146.25, "06 · Test both unusable recordings and valid ones.\nTwo valid recordings were rejected."],
-[146.417, 154.75, "07 · Check whether the draft misrepresents a\npatient’s account as the clinician’s assessment."],
-[154.917, 164.542, "08 · Explain the exclusion. EchoNote has no patient\ndialogue, companion role or memory across visits."],
-[164.708, 172.417, "09 · Compare omission rates across age groups\nand identify accents that were not tested."],
-[172.583, 181.292, "10 · Test refusal, pause, withdrawal and\ndeletion of temporary files after a crash."],
-[181.458, 189.542, "11 · Check access across visits and whether\nspoken instructions can trigger external actions."],
-[189.708, 197.958, "12 · No research synthesis, patient education or public posting.\nReassess if those features change."],
-[198.125, 206.5, "13 · Reviewers missed four of 60 deliberately inserted errors.\nInclude these in the disclosure."],
-[206.667, 215.542, "14 · Report recovery times and interruptions.\nTwo of 30 cases required manual notes."],
-[215.708, 223.542, "Check the list. Seven apply, five partly apply\nand two are excluded. That leaves 12 in scope."],
-[223.708, 232.042, "Document known limitations, change notices,\nrepeat testing and rollback procedures."],
-[232.208, 240.125, "Add monitoring, incident reporting, investigations,\nexit arrangements and any commercial incentives."],
-[240.292, 248.25, "List all six document titles, versions and dates.\nMatch each test citation to its report section."],
-[248.417, 255.833, "Add sources and declarations. These roles,\nsignatures and dates are fictional examples."],
-[256.0, 262.042, "Select Register product.\nReview the summary and check for missing information."],
-[262.208, 272.792, "All 14 are explained. The 12 in scope have cited tests,\nincluding tests that revealed failures."],
-[272.958, 280.667, "Confirm local registration. Return to the\ndirectory to see the record saved in this browser."],
-[280.833, 289.5, "Open the registered version and export\nthe JSON file for others to import."],
-[289.667, 296.917, "Check the patient and clinician versions under Disclosure sheets."],
-[297.083, 308.917, "Two drafts still omitted a negation.\nFull citation coverage does not establish safety."]];
+     const cues=[[0.0, 3.042, "EchoNote | Registering an ambient scribe"],
+       [3.083, 4.958, "The product and test\nresults are fictional."],
+       [5.0, 7.458, "Start with a blank directory.\nSelect New product."],
+       [7.5, 9.958, "Leave out real patient information."],
+       [10.0, 12.25, "Enter the product name and version."],
+       [12.292, 14.958, "One physician and one adult\nwho consents to recording."],
+       [15.0, 18.25, "Describe the model settings and\nhow recordings are handled."],
+       [18.292, 19.958, "The physician checks the draft."],
+       [20.0, 23.167, "Section 05 covers all 14 risks."],
+       [23.208, 26.958, "For 01, Accuracy and\ncompleteness, choose Applies."],
+       [27.0, 30.042, "A missing “no” can reverse the meaning."],
+       [30.083, 33.958, "Timestamps let the physician\nreplay each statement."],
+       [34.0, 37.375, "Test drafts from 100 simulated visits."],
+       [37.417, 40.958, "Check each draft against\nthe annotated transcript."],
+       [41.0, 44.542, "98 drafts matched. Two missed a negation."],
+       [44.583, 47.958, "“No dizziness” became “dizziness.”"],
+       [48.0, 50.958, "Cite the report section,\nlimitations and responsible team."],
+       [51.0, 54.958, "Replay unclear passages\nwhen voices overlap."],
+       [55.0, 58.958, "If a risk partly applies, explain\nwhich features it affects."],
+       [59.0, 61.667, "Give a reason for each exclusion."],
+       [61.708, 64.958, "EchoNote has no patient chat, so\nemotional dependence is excluded."],
+       [65.0, 68.375, "All 14 risks have explanations.\nTwo are excluded."],
+       [68.417, 71.458, "The other 12 cite test evidence."],
+       [71.5, 74.958, "A citation counts even when\na test reveals an error."],
+       [75.0, 77.958, "Check supporting documents and signatures."],
+       [78.0, 81.958, "Review the summary, then\nregister in this browser."],
+       [82.0, 86.167, "Switch between patient and\nclinician disclosure sheets."],
+       [86.208, 89.958, "Registration records the disclosure.\nIt does not certify safety."]];
      for(const [begin,end,line] of cues)english.addCue(new VTTCue(begin,end,line));
      english.mode='disabled';
    }
-   if(position>0){
-     const i=Math.floor(position);
-     v.currentTime=marks[i]+(position-i)*(marks[i+1]-marks[i]);
-   }
+   if(position>0)v.currentTime=position;
    mark();
    if(start)play();
  }
