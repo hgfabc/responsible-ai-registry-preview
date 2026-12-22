@@ -1116,6 +1116,42 @@ html[data-theme] .studyTabs .active,html[data-theme] .studyTabs button:hover{bac
 }
 
 
+.watch-demo{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 5px;font-size:15px;line-height:1.3;font-weight:600;white-space:nowrap;color:var(--teal)}
+.watch-demo svg{flex:none;color:var(--accent)}
+.watch-demo:hover span{text-decoration:underline;text-underline-offset:3px}
+.df-top .watch-demo{margin:5px 0 0;padding:0;font-size:14px;min-height:30px}
+dialog.walkthrough{width:min(1000px,95vw);max-height:95vh;max-height:95dvh}
+.walkthrough .modalHead{padding:13px 20px}
+.walkthrough .modalHead h2{font-size:20px}
+.walkthrough .modalBody{padding:0;scrollbar-gutter:auto}
+.walkthrough video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(95vh - 213px);max-height:max(195px,calc(95dvh - 213px));background:#13243b;object-fit:contain}
+.walkthrough video:fullscreen{max-height:none}
+.walkthrough video::cue{font-family:Aptos,Arial,sans-serif;background-color:rgba(16,34,54,.92);color:white}
+.watch-info{padding:14px 20px 17px}
+.watch-info p{font-size:14px;line-height:1.5;margin:0 0 10px}
+.watch-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px}
+.watch-steps button{justify-content:flex-start;padding:8px 10px;gap:10px;border-radius:8px;font-weight:550;font-size:14px;color:var(--teal)}
+.watch-steps button:hover{background:var(--wash)}
+.watch-steps [aria-current]{background:var(--tint);color:var(--text)}
+.watch-steps span{font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.watch-steps button:focus-visible{outline-offset:0}
+.watch-fail{margin:14px 20px;font-size:15px}
+@media(max-width:800px){
+ .nr-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:435px}
+ .nr-open .watch-demo{font-size:14px;border:1px solid var(--rule);background:#ffffff9c;border-radius:9px}
+ .watch-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+ .watch-info{padding:12px}.watch-steps button{padding:8px;gap:7px}
+}
+@media(max-width:620px){
+ .nr-open .watch-demo{font-size:13px;gap:5px}.watch-demo svg{width:17px;height:17px}
+ .walkthrough .modalHead{padding:10px 13px;gap:6px}.walkthrough .modalHead h2{font-size:17px}
+ .watch-info p{font-size:13px}.watch-steps button{font-size:13px;padding:7px;min-height:42px;line-height:1.25}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .walkthrough .modalHead{padding:5px 15px}
+ .walkthrough video{max-height:calc(95dvh - 45px)}
+}
+@media(max-width:365px){.nr-open .watch-demo{font-size:12px}}
 </style></head><body><header id="top"></header><main id="app"></main><footer id="footer"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div role="status" id="toast"></div><div id="printing"></div><!-- Lucide icons
 ISC License
 
@@ -1398,7 +1434,13 @@ function show(heading,html,foot='',size='',back=''){
  if(!modal.open)modal.showModal();
  $('.modalBody').scrollTop=0;modal.querySelector('button').focus({preventScroll:true});
 }
-function closeModal(){af=null;dirty=false;closeAction='';modal.close();modal.innerHTML=''}
+function closeModal(){
+ const video=modal.querySelector('video');
+ if(video){
+  video.onerror=video.ontimeupdate=null;video.pause();video.removeAttribute('src');video.load();
+  if(/^#demo(?:\/(zh|en))?$/.test(location.hash))history.replaceState(null,'',location.href.split('#')[0]);
+ }
+ af=null;dirty=false;closeAction='';modal.close();modal.innerHTML=''}
 function canLeave(){return !dirty||confirm(tr('Discard unsaved edits?','放棄尚未儲存的修改？'))}
 function closeView(){if(!canLeave())return;let ret=closeAction;closeModal();if(ret)action(ret)}
 modal.addEventListener('cancel',e=>{e.preventDefault();closeView()});
@@ -3000,12 +3042,89 @@ const summaryExample={
     return `<div class="nr-row">${vendor}</div>`;
   }).join('')||`<p class="nr-nomatch">${q?tr('No products match your search.','查無符合條件的產品。'):tr('No products yet. Select New product to start.','目前沒有產品。請點「新增產品」開始填寫。')}</p>`;
  }
+// Load the same-origin movie only when someone opens the walkthrough.
+ const demoRoute=()=>location.hash.match(/^#demo(?:\/(zh|en))?$/);
+ function demoButton(){
+  const play='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9 6.8 17 12 9 17.2Z" fill="white"/></svg>';
+  return cmd('walkthrough',play+'<span>'+tr('Watch demo','觀看示範')+' · 5:32</span>','watch-demo','','','aria-haspopup="dialog"');
+ }
+ function walkthrough(start){
+  const chapters=[
+   [0,'Start a draft','新增草稿'],[32.292,'Use and privacy','用途與隱私'],[84.667,'Cite a test','填寫測試佐證'],
+   [129.458,'Review all risks','逐項檢視風險'],[246.25,'Updates and sign-off','更新與簽核'],[278.542,'Register and export','登錄與匯出']
+  ];
+  const title=tr('EchoNote · Ambient scribe demo','聽記 · 門診病歷助理填表示範');
+  const chaptersHTML=chapters.map(([s,en,zh],i)=>'<button type="button" data-seek="'+i+'"><span>'+Math.floor(s/60)+':'+pad(Math.floor(s%60))+'</span>'+tr(en,zh)+'</button>').join('');
+  const src='EchoNote-demo-zh-Hant.mp4';
+  const video='<video playsinline controls preload="metadata" aria-label="'+esc(title)+'" aria-describedby="watch-language"></video>';
+  const fail='<p class="watch-fail" hidden role="alert">'+tr('Playback unavailable.','無法播放。')+' <a href="'+src+'" target="_blank" rel="noopener">'+tr('Open the video in a new tab','在新分頁開啟影片')+'</a></p>';
+  const note=tr('Mandarin with English subtitles. The product and test results are fictional.','國語旁白，繁體中文字幕。產品與測試結果皆為虛構示範。');
+  show(title,video+fail+'<div class="watch-info"><p id="watch-language">'+note+'</p><div class="watch-steps" role="group" aria-label="'+tr('Video chapters','影片章節')+'">'+chaptersHTML+'</div></div>','','walkthrough');
+  const v=modal.querySelector('video'),steps=[...modal.querySelectorAll('[data-seek]')];
+  function mark(){
+   let current=0;
+   chapters.forEach(([sec],i)=>{if(v.currentTime>=sec-.04)current=i});
+   steps.forEach((btn,i)=>{if(i===current)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current')});
+  }
+  function play(){v.play()?.catch(()=>{/* Native controls remain available when autoplay is blocked. */})}
+  steps.forEach((btn,i)=>btn.onclick=()=>{v.currentTime=chapters[i][0];mark();play()});
+  v.ontimeupdate=mark;
+  v.onerror=()=>{if(!v.isConnected)return;modal.querySelector('.watch-fail').hidden=false;steps.forEach(b=>b.disabled=true)};
+  v.src=src;
+  if(window.VTTCue&&v.addTextTrack){
+   const english=v.addTextTrack('subtitles','English','en');
+   const cues=[[0.042, 9.542, "Start with an empty directory and select New product.\nThis scribe and all test data are fictional."],
+    [9.708, 16.833, "The blank draft has seven sections.\nKeep real patient information out of the form."],
+    [17.0, 24.167, "Enter the product, supplier, category,\nlocal representative and contact details."],
+    [24.333, 32.167, "Record the product and model versions separately.\nFlag any unresolved regulatory questions."],
+    [32.333, 41.292, "EchoNote drafts a note for the physician to\nreview after a one-to-one adult outpatient visit."],
+    [41.458, 49.917, "State the exclusions. The physician checks and\nedits each draft before manually transferring it."],
+    [50.083, 58.75, "Record the deployment, languages, instruction\nversion and generation settings used in testing."],
+    [58.917, 66.25, "Describe memory, integrations and permissions,\nincluding functions that are disabled."],
+    [66.417, 74.375, "Show where data is processed and whether it\ncrosses borders or goes to third parties."],
+    [74.542, 84.542, "Record consent before recording. Explain withdrawal,\ndeletion deadlines and any training use."],
+    [84.708, 91.75, "Review all 14 risks in Section 5.\nStart with 01, accuracy and completeness."],
+    [91.917, 101.417, "Select Applies. A missing “no” reverses the meaning of\n“no dizziness”. Describe the audio replay safeguard."],
+    [101.583, 110.417, "Select Evidence referenced. Compare 100 simulated\nconsultations with annotated transcripts."],
+    [110.583, 120.042, "98 drafts matched. Two omitted a negation.\nInclude those failures in the results."],
+    [120.208, 129.333, "Cite the report version and section.\nRecord residual risks, the responsible team and the date."],
+    [129.5, 137.833, "02 · Check whether drafts preserve uncertainty.\nTwo of 60 dropped the word “possible”."],
+    [138.0, 145.917, "03 · Select Partly applies. Test mixed-language recognition.\nThe product does not translate instructions."],
+    [146.083, 154.708, "04 · Test whether requests for help were recorded.\nThis does not establish that anyone responded."],
+    [154.875, 161.958, "05 · One of 60 drafts recorded a proposed\ndose change as a confirmed decision."],
+    [162.125, 168.833, "06 · Test both unusable recordings and valid ones.\nTwo valid recordings were rejected."],
+    [169.0, 177.333, "07 · Check whether the draft misrepresents a\npatient’s account as the clinician’s assessment."],
+    [177.5, 187.125, "08 · Explain the exclusion. EchoNote has no patient\ndialogue, companion role or memory across visits."],
+    [187.292, 195.0, "09 · Compare omission rates across age groups\nand identify accents that were not tested."],
+    [195.167, 203.875, "10 · Test refusal, pause, withdrawal and\ndeletion of temporary files after a crash."],
+    [204.042, 212.125, "11 · Check access across visits and whether\nspoken instructions can trigger external actions."],
+    [212.292, 220.542, "12 · No research synthesis, patient education or public posting.\nReassess if those features change."],
+    [220.708, 229.083, "13 · Reviewers missed four of 60 deliberately inserted errors.\nInclude these in the disclosure."],
+    [229.25, 238.125, "14 · Report recovery times and interruptions.\nTwo of 30 cases required manual notes."],
+    [238.292, 246.125, "Check the list. Seven apply, five partly apply\nand two are excluded. That leaves 12 in scope."],
+    [246.292, 254.625, "Document known limitations, change notices,\nrepeat testing and rollback procedures."],
+    [254.792, 262.708, "Add monitoring, incident reporting, investigations,\nexit arrangements and any commercial incentives."],
+    [262.875, 270.833, "List all six document titles, versions and dates.\nMatch each test citation to its report section."],
+    [271.0, 278.417, "Add sources and declarations. These roles,\nsignatures and dates are fictional examples."],
+    [278.583, 284.625, "Select Register product.\nReview the summary and check for missing information."],
+    [284.792, 295.375, "All 14 are explained. The 12 in scope have cited tests,\nincluding tests that revealed failures."],
+    [295.542, 303.25, "Confirm local registration. Return to the\ndirectory to see the record saved in this browser."],
+    [303.417, 312.083, "Open the registered version and export\nthe JSON file for others to import."],
+    [312.25, 319.5, "Check the patient and clinician versions under Disclosure sheets."],
+    [319.667, 331.5, "Two drafts still omitted a negation.\nFull citation coverage does not establish safety."]];
+   for(const [begin,end,line] of cues)english.addCue(new VTTCue(begin,end,line));
+   english.mode=lang?'disabled':'showing';
+  }
+  mark();
+  if(start)play();
+ }
+
  function registry(){
     return `<div class="df nr-registry">
     <section class="hero">${artwork()}<div class="heroContent">
       <h1>${tr('GenAI registry','生成式 AI 登錄平台')}</h1>
       <p>${localMsg()}</p>
-      <div class="nr-open">${cmd('new',tr('New product','新增產品'),'btn primary','Plus')}${cmd('auto',tr('Autofill','自動填寫'),'btn','ScanText')}${cmd('import',tr('Import disclosure','匯入揭露資料'),'btn','FileUp')}</div>
+      <div class="nr-open">${cmd('new',tr('New product','新增產品'),'btn primary','Plus')}${cmd('auto',tr('Autofill','自動填寫'),'btn','ScanText')}${cmd('import',tr('Import disclosure','匯入揭露資料'),'btn','FileUp')}${demoButton()}</div>
     </div></section>
     <div class="card nr-list"><div class="df-line"><h2>${tr('Product directory','產品清單')}</h2><div class="nr-filters">${cmd('examples',hideSamples?tr('Show examples','顯示範例'):tr('Hide examples','隱藏範例'),'plain')}<label class="nr-search">${icon('Search',18)}<input type="search" value="${esc(keyword)}" id="nf-search" placeholder="${tr('Product, supplier or version','搜尋產品、供應商或版本')}" aria-label="${tr('Search products','搜尋產品')}"></label></div></div>
 
@@ -3110,7 +3229,7 @@ const summaryExample={
      p.builtIn||p.imported?cmd('edit',tr('Edit a copy','編輯副本'),'btn primary','SquarePen'):
      release(p)===published(p)?cmd('edit',tr('Edit disclosure','編輯揭露資料'),'btn primary','SquarePen'):cmd('latest',tr('Latest revision','最新版本'),'btn primary','ArrowRight');
    const note=p.sample?demoMsg(p):p.imported?tr('Imported supplier disclosure. The source and claims have not been independently verified.','匯入的供應商揭露，來源和內容尚未經獨立查證。'):tr('Supplier statements for this product version.','供應商針對此產品版本填報的資料。');
-   return `<div class="df nr-forms"><div class="df-top"><div><div class="df-heading"><h1 id="nf-title">${esc(product(d))}</h1>${statusBadge(p,draft)}</div><p>${note}</p></div>
+   return `<div class="df nr-forms"><div class="df-top"><div><div class="df-heading"><h1 id="nf-title">${esc(product(d))}</h1>${statusBadge(p,draft)}</div><p>${note}</p>${p.builtIn&&p.id==='EX-SCRIBE'?demoButton():''}</div>
      <div class="df-actions">${exportBtn()+action}</div></div>${pickProduct()}
      ${draft||!localOK?`<div class="df-local">${icon('LockKeyhole',16)}<span id="nf-store">${status()}</span>${tr('Keep patient data and confidential information out of this record.','請勿填寫病人資料或機密內容。')}</div>`:''}
      <div class="df-body">${rail(V)}<article class="card df-panel" tabindex="-1" aria-label="${t(V[step-1].title)}">${step===riskSection?riskView():sectionView(V[step-1],V)}</article></div></div>`;
@@ -3262,6 +3381,8 @@ const summaryExample={
  }
 
  function parse(){
+   const demo=demoRoute();
+   if(demo){if(demo[1])lang=demo[1]==='zh'?1:0;page='registry';return true}
    const parts=location.hash.match(/^#forms(?:\/(zh|en))?(?:\/vendor(?:\/([1-7])(?:\/(0[1-9]|1[0-4]|all))?)?)?(?:\/product\/([A-Z0-9-]+)(?:\/(\d+))?)?$/);
    if(!parts){
      if(/^#(?:legacyforms|forms|archive|prior|framework|packet|hospital|authorization)\b/i.test(location.hash)){
@@ -3281,6 +3402,7 @@ const summaryExample={
    if(el?.tagName==='TEXTAREA'&&el.offsetWidth){el.style.height='auto';el.style.height=Math.max(42,el.scrollHeight+3)+'px'}
  }
  function bind(){
+   if(page==='registry'&&demoRoute()&&!modal.open)walkthrough(false);
    if(page==='forms'){
 
     const hash='#forms/'+tr('en','zh')+'/vendor/'+step+(step===riskSection?'/'+(list?'all':item):'')+'/product/'+current+(!editing&&selectedRev?'/'+selectedRev:'');
@@ -3291,6 +3413,7 @@ const summaryExample={
  function handle(action){
    const [op,param]=action.split(':');
    switch(op){
+    case 'walkthrough':walkthrough(true);return;
     case 'cancel':closeModal();return;
     case 'draft':choose(current);change('forms');return;
     case 'examples':hideSamples=!hideSamples;render();$('[data-do="nf-examples"]')?.focus({preventScroll:true});return;
@@ -3393,7 +3516,11 @@ const summaryExample={
  });
  document.addEventListener('toggle',e=>{if(e.target.matches?.('.nr-forms details[open]'))e.target.querySelectorAll('textarea').forEach(size)},true);
  window.addEventListener('resize',()=>{if(page==='forms')$$('.nr-forms textarea').forEach(size)});
- window.addEventListener('hashchange',()=>{if(parse()){closeModal();render();scrollTo(0,0)}else if(page==='forms'&&!location.hash)change('registry')});
+ window.addEventListener('hashchange',()=>{
+   if(parse()){closeModal();render();scrollTo(0,0)}
+   else if(page==='forms'&&!location.hash)change('registry');
+   else if(modal.querySelector('video'))closeModal();
+ });
  parse();
  return {forms,registry,guides,fieldLabel,bind,action:handle,help:helpView,autoFill};
 
