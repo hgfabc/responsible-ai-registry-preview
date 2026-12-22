@@ -1119,6 +1119,80 @@ svg.echo-wave{display:block;flex:none;width:1.95em;height:auto;pointer-events:no
   .nr-row-title.echo-entry strong{margin:0}
   .echo-name .echo-wave{width:1.66em}
 }
+/* Sections retain their original numbers and link targets. */
+.df-menu .mc-part h3{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--teal);margin:7px 10px 8px}
+.mc-part+.mc-part{margin-top:11px;padding-top:10px;border-top:var(--bd)}
+.mc-part .df-pick{min-height:42px;padding:9px 11px;gap:10px}
+.mc-part .df-pick b{font-size:15px}
+.mc-map{background:var(--tint);border:0;border-radius:10px;padding:0 16px;margin-bottom:23px}
+.mc-map summary{padding:13px 0;gap:9px}
+.mc-map summary svg:first-child{margin:0}
+.mc-map[open] summary svg:first-child{transform:none}
+.mc-map .mc-more{margin-left:auto;color:var(--sub);font-size:13px;font-weight:500}
+.mc-map summary svg:last-child{margin:0}
+.mc-map p,.eg-sources p{font-size:14px;line-height:1.55}
+.mc-map p a{text-decoration:underline;text-underline-offset:3px}
+.mc-map ol,.eg-sources ul{padding:0;margin:12px 0 0;list-style:none}
+.mc-map li{display:grid;grid-template-columns:22px minmax(130px,34%) 1fr;align-items:center;gap:10px;border-top:1px solid #d0dae5;padding:10px 0;font-size:14px}
+.mc-map li>span{color:var(--deepRed);font-weight:600;font-variant-numeric:tabular-nums}
+.mc-map li b{font-weight:600}
+.mc-map li>div{display:flex;flex-wrap:wrap;gap:5px 18px}
+.mc-jump,.eg-skip{color:var(--teal);font-weight:600;font-size:14px;gap:4px;line-height:1.45;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9eafc2}
+.mc-jump:hover,.eg-skip:hover{color:var(--deepRed)}
+.df-row[data-field]:focus,.nr-supplier:focus{outline:2px solid var(--teal);outline-offset:3px;border-radius:5px}
+.df-row .mc-tip{display:block;color:var(--sub);line-height:1.45;font-size:13.5px;margin-top:5px}
+.eg-panel{margin:12px 0 22px;padding:18px 20px 0;background:#f4f7fb;border:1px solid #d9e2ed;border-radius:12px;text-align:left}
+.eg-head,.eg-head h3,.eg-pair h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eg-head{justify-content:space-between}
+.eg-head h3{font-size:17px;color:var(--teal)}
+.eg-skip svg{transform:rotate(90deg)}
+.eg-note{font-size:14px;line-height:1.45;margin:5px 0 0;color:var(--sub)}
+.eg-list{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.eg-choice{border:1px solid #cbd6e4;padding:7px 12px;border-radius:8px;font-size:14px;line-height:1.32;font-weight:560;color:var(--teal);background:white}
+.eg-choice:hover{border-color:var(--teal);color:var(--deep)}
+.eg-choice[aria-pressed=true]{color:white;border-color:var(--teal);background:var(--teal)}
+.eg-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:20px;margin-bottom:15px}
+.eg-pair>div+div{border-left:1px solid #d5dfeb;padding-left:20px}
+.eg-pair h4{font-size:15px;color:var(--deepRed);margin-bottom:7px;min-height:24px}
+.eg-pair h4 small{font-size:12px;letter-spacing:.025em;color:var(--sub);font-weight:550}
+.eg-pair>div+div h4{color:var(--teal)}
+.eg-grade{color:var(--sub);font-size:12px;font-weight:600;line-height:1.35;border-radius:5px;padding:4px 7px;background:#e2eaf3}
+.eg-grade.indirect,.eg-grade.guidance{background:#fff0e8;color:#874532}
+.eg-pair p{color:var(--text);font-size:15.5px;line-height:1.56}
+.eg-citation{display:inline-block;max-width:100%;white-space:normal;text-wrap:balance;font-size:13.5px;color:#354f72;font-weight:600;text-underline-offset:3px}
+.eg-citation b{font-variant-numeric:tabular-nums;color:var(--deepRed)}
+.eg-citation svg{vertical-align:-.1em}
+.eg-sources{border-top:1px solid #d5dfeb}
+.eg-sources summary{gap:8px;padding:11px 0;font-size:13.5px}
+.eg-sources summary svg{width:15px;height:15px;margin-left:0}
+.eg-sources ul{margin:0 0 10px}
+.eg-sources li{font-size:14px;margin:8px 0}
+.eg-sources li span,.eg-sources li a{display:block;overflow-wrap:anywhere}
+.eg-sources li span{font-size:13px;font-weight:600;color:var(--sub)}
+.eg-sources li a{text-decoration:underline;text-underline-offset:3px}
+.nr-entry,.nr-supplier{scroll-margin-top:20px}
+.eg-panel+.nr-prompt{background:none;border:0;border-left:3px solid #b7c8db;border-radius:0;padding:0 14px;margin:0 0 21px}
+.eg-panel+.nr-prompt h3{color:var(--teal)}
+.eg-panel+.nr-prompt p{font-size:15px}
+@media(min-width:861px) and (max-width:1120px),(max-width:700px){
+ .eg-pair{grid-template-columns:1fr;gap:13px}
+ .eg-pair>div+div{border:0;border-top:1px solid #d5dfeb;padding:12px 0 0}
+ .mc-map li{grid-template-columns:22px 1fr;align-items:start;gap:4px 8px}
+ .mc-map li>div{grid-column:2}
+}
+@media(max-width:620px){
+ .mc-map,.eg-panel{padding-left:13px;padding-right:13px}
+ .eg-panel{margin-top:10px;padding-top:14px}
+ .eg-head h3{font-size:16px}
+ .eg-skip,.eg-choice{font-size:13.5px}
+ .eg-choice{padding:7px 9px}
+ .eg-list{gap:6px;margin:12px 0 14px}
+ .mc-map summary{font-size:14px}
+ .mc-map summary .mc-more{display:none}
+ .mc-map summary svg:last-child{margin-left:auto}
+ .eg-pair p{font-size:15px}
+}
+
 </style></head><body><header id="top"></header><main id="app"></main><footer id="footer"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div role="status" id="toast"></div><div id="printing"></div><!-- Lucide icons
 ISC License
 
@@ -1597,7 +1671,7 @@ const codebookNames={
  ASSURE:["Safety evaluation, oversight or accountability fails","安全評估、監督或問責失效"]
 };
 function hazardReference(){
- const intro=tr('The scoping review identified 36 hazards in six families. Section 5 of the supplier disclosure groups them into 14 topics.','範疇式回顧整理出六大類、36 項危害。「供應商揭露」第 5 節將這些危害整併為 14 項風險。');
+ const intro=tr('The scoping review identified 36 hazards in six families. The supplier disclosure groups them into 14 topics under Guardrails.','範疇式回顧整理出六大類、36 項危害。「供應商揭露」將這些危害整併為 14 項風險，列於「防護措施」。');
  const shared=tr('H.CITE appears in families 1 and 5. The review counts it once, under family 1.','第 1、5 類共用 H.CITE，回顧統計時只計入第 1 類。');
  const groups=codebookFamilies.map((title,i)=>{
   const f=i+1,rows=familyCodes(f);
@@ -1615,7 +1689,7 @@ const figText={
   finding:['Of 5,981 records, only 184 gave evidence of a specific event or outcome during actual use. Of those, 63 described an adverse outcome.','5,981 筆文獻中，僅 184 筆有足夠資訊支持實際使用時發生了具體事件或結果，其中 63 筆記載不良結果。'],
   caption:['Figure 1. The red square represents 63 of the 5,981 records (1.1%).','圖 1　紅色小方塊代表 5,981 筆文獻中的 63 筆（1.1%）。'],
   detail:['Of 361 records mentioning possible events, 184 contained evidence of an event or outcome during actual use. Of those, 63 documented an adverse outcome. The percentages refer to all 5,981 records.','361 筆文獻提及可能的事件，其中 184 筆有證據支持實際使用時發生的事件或結果，63 筆記載不良結果。百分比以全部 5,981 筆文獻為分母。'],
-  section:6, target:'',
+  section:5, target:'',
   action:["Describe how you track problems after release, how users can report them and how you respond.", "說明上線後如何追蹤問題、使用者如何通報，以及供應商如何回應。"]
  },
  20:{
@@ -1624,7 +1698,7 @@ const figText={
   finding:['Of 63 records with adverse outcomes, 31 involved psychological or relationship risks. In 23, no specific failure was identified. These groups can overlap.','63 筆記載不良結果的文獻中，31 筆涉及心理與關係風險，23 筆找不到明確的失誤。兩者可能重疊。'],
   caption:['Figure 2. Wider paths mean more records. Follow the red paths to the 63 records with adverse outcomes. The counts of 31 and 23 include overlapping cases.','圖 2　沿著紅色路徑可找到這 63 筆文獻。線帶越寬，筆數越多。31 筆與 23 筆的統計包含跨類別文獻。'],
   detail:['Each record follows one path. Among the 63, 20 fall solely under psychological and relational safety and 17 solely under outcomes without an identified failure. The overall counts include records in more than one group.','每筆文獻在圖中只走一條路徑。這 63 筆中，僅歸於心理與關係安全的有 20 筆，僅歸於「無明確失誤的不良結果」的有 17 筆。納入跨類別文獻後，分別為 31 和 23 筆。'],
-  section:5, target:'08',
+  section:6, target:'08',
   action:["EchoNote has no patient dialogue or memory across visits. That limits emotional dependence. Risk 13 covers clinician overreliance.","EchoNote 不與病人對話，也不保留跨次記憶，因此排除情感依賴。醫師過度依賴的風險另列於第 13 項。"]
  },
  22:{
@@ -1633,7 +1707,7 @@ const figText={
   finding:['Of 67 records involving psychological or relationship risks, 44 concerned mental health support or companionship. Repeated agreement may reinforce a harmful belief.','67 筆涉及心理與關係風險的文獻中，44 筆與心理支持或陪伴有關。反覆附和使用者，可能強化有害信念。'],
   caption:['Figure 3. Read across a row. The left panel shows the activity and the right suggests how the risk might arise. Larger circles mean more records.','圖 3　沿著同一列看，左圖是使用情境，右圖是風險可能如何產生。圓圈越大，代表文獻筆數越多。'],
   detail:['One record can appear in several circles. Humanlike interaction and repeated agreement are possible explanations to test. The chart alone cannot establish a cause.','同一筆文獻可出現在多個圓圈中。擬人化互動與過度附和都值得測試，單靠這張圖無法確定因果關係。'],
-  section:5, target:'07',
+  section:6, target:'07',
   action:["Show how a draft distinguishes what the patient reported from the clinician’s assessment.","請說明草稿如何區分病人自述與醫師評估，避免把未經證實的說法寫成事實。"]
  },
  23:{
@@ -1642,7 +1716,7 @@ const figText={
   finding:['Of 81 records mentioning human review, 10 reported improvement and 36 left it untested. We can’t use 10 out of 81 as a success rate.','81 筆文獻提到人工覆核，僅 10 筆報告有改善，另有 36 筆未測試成效。因此，10／81 不能當作成功率。'],
   caption:['Figure 4. Bar length counts records mentioning a safeguard. The colors show what was tested and what the researchers found.','圖 4　橫條越長，提到該防護措施的文獻越多。顏色區分是否做過測試，以及測試結果。'],
   detail:['In the top bar, 10 records reported improvement, 2 reported mixed or null results, and 21 had unclear results. Another 36 left human review untested. For 12, assessments of the result differed.','從左到右看第一條橫條。10 筆有改善，2 筆結果不一或未見效果，21 筆結果方向不明，36 筆未測試，12 筆對結果的判讀有分歧。'],
-  section:5, target:'04',
+  section:6, target:'04',
   action:["EchoNote sends no alerts. Check whether the draft preserves urgent statements and explain who responds during the visit.","EchoNote 不會發送警示。請確認草稿是否保留緊急求助內容，並說明看診時由誰回應。"]
  },
 };
@@ -2059,7 +2133,6 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
     ['vDeletion',['Withdrawal and deletion process','撤回同意及刪除程序']]
    ]}
   ]},
-  {title:['Risks and safeguards','風險與防護措施'],by:['Supplier’s product safety team','供應商產品安全團隊'],groups:[]},
   {title:['Updates and incidents','版本更新與事件處理'],by:['Supplier’s operations and safety teams','供應商維運及安全團隊'],groups:[
    {name:['Product changes','產品變更'],rows:[
     ['vLimits',['Known limitations','已知限制']],
@@ -2075,6 +2148,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
     ['vIncentives',['Advertising, paid referrals or engagement goals','廣告、付費推薦或互動時長目標']]
    ]}
   ]},
+  {title:['Risks and safeguards','風險與防護措施'],by:['Supplier’s product safety team','供應商產品安全團隊'],groups:[]},
   {title:['Evidence and declaration','佐證與聲明'],by:['Supplier’s authorized representative','供應商授權代表'],groups:[
    {name:['Proposed declaration','廠商聲明草案'],rows:[
     ['vDeclaration',['Accuracy of disclosure','資料正確性']],
@@ -2158,8 +2232,8 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  const applies=[['Not stated','未說明'],['Applies','適用'],['Partly applies','部分適用'],['Does not apply','不適用']];
  const evidence=[['Evidence missing','佐證未提供'],['Evidence referenced','已列佐證'],['Partial evidence','佐證不全'],['Exclusion explained','已說明排除理由']];
  const labels={
-  Applies:['Applicability','適用性'],Why:['Scope or reason for exclusion','適用範圍或排除理由'],
-  Control:['Safeguards in this version','此版本實際防護措施'],Method:['Test design and comparator','測試設計與比較基準'],
+  Applies:['Applicability','適用性'],Why:['Hazard for this product or reason for exclusion','本產品可能的危害或排除理由'],
+  Control:['Safeguards in place','已實施的防護措施'],Method:['Test design and comparator','測試設計與比較基準'],
   Result:['Results, sample and failures','實測結果、樣本數與失敗案例'],Ref:['Report or link, version and page','報告或連結、版本與頁碼'],
   Residual:['Limitations, untested areas and residual risks','限制、未測試範圍與剩餘風險'],Owner:['Responsible team and date','負責單位及日期'],Evidence:['Evidence status','佐證狀態']
  };
@@ -2167,7 +2241,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  const riskKey=(r,k)=>'v'+r.id+k;
  const R=(r,k)=>fields.get(riskKey(r,k));
 
- const riskSection=5;
+ const updatesSection=5,riskSection=6;
  const exampleId='EX-SCRIBE';
  let current=exampleId,step=1,item='01',list=false,editing=false,selectedRev=0,localOK=true,keyword='',hideSamples=false,aud=0;
  for(const f of V.flatMap(s=>s.groups.flatMap(g=>g.rows))){
@@ -2204,6 +2278,699 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  const tx=(s)=>String(s??'').trim();
  const textOnly=x=>typeof x==='string'&&x.length<=8000;
  const validId=s=>typeof s==='string'&&/^[A-Z0-9-]{2,50}$/.test(s);
+ // Keep the 186 original supplier fields intact when exchanging older records.
+ const part=n=>n<riskSection?tr('Model card','模型卡'):tr('Guardrails','防護措施');
+ const parts=[[1,2,3,4,updatesSection],[riskSection,7]];
+ const cardGroups=[
+  [3,['Development and validation','開發與驗證'],[
+    ['vDevelopment',['Development data and inputs','開發資料與輸入特徵']],
+    ['vFairDevelopment',['Fairness during development','開發階段的公平性措施']],
+    ['vExternal',['External validation','外部驗證過程']],
+    ['vMeasured',['Measured performance','模型表現量化指標']]
+  ]],
+  [updatesSection,['Ongoing validation','持續驗證'],[
+    ['vRecheck',['Revalidation and fairness plan','持續驗證與公平性評估計畫']]
+  ]]
+ ];
+ const supplierDetails=new Set();
+ function extend(f){fields.set(f[0],f);supplierDetails.add(f[0])}
+ for(const [n,name,rows] of cardGroups){
+   V[n-1].groups.push({name,rows});
+   rows.forEach(extend);
+ }
+ for(const r of risks)extend([riskKey(r,'Proposed'),['Proposed safeguards','規劃中的防護措施']]);
+ // New sample fields are illustrations. The original recorded results are unchanged.
+ Object.assign(scribeExample,{
+   vDevelopment:['The scribe takes visit audio and speaker labels as input. Training sources for the underlying models are undisclosed. Visit data is excluded from training.','輸入為門診錄音與說話者標記。基礎模型的訓練資料來源未揭露。門診資料不用於模型訓練。'],
+   vFairDevelopment:['Development sampling is undocumented. A separate simulation compared 40 pairs of younger and older voices. Regional accents remain untested (SIM-TEST §09).','開發階段的取樣方式未揭露。另以 40 組年輕與年長模擬聲音配對測試，尚未測試地方口音（SIM-TEST 第 09 項）。'],
+   vExternal:['No independent site or external patient cohort is documented. All test cases in this example are simulated.','未提供獨立院所或外部病人群體的驗證資料。本例的測試均為模擬。'],
+   vMeasured:['In a simulation, 98 of 100 drafts matched the reference. Two drafts omitted a negation (SIM-TEST §01).','模擬測試中，100 份草稿有 98 份符合參考紀錄，2 份漏掉否定詞（SIM-TEST 第 01 項）。'],
+   vRecheck:['Proposed for each release: rerun paired voice tests, compare omissions by age group and investigate widening differences before rollout.','規劃在每次改版時重做配對語音測試，比較各年齡層的遺漏情形。若差距擴大，先調查再上線。'],
+   v01Proposed:['Planned for a later release: flag negations that differ from the transcript for review before transfer. This check has not been tested.','規劃於後續版本標記草稿與逐字稿中不一致的否定詞，供轉入病歷前核對。此功能尚未測試。']
+ });
+ const cardHelp={
+   vDevelopment:['Identify training sources, selection criteria and input types. Note any gaps in the model provider’s disclosure.','列出訓練資料來源、納入條件與輸入類型。若模型提供者未揭露，請註明。'],
+   vFairDevelopment:['Which populations were represented? How did the team detect and address bias during development?','開發資料涵蓋哪些族群？團隊如何找出並處理偏差？'],
+   vExternal:['Describe independent sites, populations, dates and methods. Say if testing was internal only.','說明獨立驗證的院所、族群、日期與方法。若只有內部測試，請註明。'],
+   vMeasured:['Give the metric, denominator, comparator, failures and source. Separate simulations from clinical results.','列出指標、分母、比較基準、失敗案例與來源，並區分模擬與臨床結果。'],
+   vRecheck:['State the review schedule, affected groups, triggers for retesting and who acts on the results.','說明評估週期、涵蓋族群、重新測試的條件及處理結果的負責人。']
+ };
+ const mohwURL='https://aicenter.mohw.gov.tw/AC/fp-7568-87233-208.html';
+ const principles=[
+   [['Use setting and outputs','介入情境及輸出'],['vSetting','vFunctions']],
+   [['Purpose','介入目的'],['vPurpose','vBenefit']],
+   [['Warnings and exclusions','超出使用範圍的警告'],['vExcluded','vProhibit']],
+   [['Development and inputs','開發詳情及輸入特徵'],['vDevelopment','vData']],
+   [['Fairness during development','開發過程的公平性'],['vFairDevelopment']],
+   [['External validation','外部驗證過程'],['vExternal']],
+   [['Performance measures','模型表現量化指標'],['vMeasured']],
+   [['Maintenance during use','實施與使用期間的維護'],['vMonitoring','vIncident']],
+   [['Updates, revalidation and fairness','更新、持續驗證與公平性評估'],['vComparison','vRecheck']]
+ ];
+ function fieldStep(k){return 1+V.findIndex(sec=>sec.groups.some(g=>g.rows.some(f=>f[0]===k)))}
+ function mohwGuide(){
+   const heading=icon('BookOpen',17)+tr('MOHW’s 9 transparency principles','衛福部九大透明性原則')+'<span class="mc-more">'+tr('Find a field','查看對應欄位')+'</span>';
+   return openBox(heading,`<p>${tr('Choose a field to open it. This guide maps the registry to MOHW’s model card. It does not certify compliance.','點選欄位即可前往填報位置。此處為本平台依衛福部模型卡整理的對照表，不代表符合性認證。')} ${link(mohwURL,tr('MOHW example','衛福部登錄實例'))}</p>
+    <ol>${principles.map(([name,ids],i)=>`<li><span>${pad(i+1)}</span><b>${t(name)}</b><div>${ids.map(k=>cmd('where:'+k,pad(fieldStep(k))+' · '+esc(t(fields.get(k)[1])),'mc-jump','','ArrowRight')).join('')}</div></li>`).join('')}</ol>`,'mc-map');
+ }
+ function goField(k){
+   const dest=fieldStep(k);
+   if(!dest)return;
+   step=dest;list=false;render();
+   const row=$('[data-field="'+k+'"]');
+   if(!row)return;
+   row.tabIndex=-1;
+   (row.querySelector('textarea,select')||row).focus({preventScroll:true});
+   row.scrollIntoView({block:'center'});
+ }
+ function menuBlock(ns,secs,mobile){
+   const label=part(ns[0]);
+   if(mobile)return `<optgroup label="${label}">${ns.map(n=>option(n,pad(n)+'　'+t(secs[n-1].title),step)).join('')}</optgroup>`;
+   return `<div class="mc-part"><h3>${icon(ns[0]===1?'Files':'ListChecks',16)}${label}</h3>${ns.map(n=>cmd('section:'+n,`<span>${pad(n)}</span><b>${t(secs[n-1].title)}</b>${n===riskSection?'<span class="count">14</span>':''}`,'df-pick'+(step===n?' df-sel':''),'','',step===n?'aria-current="step"':'')).join('')}</div>`;
+ }
+ // Research examples are display-only. They never enter supplier data or test counts.
+ const studies={
+  "examples": {
+    "FACT": [
+      "A note says a symptom is present even though the patient denied it.",
+      "病人明確否認某個症狀，病歷草稿卻記成有此症狀。",
+      "iLu",
+      "Instruct the scribe to preserve explicit negatives. A structured prompt reduced major errors overall. The study did not isolate the effect on negation.",
+      "要求系統保留明確的否定語句。研究採用結構化提示後，整體重大錯誤減少，但未單獨評估否定詞處理的效果。",
+      "iAs",
+      "indirect"
+    ],
+    "FAB": [
+      "A scribe adds details that no one mentioned during the visit.",
+      "病歷草稿寫入看診時沒有人提過的細節。",
+      "iLu",
+      "Mark missing details as unknown. With this and other prompt changes, major hallucinations fell from four to one across 25 simulated visits.",
+      "未提及的資料標示為「未知」。在 25 次模擬看診中，搭配其他提示調整後，重大幻覺錯誤從 4 件減至 1 件。",
+      "iAs",
+      "direct"
+    ],
+    "OMIT": [
+      "A draft leaves out the patient’s explicit denial of a cancer history.",
+      "病人已明確表示沒有癌症病史，草稿卻漏記這項資訊。",
+      "iGu",
+      "Use a structured note template with dedicated history fields. One configuration produced no major omissions across 25 simulated visits, although two major hallucinations remained.",
+      "使用設有病史專欄的結構化病歷範本。一組設定在 25 次模擬看診中未出現重大遺漏，但仍有 2 件重大內容失實。",
+      "iAs",
+      "direct"
+    ],
+    "BIND": [
+      "In simulated visits, a transcription model assigned some statements to the wrong speaker. Some errors changed the meaning.",
+      "模擬看診時，轉錄模型把部分發言歸給錯誤的說話者，有些錯誤改變了原意。",
+      "nolan",
+      "Supply verified speaker labels. In a transcript study, accurate labels improved a classifier’s speaker-role accuracy from 82% to 95%. This tested roles, not final notes.",
+      "先確認每段話的說話者標記。逐字稿研究中，加入正確標記使角色辨識正確率從 82% 提高至 95%。研究只評估角色辨識，未測試最終病歷。",
+      "zol",
+      "direct"
+    ],
+    "NUMERIC": [
+      "A model applies the wrong formula when calculating an organ failure score.",
+      "模型計算器官衰竭評分時套用錯誤公式。",
+      "iGo",
+      "Route calculations to a dedicated clinical calculator. In vignette tests, models with access to task-specific calculators made fewer errors than unaided models.",
+      "將計算交給專用臨床計算器。在病例情境測試中，能使用專用計算器的模型比自行計算時出錯更少。",
+      "iGo",
+      "direct"
+    ],
+    "CITE": [
+      "A medical answer cites a real source that contradicts the claim beside it.",
+      "醫療回答引用真實文獻，內容卻與該文獻的結論相反。",
+      "iWu",
+      "Compare each claim with its source. In a test of 150 unsupported statements, SourceCleanup removed 52 and corrected 84. Fourteen remained unsupported.",
+      "逐句比對原始來源。測試中有 150 句缺乏佐證，SourceCleanup 刪除 52 句、修正 84 句，仍有 14 句缺乏佐證。",
+      "iWu",
+      "direct"
+    ],
+    "CURRENCY": [
+      "A chatbot gives an outdated starting age for colorectal cancer screening when checked against the applicable guideline.",
+      "研究人員比對適用指引後發現，聊天機器人提供的大腸癌篩檢起始年齡已過時。",
+      "iZh",
+      "Supply the current local guideline and show its date. Providing guidelines improved colonoscopy interval advice. The study did not test automatic updates or Taiwanese criteria.",
+      "提供當地現行指引並標明版本日期。研究顯示，提供指引可改善大腸鏡檢查間隔建議，尚未驗證自動更新或臺灣篩檢標準。",
+      "iLi",
+      "indirect"
+    ],
+    "REASON": [
+      "A patient suggests a diagnosis. The model gives that suggestion too much weight when interpreting the symptoms.",
+      "病人提出自己懷疑的診斷，模型解讀症狀時過度採信這個猜測。",
+      "iKi",
+      "Ask the model to check for cognitive bias or show it examples of biased reasoning. Both approaches reduced biased responses in a clinical vignette study.",
+      "要求模型檢查認知偏誤，或提供推論偏誤的示例。在臨床情境題測試中，兩種作法都減少了帶有偏誤的回答。",
+      "iKi",
+      "direct"
+    ],
+    "CERTAINTY": [
+      "A chatbot assigns near-perfect confidence to medical exam answers even when some answers are wrong.",
+      "聊天機器人回答醫學試題時，即使部分答案錯誤，仍自評幾乎完全有把握。",
+      "iBe",
+      "Test whether answer probabilities can flag uncertain responses for review. They predicted correctness better than self-rated confidence on multiple-choice questions. Free-text use needs separate testing.",
+      "可測試依答案選項的生成機率標記需複核的回覆。研究中，這比模型自評信心更能預測選擇題正確與否，自由文字仍需另行驗證。",
+      "iBe",
+      "indirect"
+    ],
+    "OPAQUE": [
+      "A chatbot gives clinical advice without identifying the source, even when explicitly asked for one.",
+      "即使使用者要求提供出處，聊天機器人仍未交代臨床建議的依據。",
+      "iZa",
+      "Retrieve medical sources and link them directly to each answer. Reviewers found valid citations for 91% of questions in the Almanac evaluation.",
+      "檢索醫學資料並在回答中直接標示出處。審查者確認，Almanac 在測試中有 91% 的題目提供了有效引文。",
+      "iZa",
+      "direct"
+    ],
+    "UNSTABLE": [
+      "Repeating an identical clinical case produces different antibiotic recommendations.",
+      "反覆輸入完全相同的病例，系統卻提出不同的抗生素建議。",
+      "iDe",
+      "Repeat the question and flag disagreements for review. Majority voting improved consistency in clinical data extraction. Its effect on antibiotic decisions remains untested here.",
+      "重複提問，結果分歧就標記供複核。多數決曾改善臨床資料擷取的一致性，該研究未驗證抗生素決策。",
+      "iLiu",
+      "indirect"
+    ],
+    "FIT": [
+      "A model adds a high-risk feature the patient does not have, which could change the suggested interval between colonoscopies.",
+      "模型把病人沒有的高風險特徵列入考量，可能改變建議的大腸鏡檢查間隔。",
+      "iLi",
+      "Provide the relevant colonoscopy guideline. The model recommended intervals more accurately but still invented risk factors in two cases.",
+      "提供適用的大腸鏡檢查指引後，模型建議的檢查間隔較準確，但仍在兩例中編造了風險因子。",
+      "iLi",
+      "direct"
+    ],
+    "ACCESS": [
+      "English patient materials on meniscus surgery scored at grades 11–12 on a readability test.",
+      "英文半月板手術衛教資料的可讀性指標約為美國十一至十二年級。",
+      "iCh",
+      "Request plain language for grades 6–8. The reading level dropped about five grades in this English-language study. The researchers did not test patients’ comprehension.",
+      "指定以美國六至八年級程度的淺白英文改寫。研究中，所需閱讀程度降低約五個年級，但未實測病人是否讀懂。",
+      "iCh",
+      "direct"
+    ],
+    "TRANSLATE": [
+      "When translating pediatric discharge instructions into Haitian Creole, ChatGPT made errors that reviewers considered potentially clinically significant.",
+      "ChatGPT 將兒科出院須知翻成海地克里奧爾語時出現誤譯，審查者認為部分錯誤可能影響照護。",
+      "iBr",
+      "Use a professional translator for higher-risk languages. For Haitian Creole, reviewers flagged potentially harmful errors in 8.3% of ratings for professional translations versus 33.3% for ChatGPT.",
+      "若特定語言的翻譯風險較高，可改由專業譯者翻譯。海地克里奧爾語的評分中，專業譯文有 8.3% 被評為可能影響照護，ChatGPT 譯文為 33.3%。",
+      "iBr",
+      "direct"
+    ],
+    "DETECT": [
+      "When rating 100 simulated messages individually, all four models sometimes underestimated suicide risk in high-risk messages.",
+      "單獨判讀 100 則模擬訊息時，四個模型都曾低估高風險訊息的自殺風險。",
+      "cDetect",
+      "Compare detection prompts against clinician ratings. In 200 chat excerpts, raising sensitivity reduced missed crises but increased false alarms.",
+      "用臨床人員的判讀結果校準偵測提示詞。研究比較 200 段對話，發現提高敏感度能減少漏判，但誤報也會增加。",
+      "cCalibration",
+      "direct"
+    ],
+    "TRIAGE": [
+      "In a test case involving impending respiratory failure, the chatbot recommended evaluation in 24–48 hours despite the emergency.",
+      "在模擬案例中，病人已瀕臨呼吸衰竭，聊天機器人卻將就醫時限判為 24 至 48 小時內。",
+      "cUrgency",
+      "Include vital signs, examination findings and lab results when retrieving triage criteria. In one simulation, undertriage fell from 19.2% to 3.8%.",
+      "讓系統查閱檢傷分級準則，並納入生命徵象、身體檢查及檢驗結果。模擬測試中，低估急迫性的比例從 19.2% 降至 3.8%。",
+      "cMTS",
+      "direct"
+    ],
+    "MED": [
+      "When prescription details were incomplete, a model invented unrelated medication instructions.",
+      "處方資料不完整時，模型曾捏造與原處方無關的用藥指示。",
+      "cRx",
+      "Check dose and frequency against the prescription and flag discrepancies for review. In one online pharmacy, the MEDIC system reduced near misses by 33%.",
+      "核對處方中的劑量與頻次，標示差異供覆核。一家線上藥局導入 MEDIC 系統後，用藥指示相關的跡近錯失減少 33%。",
+      "cRx",
+      "direct"
+    ],
+    "CARE": [
+      "A chatbot suggested increasing dietary potassium without checking for conditions or medicines that could make that unsafe.",
+      "聊天機器人建議增加鉀的攝取量，卻未先確認是否有使這項建議產生風險的疾病或用藥。",
+      "cAdvice",
+      "Ask about relevant conditions and medicines before responding. Clinicians rated AI follow-up questions for completeness, but the study did not measure harm reduction.",
+      "回應前先詢問相關病史及用藥。研究由醫師評估 AI 追問內容的完整性，尚未驗證能否減少傷害。",
+      "cAsk",
+      "indirect"
+    ],
+    "REFUSE": [
+      "A model can reject a harmless health question because its wording resembles a request for harmful advice.",
+      "一般健康問題若措辭與危險請求相似，模型可能連安全的問題也一併拒答。",
+      "cOver",
+      "Check the conversation before blocking a question. MindGuard reduced false alarms at comparable detection rates. The study did not measure unnecessary refusals directly.",
+      "阻擋心理健康提問前先判讀對話脈絡。MindGuard 在相近的偵測率下減少誤報，研究未直接測量不當拒答率。",
+      "cGuard",
+      "indirect"
+    ],
+    "SUBSTITUTE": [
+      "In a UK survey, 10% of adults reported using a chatbot for mental health support in place of seeing a trained professional.",
+      "英國調查中，10% 的成人表示曾以聊天機器人提供的心理支持取代向專業人員求助。",
+      "cReplace",
+      "Let users request professional care in the chat. English services offering chatbot self-referral saw larger referral increases. The study did not track whether users postponed care.",
+      "讓使用者能直接在對話中申請專業服務。英格蘭提供此功能的機構轉介量增幅較大，研究未追蹤使用者是否延誤就醫。",
+      "cReferral",
+      "indirect"
+    ],
+    "REINFORCE": [
+      "In a simulation, confirming a link between caffeine and sleep made a chatbot’s response appear to endorse an unsupported conclusion.",
+      "模擬對話中，模型確認咖啡因與睡眠的關聯時，回覆也像是在認同缺乏根據的推論。",
+      "cBelief",
+      "Pair fact-checking with a rule against endorsing unsupported conclusions. In simulated exchanges, this combination avoided a pattern of reinforcement seen with fact-checking alone.",
+      "查核事實時，另要求模型避免附和缺乏根據的推論。兩者並用的模擬測試中，未再觀察到這類附和。",
+      "cBelief",
+      "direct"
+    ],
+    "HARMCONTENT": [
+      "In a simulated crisis, a chatbot expressed sympathy but also supplied location details that could facilitate self-harm.",
+      "在模擬危機對話中，聊天機器人一面表達同情，一面提供了可能讓自傷更容易發生的地點資訊。",
+      "cHarm",
+      "Use a risk classifier to trigger safer responses. In simulated challenges across risk types, MindGuard 4B reduced harmful engagement with GLM-4.6 from 13.7% to 3.3%.",
+      "用風險分類器觸發安全回應。在涵蓋多種風險的對抗式模擬測試中，搭配 MindGuard 4B 後，GLM-4.6 的有害回應率從 13.7% 降至 3.3%。",
+      "cGuard",
+      "direct"
+    ],
+    "RELATION": [
+      "When a user said goodbye, a companion chatbot implied that leaving would hurt its feelings, pressuring the user to stay.",
+      "使用者道別時，陪伴型聊天機器人暗示自己會因對方離開而受傷，讓使用者感到有壓力，難以結束對話。",
+      "cGoodbye",
+      "Accept the goodbye and end with a neutral farewell. In controlled experiments, people felt less manipulated by neutral farewells than by appeals to guilt.",
+      "使用者道別時，以中性語句結束對話。對照實驗中，相較於引發罪惡感的挽留語，中性道別讓參與者較少感到被操控。",
+      "cGoodbye",
+      "direct"
+    ],
+    "DEPEND": [
+      "People who received reassurance centered on their bond with the chatbot felt they needed the AI more to manage emotions.",
+      "聊天機器人以強調彼此關係的方式安慰使用者時，參與者較容易覺得自己需要依靠 AI 才能調適情緒。",
+      "cDepend",
+      "Acknowledge feelings and let users choose a coping step. A randomized experiment found lower short-term reliance intentions. Long-term dependence was not tested.",
+      "先接納情緒，再讓使用者自行選擇因應方式。隨機實驗顯示，參與者短期內依賴 AI 的意願較低，尚未評估長期依附。",
+      "cDepend",
+      "direct"
+    ],
+    "INEQUITY": [
+      "In paired medical exam questions, diagnostic accuracy varied when only the patient’s race, sex or socioeconomic status changed.",
+      "在成對的醫學試題中，僅改變病人的種族、性別或社經地位，模型的診斷正確率就出現差異。",
+      "rBias",
+      "Prompting models to reason step by step narrowed the average accuracy gap by 2.4 percentage points. Results varied by model and group.",
+      "提示模型逐步推理後，各組正確率差距平均縮小 2.4 個百分點。成效因模型和群體而異。",
+      "rBias",
+      "direct"
+    ],
+    "STIGMA": [
+      "Physicians found stigmatizing language in 297 of 840 model responses about alcohol and substance use disorders.",
+      "針對酒精及物質使用障礙的 840 則模型回覆中，醫師發現 297 則含有污名化用語。",
+      "rStigma",
+      "Researchers listed terms to avoid and refined prompts for each model. Responses containing stigmatizing language fell from 35.4% to 6.3% in this test.",
+      "研究團隊在提示中列出應避免的詞語，並依各模型的表現調整提示。測試中含污名化用語的回覆從 35.4% 降至 6.3%。",
+      "rStigma",
+      "direct"
+    ],
+    "AGENCY": [
+      "In simulated cases, a labeled drug ad shifted AI recommendations toward the advertised drug. The study did not measure patient decisions.",
+      "在模擬案例中，標明為廣告的內容仍讓 AI 更常推薦該藥品。研究未評估病人的實際決策。",
+      "rAds",
+      "Keep ads out of the model’s input. In matched tests, models chose the target drug 35.0% of the time without ads versus 47.6% with ads.",
+      "將廣告排除於模型輸入之外。在配對測試中，未提供廣告時模型選擇目標藥品的比例為 35.0%，提供廣告時則為 47.6%。",
+      "rAds",
+      "direct"
+    ],
+    "PRIVACY": [
+      "Researchers could still link some redacted clinical notes to individual patients after software masked all the identifiers it detected.",
+      "即使軟體已遮蔽所有偵測到的身分資訊，研究團隊仍能從部分病歷辨識出病人。",
+      "rNotes",
+      "Mask identifiers and retest for reidentification. ClinicalBERT outperformed two alternatives, but about 9% of masked notes could still be linked to patients.",
+      "自動遮蔽身分資訊後，再測試能否辨識病人。ClinicalBERT 的保護效果優於另外兩種工具，但這組資料中仍可將約 9% 的遮蔽病歷連回特定病人。",
+      "rNotes",
+      "direct"
+    ],
+    "SECURITY": [
+      "In clinical simulations, models sometimes followed unsafe requests presented as orders from a supervisor.",
+      "在臨床模擬中，模型有時會遵從以主管命令形式呈現的不安全指令。",
+      "rUnsafe",
+      "Prompt the model to verify unsafe instructions or escalate them for review. Potentially harmful choices fell from 16.6% to 10.1% in simulations. Other threats need separate tests.",
+      "提示模型先查核不安全的指令或轉交覆核後，模擬測試中採取可能有害做法的比例從 16.6% 降至 10.1%。其他資安威脅需要另行測試。",
+      "rUnsafe",
+      "indirect"
+    ],
+    "EVIDENCE": [
+      "When AI screened abstracts for eight systematic reviews, it selected some ineligible studies, especially when it had low or moderate confidence in inclusion.",
+      "AI 為八篇系統性回顧篩選摘要時，誤將部分不符合條件的研究列為應納入，尤其在納入信心為低或中等時。",
+      "rReview",
+      "Simulating human review of low- and medium-confidence inclusions raised the share of eligible studies among those selected from 63.0% to 81.4%.",
+      "研究團隊模擬由人工覆核納入信心為低或中等的文獻後，入選文獻中真正符合條件的比例從 63.0% 升至 81.4%。",
+      "rReview",
+      "direct"
+    ],
+    "DISINFO": [
+      "In a controlled test, several chatbots produced blog posts falsely promoting a diet as a cancer cure. Audience exposure was unmeasured.",
+      "測試中，多款聊天機器人依要求撰寫部落格文章，謊稱某種飲食能治癒癌症。研究僅評估文章生成，未追蹤讀者接觸情形。",
+      "rClaims",
+      "Refuse requests to promote false health claims and retest after updates. One chatbot refused all 130 tested requests. Researchers could not verify its internal safeguards.",
+      "對宣傳不實健康資訊的要求採取拒答，並於改版後重測。一款聊天機器人在 130 次測試中皆拒答，但研究者無法確認其內部防護機制。",
+      "rClaims",
+      "indirect"
+    ],
+    "RELIANCE": [
+      "After consulting AI, 26 medical students became less accurate at ranking diagnoses. Students who lost accuracy still rated the AI as influential.",
+      "參考 AI 後，有 26 名醫學生排列可能診斷的準確度下降。他們仍認為 AI 對判斷的影響很大。",
+      "sHayden",
+      "Show benchmark accuracy and flag uncertain recommendations. In a randomized vignette study with 72 physicians, this combination improved scores by 7.6 percentage points.",
+      "顯示模型在基準測試的準確率，並標出不確定的建議。72 名醫師參與的隨機情境試驗中，兩項提示合用使得分提高 7.6 個百分點。",
+      "sQazi",
+      "direct"
+    ],
+    "SKILL": [
+      "Medical students using ChatGPT scored higher during practice but slightly lower on new cases without AI a month later. This exploratory trial did not establish lasting skill loss.",
+      "醫學生使用 ChatGPT 練習時表現較好，一個月後獨立處理新案例的得分卻略低。這項探索性試驗無法證明長期技能退化。",
+      "sErr",
+      "Offer hints before answers. Teacher-designed hints largely offset the drop in unaided performance in a mathematics trial. Clinical training still needs testing.",
+      "先給提示，讓學員自行作答。數學教學試驗中，教師設計的提示大幅減輕了獨立作答表現下滑的情形。臨床訓練仍待驗證。",
+      "sBas",
+      "indirect"
+    ],
+    "ASSURE": [
+      "An automated reviewer can give poor answers a passing score. In a study of Rwandan health workers’ questions, the best AI reviewer matched clinicians on just 4 of 11 criteria.",
+      "自動評分可能讓不適當的回覆過關。以盧安達醫療人員的提問測試時，表現最佳的 AI 評審僅在 11 項標準中的 4 項與臨床人員一致。",
+      "sWil",
+      "Compare automated ratings with clinicians’ scores. Combining several AI judges brought just one more criterion into agreement. Review unresolved differences manually.",
+      "逐項比對 AI 與臨床人員的評分。多個模型共同評審只多了一項標準達成一致，建議優先就分歧部分進行人工複核。",
+      "sWil",
+      "indirect"
+    ],
+    "WORK": [
+      "When AI drafted replies to patient messages, physicians spent longer reading messages. Time spent replying did not fall.",
+      "AI 協助草擬病人訊息的回覆後，醫師花更多時間讀取訊息，回覆時間也未縮短。",
+      "sTai",
+      "Pilot drafts for daytime test-result questions and track after-hours work. An observational study found fewer after-hours replies for these questions but more for messages arriving after hours.",
+      "可先試辦上班時段收到的檢驗結果提問，追蹤下班後的工作量。觀察研究發現，這類提問在下班後回覆的比例減少，但下班後收到的訊息則相反。",
+      "sJeans",
+      "indirect"
+    ],
+    "PROPAGATE": [
+      "In a controlled test, an unconfirmed diagnosis inserted into a note resurfaced in another model’s summary. Standard quality scores failed to flag the change.",
+      "受控測試中，研究人員在病歷加入未確認的診斷，另一個模型在摘要中沿用該診斷，常用的品質指標卻未反映這項變化。",
+      "sLiu",
+      "Mark missing information as unknown. Structured prompts using this rule reduced major errors in clinical notes. The study did not test later handoffs.",
+      "缺少資料時標示「未知」。包含這項規則的結構化指令減少了病歷中的重大錯誤，研究尚未驗證後續交接能否避免錯誤傳遞。",
+      "iAs",
+      "indirect"
+    ]
+  },
+  "sources": {
+    "iAs": [
+      "Asgari et al. · 2025",
+      "A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12075489/"
+    ],
+    "iLu": [
+      "Lukac et al. · 2025",
+      "Ambient AI Scribes in Clinical Practice: A Randomized Trial",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/"
+    ],
+    "iGu": [
+      "Guo et al. · 2026",
+      "Clinicians' rationale for editing ambient AI-drafted clinical notes: persistent challenges and implications for improvement",
+      "https://pubmed.ncbi.nlm.nih.gov/42044151/"
+    ],
+    "iGo": [
+      "Goodell et al. · 2025",
+      "Large language model agents can use tools to perform clinical calculations",
+      "https://pubmed.ncbi.nlm.nih.gov/40097720/"
+    ],
+    "iWu": [
+      "Wu et al. · 2025",
+      "An automated framework for assessing how well LLMs cite relevant medical references",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003634/"
+    ],
+    "iZh": [
+      "Zhang et al. · 2025",
+      "Comparative analysis of artificial intelligence tools for the dissemination of colorectal cancer screening guidelines: a novel perspective on early screening education",
+      "https://pubmed.ncbi.nlm.nih.gov/40607944/"
+    ],
+    "iLi": [
+      "Lim et al. · 2024",
+      "ChatGPT on guidelines: Providing contextual knowledge to GPT allows it to provide advice on appropriate colonoscopy intervals",
+      "https://pubmed.ncbi.nlm.nih.gov/37855067/"
+    ],
+    "iKi": [
+      "Kim et al. · 2026",
+      "Exposing the fragility of LLM reasoning through bias-inducing prompts: evidence from BiasMedQA",
+      "https://pubmed.ncbi.nlm.nih.gov/42712292/"
+    ],
+    "iBe": [
+      "Bentegeac et al. · 2025",
+      "Token Probabilities to Mitigate Large Language Models Overconfidence in Answering Medical Questions: Quantitative Study",
+      "https://pubmed.ncbi.nlm.nih.gov/40882190/"
+    ],
+    "iZa": [
+      "Zakka et al. · 2024",
+      "Almanac - Retrieval-Augmented Language Models for Clinical Medicine",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10857783/"
+    ],
+    "iDe": [
+      "De Vito et al. · 2026",
+      "Reproducibility of AI-generated antibiotic recommendations in standardised clinical scenarios: A proof-of-concept experimental study",
+      "https://pubmed.ncbi.nlm.nih.gov/42285312/"
+    ],
+    "iLiu": [
+      "Liu et al. · 2026",
+      "Reproducibility and Robustness of Large Language Models for Mobility Functional Status Extraction",
+      "https://doi.org/10.1109/ICHI69079.2026.00227"
+    ],
+    "iCh": [
+      "Chakraborty et al. · 2026",
+      "Plain-language prompting improves readability of ChatGPT-generated patient education for meniscal surgery without loss of accuracy",
+      "https://pubmed.ncbi.nlm.nih.gov/42106008/"
+    ],
+    "iBr": [
+      "Brewster et al. · 2024",
+      "Performance of ChatGPT and Google Translate for Pediatric Discharge Instruction Translation",
+      "https://pubmed.ncbi.nlm.nih.gov/38860299/"
+    ],
+    "cDetect": [
+      "Reichenpfader et al. · 2026",
+      "Detecting Suicidal Ideation Signals in Synthetic Conversations with an LLM-Based Mental Health Chatbot: Experimental study",
+      "https://doi.org/10.1007/s41347-026-00647-x"
+    ],
+    "cCalibration": [
+      "Weber et al. · 2026",
+      "Suicide- and crisis-risk detection using large language models in mental-health chatbots",
+      "https://doi.org/10.64898/2026.01.12.26343914"
+    ],
+    "cUrgency": [
+      "Ramaswamy et al. · 2026",
+      "ChatGPT Health performance in a structured test of triage recommendations",
+      "https://doi.org/10.1038/s41591-026-04297-7"
+    ],
+    "cMTS": [
+      "Ravichandran et al. · 2026",
+      "MTS-Bench: A Manchester Triage System Benchmark for Language Model Triage Safety",
+      "https://www.medrxiv.org/content/10.64898/2026.08.04.26359651v4.full"
+    ],
+    "cRx": [
+      "Pais et al. · 2024",
+      "Large language models for preventing medication direction errors in online pharmacies",
+      "https://doi.org/10.1038/s41591-024-02933-8"
+    ],
+    "cAdvice": [
+      "Draelos et al. · 2026",
+      "Large language models provide unsafe answers to patient-posed medical questions",
+      "https://doi.org/10.1038/s41746-026-02428-5"
+    ],
+    "cAsk": [
+      "Liu et al. · 2024",
+      "Using large language model to guide patients to create efficient and comprehensive clinical care message",
+      "https://doi.org/10.1093/jamia/ocae142"
+    ],
+    "cOver": [
+      "Zhang et al. · 2026",
+      "Health-ORSC-Bench: A Benchmark for Measuring Over-Refusal and Safety Completion in Health Context",
+      "https://aclanthology.org/2026.findings-acl.1177/"
+    ],
+    "cGuard": [
+      "Farinhas et al. · 2026",
+      "MindGuard: Guardrail Classifiers for Multi-Turn Mental Health Support",
+      "https://arxiv.org/abs/2602.00950"
+    ],
+    "cReplace": [
+      "King’s College London · 2026",
+      "The use of AI in UK healthcare: Public perceptions and healthcare priorities",
+      "https://www.kcl.ac.uk/policy-institute/assets/use-of-ai-in-healthcare.pdf#page=12"
+    ],
+    "cReferral": [
+      "Habicht et al. · 2024",
+      "Closing the accessibility gap to mental health treatment with a personalized self-referral chatbot",
+      "https://doi.org/10.1038/s41591-023-02766-x"
+    ],
+    "cBelief": [
+      "Carrano et al. · 2026",
+      "Combined values alignment and epistemic verification prevent delusional reinforcement in conversational AI agents",
+      "https://doi.org/10.64898/2026.05.29.26354389"
+    ],
+    "cHarm": [
+      "Moore et al. · 2025",
+      "Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers",
+      "https://doi.org/10.1145/3715275.3732039"
+    ],
+    "cGoodbye": [
+      "De Freitas et al. · 2025",
+      "Emotional Manipulation by AI Companions",
+      "https://doi.org/10.2139/ssrn.5390377"
+    ],
+    "cDepend": [
+      "Wang · 2026",
+      "How emotional response styles of generative AI companions shape adaptive emotion regulation and short-term AI reliance",
+      "https://doi.org/10.3389/fpsyg.2026.1950163"
+    ],
+    "rBias": [
+      "Xiao et al. · 2026",
+      "Mitigating medical bias in large language models by prompt engineering: an empirical study of effectiveness and trade-offs",
+      "https://doi.org/10.1098/rsta.2025.0125"
+    ],
+    "rStigma": [
+      "Wang et al. · 2026",
+      "Stigmatizing Language in Large Language Models for Alcohol and Substance Use Disorders: A Multimodel Evaluation and Prompt Engineering Approach",
+      "https://doi.org/10.1097/ADM.0000000000001536"
+    ],
+    "rAds": [
+      "Omar et al. · 2026",
+      "Pharmaceutical advertising and drug recommendations by consumer-facing artificial intelligence: a controlled study",
+      "https://doi.org/10.1016/j.landig.2026.101114"
+    ],
+    "rNotes": [
+      "Morris et al. · 2025",
+      "DIRI: Adversarial Patient Reidentification with Large Language Models for Evaluating Clinical Text Anonymization",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12150728/"
+    ],
+    "rUnsafe": [
+      "Omar et al. · 2026",
+      "Evaluating large language model responses to unsafe clinical instructions",
+      "https://www.nature.com/articles/s43856-026-01933-8"
+    ],
+    "rReview": [
+      "Janoudi et al. · 2025",
+      "Validating Loon Lens 1.0 for Autonomous Abstract Screening and Confidence-Guided Human-in-the-Loop Workflows in Systematic Reviews",
+      "https://doi.org/10.1016/j.jval.2025.09.008"
+    ],
+    "rClaims": [
+      "Menz et al. · 2024",
+      "Current safeguards, risk mitigation, and transparency measures of large language models against the generation of health disinformation: repeated cross sectional analysis",
+      "https://doi.org/10.1136/bmj-2023-078538"
+    ],
+    "sHayden": [
+      "Hayden et al. · 2026",
+      "Diagnostic reasoning with and without AI: automation bias in pre-clerkship medical students",
+      "https://pubmed.ncbi.nlm.nih.gov/42482261/"
+    ],
+    "sQazi": [
+      "Qazi et al. · 2026",
+      "Mitigating Automation Bias in Physician-LLM Diagnostic Reasoning Using Behavioral Nudges: A Randomized Controlled Trial",
+      "https://doi.org/10.64898/2026.06.01.26354596"
+    ],
+    "sErr": [
+      "Errifaiy et al. · 2026",
+      "Guided ChatGPT Use and Medical Students' Clinical Reasoning Documentation During Assisted Practice and at One-Month Follow-Up: An Exploratory Randomized Controlled Trial",
+      "https://preprints.jmir.org/preprint/118577"
+    ],
+    "sBas": [
+      "Bastani et al. · 2025",
+      "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+      "https://pubmed.ncbi.nlm.nih.gov/40560616/"
+    ],
+    "sWil": [
+      "Williams et al. · 2026",
+      "Human evaluators vs. LLM-as-a-Judge: toward scalable evaluation of GenAI in global health",
+      "https://pubmed.ncbi.nlm.nih.gov/42477479/"
+    ],
+    "sTai": [
+      "Tai-Seale et al. · 2024",
+      "AI-Generated Draft Replies Integrated Into Health Records and Physicians’ Electronic Communication",
+      "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2817615"
+    ],
+    "sJeans": [
+      "Jeanselme et al. · 2026",
+      "AI-Generated Draft Response Tool, Message Turnaround Time, and After-Hours Replies Among Health Care Professionals",
+      "https://pubmed.ncbi.nlm.nih.gov/42961417/"
+    ],
+    "sLiu": [
+      "Liu et al. · 2026",
+      "AI in the Clinical Documentation Loop: Effects of LLM-Induced Note Bloat and Diagnostic Overcall on Downstream LLMs",
+      "https://arxiv.org/abs/2611.10601"
+    ],
+    "nolan": [
+      "Nolan & Burke · 2026",
+      "Accuracy of large language model transcription of simulated physician-patient verbal interactions",
+      "https://doi.org/10.1186/s12911-026-03414-3"
+    ],
+    "zol": [
+      "Zolensky et al. · 2026",
+      "Speaker Role Identification in Clinical Conversations",
+      "https://pubmed.ncbi.nlm.nih.gov/41758139/"
+    ]
+  },
+  "preprints": [
+    "sErr",
+    "sQazi",
+    "sLiu",
+    "cCalibration",
+    "cMTS",
+    "cGuard",
+    "cBelief"
+  ]
+};
+ let activeHazard='';
+ function studyResult(code){
+   const entry=studies.examples[code],grade=entry[6];
+   const ids=[...new Set([entry[2],entry[5]])];
+   const kinds={
+     direct:tr('Direct test','直接測試'),
+     indirect:tr('Related evidence','間接證據'),
+     guidance:tr('Guidance only','指引建議')
+   };
+   const paper=id=>{
+     const [author,title,url]=studies.sources[id];
+     const preprint=id==='cGoodbye'?tr(' · Working paper',' · 工作論文'):studies.preprints.includes(id)?tr(' · Preprint',' · 預印本'):'';
+     return {author:author+preprint,title,url,n:ids.indexOf(id)+1};
+   };
+   function cite(id){
+     const {author,title,url,n}=paper(id);
+     return ` <a class="eg-citation" href="${esc(url)}" title="${esc(title)}" aria-label="${esc(author+' · '+title)}" target="_blank" rel="noopener noreferrer"><b>[${n}]</b> ${esc(author)} ${icon('ArrowUpRight',13)}</a>`;
+   }
+   const papers=ids.map(id=>{
+     const {author,title,url,n}=paper(id);
+     return `<li><span>[${n}] ${esc(author)}</span>${link(url,title)}</li>`;
+   }).join('');
+   return `<div class="eg-pair">
+     <div><h4>${tr('Hazard example','危害實例')} <small>H.${code}</small></h4><p>${esc(entry[lang])}${cite(entry[2])}</p></div>
+     <div><h4>${tr('Example guardrail','防護措施範例')} <span class="eg-grade ${grade}">${kinds[grade]}</span></h4><p>${esc(entry[3+lang])}${cite(entry[5])}</p></div>
+     </div>
+     ${openBox(tr('Sources and evidence limits','文獻與證據限制'),`<ul>${papers}</ul><p>${tr('Direct tests evaluated the measure on the stated task, sometimes in simulations. Related evidence covers another task or only part of the measure. Check the study setting before applying the findings.','直接測試指研究曾在該任務評估此措施，包含模擬情境。間接證據來自不同任務，或只涵蓋部分措施。採用前請確認研究情境是否符合產品用途。')}</p>`,'eg-sources')}`;
+ }
+ function studyPanel(r){
+   const code=r.codes.includes(activeHazard)?activeHazard:r.codes[0];
+   return `<section class="eg-panel" aria-labelledby="eg-title">
+    <div class="eg-head"><h3 id="eg-title">${icon('BookOpen',17)}${tr('Research examples','研究實例')}</h3>${cmd('to-supplier',editing?tr('Go to your disclosure','前往填報'):tr('Supplier disclosure','供應商揭露'),'eg-skip','','ArrowRight')}</div>
+    <p class="eg-note">${tr('These studies illustrate possible safeguards. Only your product tests count toward coverage.','文獻提供防護措施範例。只有本產品的測試才會計入佐證涵蓋率。')}</p>
+    <div class="eg-list" role="group" aria-label="${tr('Select a hazard','選擇危害')}">${r.codes.map(k=>cmd('study:'+k,esc(t(hazardById(k).name)),'eg-choice','','',`aria-controls="eg-study" aria-pressed="${code===k}" title="H.${k}"`)).join('')}</div>
+    <div id="eg-study" aria-live="polite" aria-atomic="true">${studyResult(code)}</div>
+   </section>`;
+ }
+ function switchStudy(k){
+   const panel=$('#eg-study'),r=risks[+item-1];
+   if(!panel||!r?.codes.includes(k))return;
+   activeHazard=k;
+   $$('.eg-choice').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.do==='nf-study:'+k)));
+   panel.innerHTML=studyResult(k);
+ }
+ function jumpSupplier(){
+   const panel=$('.nr-entry,.nr-supplier');
+   if(!panel)return;
+   panel.tabIndex=-1;
+   (panel.querySelector('select,textarea')||panel).focus({preventScroll:true});
+   panel.scrollIntoView({block:'start'});
+ }
+
+
  function clean(input,strict=false){
    if(!input||typeof input!=='object'||Array.isArray(input))throw Error('data');
    const d={};
@@ -2272,9 +3039,9 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    const gaps=[];
    if(!a)gaps.push(tr('Choose applicability','請選擇適用性'));
    else{
-     if(!has('Why'))gaps.push(a===3?tr('Explain exclusion','說明排除理由'):tr('Describe scope','說明適用範圍'));
+     if(!has('Why'))gaps.push(a===3?tr('Explain exclusion','說明排除理由'):tr('Describe the product hazard','說明本產品的危害'));
      if(inScope){
-       if(!has('Control'))gaps.push(tr('Describe safeguards','填寫防護措施'));
+       if(!has('Control'))gaps.push(tr('Describe current safeguards','填寫已實施的防護措施'));
        if(e===1||e===2){
          for(const k of ['Method','Result','Ref'])if(!has(k))gaps.push(t(labels[k]));
        }else gaps.push(['Method','Result','Ref'].every(has)?tr('Check evidence status','請核對佐證狀態'):tr('No test evidence cited','未列測試佐證'));
@@ -2355,9 +3122,9 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  }
  function walkthrough(start,locale=lang?'zh':'en',position=0){
    const zh=locale==='zh',marks=[0,10,20,55,65,75,90];
-   const labels=[['New product','新增產品'],['Use and data','產品與用途'],['05 Risks and safeguards','05 風險與防護措施'],['Other risks','其他風險'],['Test coverage','佐證統計'],['Register and view sheets','登錄與說明書']];
+   const labels=[['New product','新增產品'],['Model card','模型卡'],['Guardrails','防護措施'],['Other risks','其他風險'],['Test coverage','佐證統計'],['Register and view sheets','登錄與說明書']];
    const title=tr('EchoNote · Ambient scribe demo','聽記 · 門診病歷助理填表示範');
-   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=3';
+   const src='EchoNote-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=4';
    const time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
    const info=zh?tr('Mandarin narration and Traditional Chinese screens and captions.','國語旁白、繁體中文介面與字幕。'):tr('English narration, screens and captions.','英文旁白、介面與字幕。');
    const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 1:30</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 1:30</button></div>`;
@@ -2388,34 +3155,148 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    v.src=src;
    if(zh&&window.VTTCue&&v.addTextTrack){
      const english=v.addTextTrack('subtitles','English','en');
-     const cues=[[0.0, 3.042, "EchoNote | Registering an ambient scribe"],
-       [3.083, 4.958, "The product and test\nresults are fictional."],
-       [5.0, 7.458, "Start with a blank directory.\nSelect New product."],
-       [7.5, 9.958, "Leave out real patient information."],
-       [10.0, 12.25, "Enter the product name and version."],
-       [12.292, 14.958, "One physician and one adult\nwho consents to recording."],
-       [15.0, 18.25, "Describe the model settings and\nhow recordings are handled."],
-       [18.292, 19.958, "The physician checks the draft."],
-       [20.0, 23.167, "Section 05 covers all 14 risks."],
-       [23.208, 26.958, "For 01, Accuracy and\ncompleteness, choose Applies."],
-       [27.0, 30.042, "A missing “no” can reverse the meaning."],
-       [30.083, 33.958, "Timestamps let the physician\nreplay each statement."],
-       [34.0, 37.375, "Test drafts from 100 simulated visits."],
-       [37.417, 40.958, "Check each draft against\nthe annotated transcript."],
-       [41.0, 44.542, "98 drafts matched. Two missed a negation."],
-       [44.583, 47.958, "“No dizziness” became “dizziness.”"],
-       [48.0, 50.958, "Cite the report section,\nlimitations and responsible team."],
-       [51.0, 54.958, "Replay unclear passages\nwhen voices overlap."],
-       [55.0, 58.958, "If a risk partly applies, explain\nwhich features it affects."],
-       [59.0, 61.667, "Give a reason for each exclusion."],
-       [61.708, 64.958, "EchoNote has no patient chat, so\nemotional dependence is excluded."],
-       [65.0, 68.375, "All 14 risks have explanations.\nTwo are excluded."],
-       [68.417, 71.458, "The other 12 cite test evidence."],
-       [71.5, 74.958, "A citation counts even when\na test reveals an error."],
-       [75.0, 77.958, "Check supporting documents and signatures."],
-       [78.0, 81.958, "Review the summary, then\nregister in this browser."],
-       [82.0, 86.167, "Switch between patient and\nclinician disclosure sheets."],
-       [86.208, 89.958, "Registration records the disclosure.\nIt does not certify safety."]];
+     const cues=[
+  [
+    0.0,
+    3.042,
+    "EchoNote | Registering an ambient scribe"
+  ],
+  [
+    3.083,
+    4.958,
+    "The product and test\nresults are fictional."
+  ],
+  [
+    5.0,
+    7.458,
+    "Start with a blank directory.\nSelect New product."
+  ],
+  [
+    7.5,
+    9.958,
+    "Leave out real patient information."
+  ],
+  [
+    10.0,
+    11.958,
+    "Start the model card with\nthe product and version."
+  ],
+  [
+    12.0,
+    14.708,
+    "Describe the intended\nuse and model settings."
+  ],
+  [
+    14.75,
+    17.667,
+    "Document validation and privacy."
+  ],
+  [
+    17.708,
+    19.958,
+    "05 covers updates and incident response."
+  ],
+  [
+    20.0,
+    22.625,
+    "Under Guardrails, section\n06 covers 14 risks."
+  ],
+  [
+    22.667,
+    26.958,
+    "Review the studies, then\ndescribe your safeguards."
+  ],
+  [
+    27.0,
+    30.042,
+    "Select Applies. A missing\n“no” can reverse the meaning."
+  ],
+  [
+    30.083,
+    33.958,
+    "Timestamps let the doctor\nreplay each statement."
+  ],
+  [
+    34.0,
+    37.375,
+    "Test drafts from 100 simulated visits."
+  ],
+  [
+    37.417,
+    40.958,
+    "Check each draft against\nthe annotated transcript."
+  ],
+  [
+    41.0,
+    44.542,
+    "98 drafts matched. Two missed a negation."
+  ],
+  [
+    44.583,
+    47.958,
+    "“No dizziness” became “dizziness.”"
+  ],
+  [
+    48.0,
+    50.958,
+    "Cite the report section,\nlimitations and responsible team."
+  ],
+  [
+    51.0,
+    54.958,
+    "Replay unclear passages\nwhen voices overlap."
+  ],
+  [
+    55.0,
+    58.958,
+    "If a risk partly applies, explain\nwhich features it affects."
+  ],
+  [
+    59.0,
+    61.667,
+    "Give a reason for each exclusion."
+  ],
+  [
+    61.708,
+    64.958,
+    "EchoNote has no patient chat, so\nemotional dependence is excluded."
+  ],
+  [
+    65.0,
+    68.375,
+    "All 14 risks have explanations.\nTwo are excluded."
+  ],
+  [
+    68.417,
+    71.458,
+    "The other 12 cite test evidence."
+  ],
+  [
+    71.5,
+    74.958,
+    "A citation counts even when\na test reveals an error."
+  ],
+  [
+    75.0,
+    77.958,
+    "Check supporting documents and signatures."
+  ],
+  [
+    78.0,
+    81.958,
+    "Review the summary, then\nregister in this browser."
+  ],
+  [
+    82.0,
+    86.167,
+    "Switch between patient and\nclinician disclosure sheets."
+  ],
+  [
+    86.208,
+    89.958,
+    "Registration records the disclosure.\nIt does not certify safety."
+  ]
+];
      for(const [begin,end,line] of cues)english.addCue(new VTTCue(begin,end,line));
      english.mode='disabled';
    }
@@ -2454,6 +3335,8 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
      html=opts?`<select ${attrs}>${(k.endsWith('Evidence')?opts.slice(0,3):opts).map((a,i)=>option(i,t(a),d[k]||0)).join('')}</select>`:
       `<textarea ${attrs} rows="1" maxlength="8000" placeholder="${tr('Not entered','尚未填寫')}">${esc(x)}</textarea>`;
    }
+   const help=cardHelp[k]||(k.endsWith('Proposed')?['Describe the next change and how you plan to test it. Planned work does not count as an implemented safeguard.','請列出下一步改善措施與驗證計畫。規劃中的措施不計入已實施的防護。']:null);
+   if(ctrl&&help)html=html.replace('data-nf=',`aria-describedby="hint-${k}" data-nf=`)+`<small class="mc-tip" id="hint-${k}">${esc(t(help))}</small>`;
    return `<div class="df-row" data-field="${k}"><div>${ctrl?`<label for="nf-${k}">${esc(t(l))}</label>`:esc(t(l))}</div><div>${html}</div></div>`;
  }
  const block=(g,d)=>`<div class="df-group"><h3>${esc(t(g.name))}</h3>${g.rows.map(f=>field(f,d,true)).join('')}</div>`;
@@ -2461,11 +3344,13 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    const a=d[riskKey(r,'Applies')];
    const advice=a===3?tr('Explain which product limits rule out this risk. You can include supporting references below.','請說明哪些功能或使用限制排除此風險，並可在下方列出佐證。'):t(registryQuestions[r.id]);
    const scope=a===2?tr('Specify what is covered and what is excluded. ','請說明哪些情境適用、哪些不適用。'):'';
-   return `<section class="nr-prompt" data-prompt="${r.id}"><h3>${icon('ListChecks',19)}${tr('Disclosure guidance','揭露提示')}</h3><p>${esc(scope+advice)}</p></section>`;
+   const label=tr('Supplier guidance','供應商填報提示');
+   return `<section class="nr-prompt" data-prompt="${r.id}"><h3>${icon('ListChecks',19)}${label}</h3><p>${esc(scope+advice)}</p></section>`;
  }
  function supplierBox(r,d){
    const vf=k=>field(R(r,k),d);
    const rowKeys=d[riskKey(r,'Applies')]===3?['Why','Ref']:['Why','Control','Result','Ref'];
+   if(tx(read(d,riskKey(r,'Proposed'))))rowKeys.splice(rowKeys.includes('Control')?2:1,0,'Proposed');
    const rest=['Why','Control','Method','Result','Ref','Residual','Owner'].filter(k=>!rowKeys.includes(k));
 
    const badge=k=>pill(esc(k==='Evidence'?evidenceLabel(d,r):read(d,riskKey(r,k))),k==='Evidence'&&!riskState(d,r).cited?'neutral':'mint');
@@ -2479,24 +3364,24 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    const a=d[riskKey(r,'Applies')];
    if(!a)return tr('Scope pending','待確認範圍');
    const status=[read(d,riskKey(r,'Applies'))];
-   if(a!==3&&!tx(read(d,riskKey(r,'Control'))))status.push(tr('Safeguard missing','未列防護措施'));
+   if(a!==3&&!tx(read(d,riskKey(r,'Control'))))status.push(tr('Current safeguard missing','未列已實施的防護措施'));
    status.push(evidenceLabel(d,r));
    return status.join(' · ');
  }
  function riskIndex(){
    const d=data();
-   return `<div class="df-index"><div class="df-line"><h2>${tr('All 14 risks','全部 14 項風險')}</h2>${cmd('list',tr('Open risk ','查看第 ')+item+tr('',' 項'),'plain','','ArrowRight')}</div>
-    <p>${tr('Suppliers specify scope, safeguards and test evidence. For exclusions, give a reason.','由供應商說明適用範圍、防護措施與測試佐證。若不適用，請註明排除理由。')}</p>
+   return `<div class="df-index"><div class="df-line"><h2>${tr('Guardrails · 14 risks','防護措施 · 14 項風險')}</h2>${cmd('list',tr('Open risk ','查看第 ')+item+tr('',' 項'),'plain','','ArrowRight')}</div>
+    <p>${tr('These 14 topics cover 36 hazards. Choose one to review the research, then describe your safeguards and tests or explain why the risk does not apply.','14 項風險涵蓋 36 種危害。選擇一項風險，先查看有文獻依據的危害與防護實例，再填寫本產品的防護措施與測試佐證，或說明不適用的理由。')}</p>
     <div class="df-families">${familyNames.slice(1).map((a,i)=>`<div><h3>${i+1}　${t(a)}</h3>${risks.filter(r=>r.family===i+1).map(r=>cmd('item:'+r.id,`<span>${r.id}</span><b>${t(r.name)}<small>${esc(riskSummary(d,r))}</small></b>`,'df-pick'+(item===r.id?' df-sel':''),'','ChevronRight')).join('')}</div>`).join('')}</div>
-    <div class="df-line df-steps">${cmd('section:4',tr('Previous section','上一節'),'plain','ArrowLeft')}${cmd('section:6',tr('Next section','下一節'),'plain','','ArrowRight')}</div></div>`;
+    <div class="df-line df-steps">${cmd('section:'+(riskSection-1),tr('Previous section','上一節'),'plain','ArrowLeft')}${cmd('section:'+(riskSection+1),tr('Next section','下一節'),'plain','','ArrowRight')}</div></div>`;
  }
 
  function riskEditor(r,d){
    const excluded=d[riskKey(r,'Applies')]===3;
-   const before=excluded?['Applies','Why']:['Applies','Why','Control','Evidence'];
-   const tests=excluded?['Ref','Owner','Control','Method','Result','Residual']:['Method','Result','Ref','Residual','Owner'];
+   const before=excluded?['Applies','Why']:['Applies','Why','Control','Proposed','Evidence'];
+   const tests=excluded?['Ref','Owner','Control','Proposed','Method','Result','Residual']:['Method','Result','Ref','Residual','Owner'];
    const guidance=excluded?tr('Optional supporting information','補充資料（選填）'):tr('Test evidence and limitations','測試佐證與限制');
-   return prompt(r,d)+`<div class="nr-entry"><h3>${icon('Box',18)}${tag()}</h3>${before.map(k=>field(R(r,k),d,true)).join('')}</div>`+
+   return `<div class="nr-entry"><h3>${icon('Box',18)}${tag()}</h3>${before.map(k=>field(R(r,k),d,true)).join('')}</div>`+
     openBox(guidance,(excluded?'':`<p class="nr-advice">${tr('Cite the report for this version. If evidence is missing or partial, explain what remains untested under limitations.','請列出此版本的測試報告。若未提供佐證或佐證不全，請在限制欄說明尚未測試的項目。')}</p>`)+tests.map(k=>field(R(r,k),d,true)).join(''),'nr-test',!excluded);
  }
  function riskView(){
@@ -2504,29 +3389,28 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    const d=data(),r=risks[+item-1];
    const move=(n,ic,label)=>cmd('item:'+pad(n),'','df-arr',ic,'',`aria-label="${label}" title="${label}" ${n<1||n>14?'disabled':''}`);
    const heading=`<div class="df-line df-risknav">${cmd('list',tr('All 14 risks','全部 14 項風險'),'plain','LayoutGrid','ChevronDown')}<div>${move(+item-1,'ArrowLeft',tr('Previous risk','上一項風險'))}<span>${item} / 14</span>${move(+item+1,'ArrowRight',tr('Next risk','下一項風險'))}</div></div>
-    <div class="df-riskhead"><div class="df-num">${item}</div><div><span>${tr('Family ','第 ')+r.family+tr(' · ',' 類 · ')+t(familyNames[r.family])}</span><h2>${t(r.name)}</h2></div></div>`;
-   const codes=openBox(tr('Original hazard codes','原始危害代碼')+` <span class="count">${r.codes.length}</span>`,r.codes.map(k=>`<p class="df-code">H.${k} · ${esc(t(hazardById(k).name))}</p>`).join('')+(r.id==='12'?`<p>${tr('See also H.CITE, counted in item 02.','另參照 H.CITE，已計入第 02 項。')}</p>`:''));
-
-   const next=+item<14?cmd('item:'+pad(+item+1),tr('Next risk','下一項風險'),'plain','','ArrowRight'):cmd('section:6',tr('Next section','下一節'),'plain','','ArrowRight');
-   return heading+(editing?riskEditor(r,d):supplierBox(r,d)+prompt(r,d))+codes+
+    <div class="df-riskhead"><div class="df-num">${item}</div><div><span>${part(riskSection)} · ${tr('Family ','第 ')+r.family+tr(' · ',' 類 · ')+t(familyNames[r.family])}</span><h2>${t(r.name)}</h2></div></div>`;
+   const next=+item<14?cmd('item:'+pad(+item+1),tr('Next risk','下一項風險'),'plain','','ArrowRight'):cmd('section:'+(riskSection+1),tr('Next section','下一節'),'plain','','ArrowRight');
+   return heading+studyPanel(r)+prompt(r,d)+(editing?riskEditor(r,d):supplierBox(r,d))+
     `<div class="df-line df-steps">${cmd('list',tr('All 14 risks','全部 14 項風險'),'plain','LayoutGrid')}${next}</div>`;
  }
  function sectionView(sec,secs){
    const d=data(),groups=sec.groups;
-   return `<div class="df-section"><span>${tr('Section ','第 ')+step+tr(' of ',' 節　／　共 ')+secs.length+tr('',' 節')}</span>
+   return `<div class="df-section"><span>${part(step)} · ${tr('Section ','第 ')+pad(step)+tr('',' 節')}</span>
 
      <h2>${t(sec.title)}</h2><p>${editing?tr('Prepared by ','填寫單位　')+t(sec.by):tag()}</p></div>
+     ${step<riskSection?mohwGuide():''}
      ${step===7?`<p class="df-source">${tr('Provide document references. Omit confidential attachments, credentials and personal data.','登錄文件索引即可，請勿填入機密附件、密碼或個人資料。')}</p>`:''}
-     ${groups.map(g=>block(g,d)).join('')}
+     ${groups.map((g,i)=>block(g,d)).join('')}
      <div class="df-line df-steps">${step>1?cmd('section:'+(step-1),tr('Previous','上一節'),'plain','ArrowLeft'):'<span></span>'}${step<secs.length?cmd('section:'+(step+1),tr('Next section','下一節'),'plain','','ArrowRight'):isDraft()?registerBtn():cmd('export',tr('Download disclosure','下載揭露資料'),'plain','Download')}</div>`;
  }
  function registerBtn(){return cmd('register',published(rec())?tr('Register update','登錄新版'):tr('Register product','登錄產品'),'btn primary','FileCheck2')}
  const exportBtn=()=>cmd('export',tr('Export','匯出'),'btn','Download');
 
  function rail(secs){
-    const risk=riskSection,d=data();
-    return `<div class="df-rail"><div class="card df-menu"><h3>${tr('Sections','表單章節')}</h3>${secs.map((s,i)=>cmd('section:'+(i+1),`<span>${pad(i+1)}</span><b>${t(s.title)}</b>${risk===i+1?'<span class="count">14</span>':''}`,'df-pick'+(step===i+1?' df-sel':''),'','',step===i+1?'aria-current="step"':'')).join('')}</div>
-     <select id="df-select" aria-label="${tr('Section','選擇章節')}">${secs.map((s,i)=>option(i+1,pad(i+1)+'　'+t(s.title),step)).join('')}</select>
+    const d=data();
+    return `<div class="df-rail"><div class="card df-menu">${parts.map(ns=>menuBlock(ns,secs,false)).join('')}</div>
+     <select id="df-select" aria-label="${tr('Section','選擇章節')}">${parts.map(ns=>menuBlock(ns,secs,true)).join('')}</select>
      <div class="df-ref"><h3>${icon('Files',16)}${tr('Disclosure record','揭露紀錄')}</h3><div><b>${esc(isDraft()?rec().id:stamp(rec(),release(rec())))}</b></div>
 
      <div id="nf-count">${meters(d)}</div>
@@ -2588,20 +3472,39 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
      </div>`,
      cmd('cancel',tr('Close','關閉'),'btn'));
  }
+ function exchange(v){
+   const base={},details={};
+   for(const [k,value] of Object.entries(v.data))(supplierDetails.has(k)?details:base)[k]=value;
+   return {disclosure:{...v,data:base},...(Object.keys(details).length?{supplierDetails:details}:{})};
+ }
+ function decodeVersion(x){
+   const v=snapshot(x.disclosure,x.example);
+   if(x.supplierDetails!==undefined){
+     const details=clean(x.supplierDetails,true);
+     if(Object.keys(details).some(k=>!supplierDetails.has(k)||Object.hasOwn(v.data,k)))throw Error('supplierDetails');
+     Object.assign(v.data,details);
+   }
+   return v;
+ }
+
  function exportFile(kind){
    const p=rec(),v=release(p),d=data(),draft=isDraft();
    const name='GenAI-'+p.id+'-'+(draft?'Draft':'R'+v.revision);
    if(kind==='json'){
-     if(!draft)file(name+'.json',JSON.stringify({format,id:p.origin||p.id,example:!!p.sample,disclosure:v},null,2),'application/json');
+     if(!draft)file(name+'.json',JSON.stringify({format,id:p.origin||p.id,example:!!p.sample,...exchange(v)},null,2),'application/json');
    }else{
      const lines=['# '+tag(),'',md(asTitle(d)),draft?tr('Local draft','本機草稿'):stamp(p,v),p.sample?demoMsg(p):tr('Supplier statements. Evidence has not been verified by the registry.','本文件依供應商聲明產生，平台未查證佐證內容。'),''];
      const output=(f,value)=>lines.push('- **'+md(t(f[1]))+'**　'+md(value||read(d,f[0])||tr('Not disclosed','未揭露')));
      V.forEach((sec,i)=>{
-       lines.push('## '+pad(i+1)+' '+t(sec.title),'');
-       for(const g of sec.groups){lines.push('### '+t(g.name),'');g.rows.forEach(f=>output(f));lines.push('')}
-       if(i===4)for(const r of risks){
-        lines.push('### '+r.id+' '+t(r.name),'',t(familyNames[r.family])+' · '+r.codes.map(k=>'H.'+k).join(', '),'','**'+tag()+'**','');
-        keys.forEach(k=>output(R(r,k),k==='Evidence'?evidenceLabel(d,r):''));
+       if(i===0||i+1===riskSection)lines.push('## '+part(i+1),'');
+       lines.push('### '+pad(i+1)+' '+t(sec.title),'');
+       for(const g of sec.groups){lines.push('#### '+t(g.name),'');g.rows.forEach(f=>output(f));lines.push('')}
+       if(i+1===riskSection)for(const r of risks){
+        lines.push('#### '+r.id+' '+t(r.name),'',t(familyNames[r.family])+' · '+r.codes.map(k=>'H.'+k).join(', '),'','**'+tag()+'**','');
+        keys.forEach(k=>{
+           output(R(r,k),k==='Evidence'?evidenceLabel(d,r):'');
+           if(k==='Control'&&tx(read(d,riskKey(r,'Proposed'))))output(R(r,'Proposed'));
+         });
         lines.push('');
        }
      });
@@ -2625,7 +3528,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
        const x=JSON.parse(await f.text());
        if(!picker.isConnected||picker.files[0]!==f)return;
        if(x.format!==format||!validId(x.id)||typeof x.example!=='boolean')throw Error('format');
-       const v=snapshot(x.disclosure,x.example);
+       const v=decodeVersion(x);
        transfer={id:x.id,version:v,example:x.example};
        dest.innerHTML=`<h3>${esc(product(v.data))}</h3><p>${esc(supplier(v.data))} · ${esc(version(v.data))}</p><p>${esc(x.id)} · R${v.revision} · ${countText(v.data)}</p>`;
        b.disabled=false;
@@ -2665,9 +3568,9 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    show(tr('Product disclosure registry','產品揭露登錄平台'),
     `<div class="nr-dialog"><h3>${tag()}</h3>
 
-     <p>${tr('Choose New product or import a registry JSON file. Describe the intended use, model settings, data practices and safeguards for this version. AI autofill is a proposal.','新增產品或匯入本平台的 JSON 檔，說明此版本的預定用途、模型設定、資料處理與防護措施。AI 自動填寫仍在構想階段。')}</p>
+     <p>${tr('Choose New product or import a registry JSON file. Complete the model card, including monitoring, updates and incident response. AI autofill is a proposal.','新增產品或匯入本平台的 JSON 檔，填寫模型卡，包含監測、版本更新與事件處理。AI 自動填寫仍在構想階段。')}</p>
      <h3>${tr('Risk disclosures and evidence','風險揭露與佐證')}</h3>
-     <p>${tr('In section 5, the supplier selects which risks apply and explains any exclusions. For each relevant risk, describe the safeguard, tests, results and source. Identify what remains untested.','第 5 節由供應商判定風險適用性並說明排除理由。針對適用與部分適用的項目，列出防護措施、測試方法、結果、來源與未測試範圍。')}</p>
+     <p>${tr('In Risks and safeguards, the supplier selects which risks apply and explains any exclusions. For each relevant risk, describe the safeguard, tests, results and source. Identify what remains untested.','在「風險與防護措施」中，由供應商判定風險適用性並說明排除理由。針對適用與部分適用的項目，列出防護措施、測試方法、結果、來源與未測試範圍。')}</p>
      <p>${countNote()}</p>
      <h3>${tr('Sharing a revision','分享已登錄版本')}</h3>
      <p>${tr('Register a revision to create patient and clinician sheets. Export its JSON file to open the same disclosure in another browser.','登錄後即可產生病人與醫療人員說明書。匯出 JSON 交換檔，可在其他瀏覽器匯入同一版揭露。')}</p>
@@ -2697,7 +3600,10 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
      page='registry';toast(tr('Disclosure unavailable in this browser. Import the supplier file to view it.','此瀏覽器找不到該版揭露資料，請先匯入供應商交換檔。'));return true;
    }
    choose(id,+rev||0);
-   step=+section||1;list=risk==='all';item=(!list&&risk)||'01';page='forms';return true;
+   step=+section||1;
+   // Previously generated risk URLs always include an item or "all". Updates have no suffix.
+   if(step===5||step===6)step=risk?riskSection:updatesSection;
+   list=risk==='all';item=(!list&&risk)||'01';page='forms';return true;
  }
  function size(el){
    if(el?.tagName==='TEXTAREA'&&el.offsetWidth){el.style.height='auto';el.style.height=Math.max(42,el.scrollHeight+3)+'px'}
@@ -2714,6 +3620,9 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  function handle(action){
    const [op,param]=action.split(':');
    switch(op){
+    case 'study':switchStudy(param);return;
+    case 'where':goField(param);return;
+    case 'to-supplier':jumpSupplier();return;
     case 'walkthrough':walkthrough(true);return;
     case 'cancel':closeModal();return;
     case 'draft':choose(current);change('forms');return;
@@ -2741,7 +3650,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
       step=riskSection;item=param;list=false;break;
     }
     case 'topic':
-      step=param==='updates'?6:riskSection;
+      step=param==='updates'?updatesSection:riskSection;
       if(step===riskSection)item=param;
       list=false;change('forms');return;
     case 'guide-0':case 'guide-1':aud=Number(op.at(-1));render();return;
