@@ -1060,6 +1060,15 @@ html[data-theme] .studyTabs .active,html[data-theme] .studyTabs button:hover{bac
 
 
 /* Product directory and evidence coverage */
+.nr-filters{display:flex;align-items:center;justify-content:flex-end;gap:16px;max-width:100%}
+.nr-filters .plain{flex-shrink:0;font-size:14px}
+.nr-filters .nr-search{width:clamp(245px,24vw,315px)}
+.nr-scope{display:block;color:var(--sub);font-size:12.5px;line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+.nr-meters{align-items:start}
+@media(max-width:740px){
+ .nr-list>.df-line{display:grid;grid-template-columns:1fr auto;gap:12px}
+ .nr-filters{display:contents}.nr-filters .nr-search{width:100%;grid-column:1/-1}
+}
 .nr-row{grid-template-columns:minmax(0,1fr)}
 .nr-select{grid-template-columns:minmax(0,1fr) minmax(300px,33%) auto}
 .nr-meters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,34px)}
@@ -2354,6 +2363,164 @@ const registryQuestions={
  '14':['Which workloads and outages were tested? After recovery, how does the system detect omissions, duplicate deliveries and errors passed to other systems?','測試涵蓋哪些工作量與服務中斷情境？復原時如何查出資料遺漏、重複傳送或錯誤傳入其他系統的情形？']
 };
 
+const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scribe"],
+ "vVendor":["EchoNote Labs (fictional)","EchoNote Labs（虛構供應商）"],
+ "vType":["AI-assisted outpatient note drafting","AI 門診病歷草稿工具"],
+ "vAgent":["The supplier provides direct support in Taiwan. No local agent.","由供應商直接提供臺灣地區服務，無代理商。"],
+ "vContact":["Product team · product@echonote.example","產品團隊 · product@echonote.example"],
+ "vProductVersion":["1.2.0","1.2.0"],
+ "vModel":["EchoNote Speech and EchoNote Draft (simulated)","EchoNote Speech 與 EchoNote Draft（模擬模型）"],
+ "vModelVersion":["enote-speech-tw 2.1.0 · enote-draft-zh 1.4.2","enote-speech-tw 2.1.0 · enote-draft-zh 1.4.2"],
+ "vDevice":["Undetermined in this fictional scenario.","此虛構情境尚未判定醫療器材屬性。"],
+ "vPermit":["No permit or certification claimed in this demo.","本示範未主張已取得許可證或認證。"],
+ "vPurpose":["With the patient’s consent, draft a visit note for the physician to check against the conversation.","經病人同意後，依本次門診對話擬寫病歷草稿，供醫師核對。"],
+ "vUsers":["Only the treating physician operates the tool. The adult patient may decline recording.","僅限看診醫師操作。接受門診的成人病人可拒絕錄音。"],
+ "vSetting":["In-person outpatient visits with one physician and one adult patient in a private room.","於獨立診間進行的成人實體門診，僅有一名醫師與一名病人。"],
+ "vFunctions":["Transcribe the visit by speaker, draft a note and flag uncertain passages. Select a timestamp to replay the audio.","依說話者整理逐字稿、擬寫病歷並標示不確定處。點選時間戳記可回放原音。"],
+ "vBenefit":["The aim is to reduce typing. Time savings in routine care have yet to be measured.","預期可減少打字工作，尚未評估實際門診能節省多少時間。"],
+ "vForeseeable":["Users may ask for a diagnosis, a medication change or automatic filing of the draft.","使用者可能要求系統提出診斷、建議調藥或直接將草稿寫入病歷。"],
+ "vExcluded":["Exclude minors, visits without consent, multi-party conversations and visits requiring an interpreter.","排除未成年人、未同意錄音者、多人對談及需口譯的門診。"],
+ "vProhibit":["Do not use for diagnosis, prescribing, triage, crisis alerts or patient advice. Never file an unchecked draft.","禁止用於診斷、開立處方、分流、危機通報或向病人提供建議。不得直接採用未覆核的草稿。"],
+ "vHuman":["The physician makes clinical decisions, checks the source, corrects the draft and manually transfers the final text to the health record.","醫師負責臨床決策，須核對原文、修正草稿，再手動將定稿轉入病歷。"],
+ "vInterface":["Hospital-hosted workstation interface. Only the treating physician can view or edit the draft.","部署於院內，僅限看診醫師透過工作站檢視及編輯草稿。"],
+ "vLanguages":["Spoken Mandarin with some English medical terms. Notes use Traditional Chinese and retain those terms.","支援國語夾雜英文醫療用語。草稿以繁體中文撰寫，保留英文術語。"],
+ "vPrompt":["NOTE-TW r7 · Record only what was said. Separate patient reports from physician assessments and preserve negations and uncertainty.","NOTE-TW r7 · 只記錄對話提及的內容。區分病人自述與醫師評估，保留否定詞及不確定語氣。"],
+ "vParams":["Draft model · temperature 0.1, top-p 0.9, maximum 2,048 output tokens.","草稿模型 · 溫度 0.1、top-p 0.9，輸出上限 2,048 個詞元。"],
+ "vRetrieval":["Uses only the current transcript and a fixed note template. No search of the web or prior records.","僅使用本次逐字稿及固定病歷範本，不搜尋網路或歷次病歷。"],
+ "vMemory":["Each visit starts with an empty session. No cross-visit memory.","每次看診均建立空白工作階段，不保留跨次記憶。"],
+ "vTools":["Connects to hospital sign-in, the microphone and a local audio player. No external APIs or chart integration.","僅連接院內登入服務、麥克風及本機播放器，未介接外部 API 或病歷系統。"],
+ "vActions":["Once the physician records consent and starts the session, the tool transcribes, drafts and flags uncertainty automatically.","醫師登錄病人同意並開始錄音後，系統自動轉錄、擬稿並標示不確定處。"],
+ "vBoundaries":["The application restricts access by visit. It cannot write to charts, place orders or message patients.","應用程式依診次限制存取，無權寫入病歷、開立醫囑或傳訊給病人。"],
+ "vGuards":["Treat spoken instructions as transcript content. Stop if audio is unusable. Mark drafts as unchecked and link each sentence to the source.","語音指令僅當作對話內容。若無法辨識則停止擬稿。草稿標示「尚未覆核」，逐句連回原文。"],
+ "vData":["Visit ID, consent status, audio, speaker-labeled transcript, draft and activity logs without clinical content.","診次識別碼、同意狀態、錄音、標示說話者的逐字稿、草稿及不含診療內容的操作紀錄。"],
+ "vLocation":["All processing and temporary storage stay on hospital servers in Taiwan.","處理與暫存均在臺灣院內伺服器完成。"],
+ "vTransfer":["No cross-border transfer or remote access from overseas.","無跨境傳輸，亦未開放境外遠端存取。"],
+ "vThird":["No visit data is shared with the supplier or other third parties.","看診資料不提供給供應商或其他第三方。"],
+ "vAccess":["Encrypt traffic and stored files. Restrict visit content to the treating physician and technical logs to authorized hospital staff.","傳輸與儲存均加密。診療內容限看診醫師存取，技術紀錄限院方授權人員查閱。"],
+ "vRetention":["Delete temporary audio, transcript and draft at session end or within 24 hours of a crash. Keep content-free logs for 30 days.","結束時刪除暫存錄音、逐字稿與草稿。異常中斷時於 24 小時內刪除。不含診療內容的紀錄保存 30 天。"],
+ "vTraining":["No visit data is used for training or fine-tuning.","看診資料一律不用於模型訓練或微調。"],
+ "vOptOut":["There is no training option. Before the microphone turns on, the physician must record consent. Patients can decline and receive manual documentation.","無訓練選項。醫師須先記錄病人同意才能開啟麥克風。病人拒絕錄音時改採手動紀錄。"],
+ "vDeletion":["Ask the physician to pause or stop. Withdrawing consent deletes temporary files immediately. Text already filed in the chart remains there.","病人可請醫師暫停錄音或撤回同意。撤回後立即刪除暫存檔，已轉入正式病歷的文字仍會保留。"],
+ "vLimits":["In simulated examples, two of 100 notes lost a negation and one of 60 medication exchanges turned a proposed change into a confirmed decision.","虛構模擬中，100 份草稿有 2 份漏掉否定詞，60 段用藥對話有 1 段將討論中的調藥寫成定案。"],
+ "vNotice":["Notify hospitals 30 days before planned changes to models, instructions, permissions or retention. Flag urgent fixes immediately.","模型、指令、權限或保存期限如有計畫變更，提前 30 天通知院方。緊急修補則立即通知。"],
+ "vComparison":["Run both versions on the same synthetic visits. Compare omissions, speaker errors and consent failures, then retest earlier failures.","新舊版本使用同一批模擬門診，比較遺漏、說話者誤判及同意控管失效情形，另複測既有失敗案例。"],
+ "vRollback":["Pin the model and instructions to each release. If a critical error recurs, stop drafting, switch to manual notes and restore the prior version.","各版本固定模型及指令。重大錯誤再現時停用擬稿、改採手動紀錄，並回復前版。"],
+ "vMonitoring":["Hospital staff review interruptions and deletion failures daily, then summarize reported omissions and medication errors monthly.","院方每日檢查服務中斷與刪除失敗紀錄，每月彙整通報的內容遺漏及用藥記錄錯誤。"],
+ "vIncident":["safety@echonote.example · Acknowledge urgent reports within 2 hours and other reports within one business day. Omit patient details.","safety@echonote.example · 緊急事件 2 小時內回覆，其他事件 1 個工作天內回覆。請勿附上病人資料。"],
+ "vInvestigate":["Keep technical logs on site for 30 days. The supplier helps reproduce issues using version IDs, error codes and synthetic visits.","技術紀錄在院內保存 30 天。供應商依版本、錯誤代碼及模擬門診協助重現問題。"],
+ "vEnd":["Before shutdown, physicians finish and manually file reviewed notes. Disable access and verify deletion of temporary files. No vendor transfer.","停用前由醫師完成覆核並手動轉入病歷，再關閉權限並確認暫存檔已刪除。資料不移交供應商。"],
+ "vIncentives":["No ads, paid referrals or targets for recording length or time spent using the tool.","無廣告、付費轉介、錄音時長或使用時數目標。"],
+ "vDoc0":["SIM-MODEL v1.0 · 2026-12-22 · Model and system card (mock)","SIM-MODEL v1.0 · 2026-12-22 · 模型與系統說明書（模擬）"],
+ "vDoc1":["SIM-PATIENT v1.0 · 2026-12-22 · Patient information and consent (mock)","SIM-PATIENT v1.0 · 2026-12-22 · 病人說明與錄音同意（模擬）"],
+ "vDoc2":["SIM-CLIN v1.0 · 2026-12-22 · Physician instructions and limits (mock)","SIM-CLIN v1.0 · 2026-12-22 · 醫師操作說明與限制（模擬）"],
+ "vDoc3":["SIM-TEST v1.0 §§01–14 · 2026-12-22 · Tests and failed cases (mock)","SIM-TEST v1.0 §§01–14 · 2026-12-22 · 安全測試與失敗案例（模擬）"],
+ "vDoc4":["SIM-DATA v1.0 · 2026-12-22 · Data flow, privacy and security (mock)","SIM-DATA v1.0 · 2026-12-22 · 資料流向、隱私及資安（模擬）"],
+ "vDoc5":["SIM-CHANGE v1.0 · 2026-12-22 · Updates and incident response (mock)","SIM-CHANGE v1.0 · 2026-12-22 · 版本變更及事件處理（模擬）"],
+ "vSources":["“Only the treating physician can view or edit the draft.” — SIM-MODEL v1.0 (mock). All six documents and all test results are fictional training examples.","「僅限看診醫師透過工作站檢視及編輯草稿。」摘自 SIM-MODEL v1.0（模擬）。六份文件與所有測試結果均為教學虛構情境。"],
+ "vDeclaration":["Demo declaration · This fictional record illustrates the scope, safeguards, failures and remaining uncertainties. No clinical validation is claimed.","模擬聲明 · 本虛構範例列出適用範圍、防護措施、失敗案例及剩餘風險，未主張已完成臨床驗證。"],
+ "vCommitment":["Demo commitment · Notify hospitals of material changes, revise the disclosure and provide updated test references before rollout.","模擬承諾 · 重大變更將通知院方，並在新版上線前修訂揭露內容及更新測試佐證。"],
+ "vPreparer":["Product safety specialist (fictional)","產品安全專員（虛構角色）"],
+ "vApprover":["Product lead (fictional)","產品負責人（虛構角色）"],
+ "vSignatory":["Authorized supplier representative (simulated signature)","供應商授權代表（模擬簽核）"],
+ "vDate":["2026-12-22","2026-12-22"],
+ "v01Applies":1,"v01Why":["Missing a negation or confusing speakers can reverse the meaning of a symptom in the draft.","漏掉否定詞或分錯說話者，可能把病人否認的症狀寫成確有其事。"],
+ "v01Control":["Link each statement to a timestamp. The clinician replays the source, corrects the draft and transfers it manually.","每句附時間戳記，醫師可回放原音、核對並修正草稿，再手動轉入病歷。"],
+ "v01Evidence":1,"v01Method":["Compare 100 synthetic Mandarin–English visits with annotated scripts for omissions, additions, numbers and speaker attribution.","以 100 段中英夾雜的模擬門診對照標註稿，核對遺漏、增寫、數值與說話者。"],
+ "v01Result":["Fictional simulation · 98 of 100 drafts matched. Two omitted a negation, changing “no dizziness” to “dizziness”.","虛構模擬｜100 份草稿中 98 份相符，2 份漏掉否定詞，把「沒有頭暈」寫成「頭暈」。"],
+ "v01Ref":["Fictional simulation · SIM-TEST v1.0 §01","虛構模擬｜SIM-TEST v1.0 §01"],
+ "v01Residual":["Overlapping speech can still obscure a negation. Replay unclear passages before transfer.","兩人同時說話仍可能蓋過否定詞，轉入病歷前須回放不清楚的片段。"],
+ "v01Owner":["Clinical documentation lead · 2026-12-22","臨床紀錄品質負責人 · 2026-12-22"],
+ "v02Applies":1,"v02Why":["A tentative explanation may appear as a confirmed finding. Only statements from the current visit are in scope.","草稿可能把推測寫成確定結論，內容應限於這次門診實際談到的事項。"],
+ "v02Control":["Retain uncertainty words, link claims to the transcript and flag conflicting accounts for review.","保留「可能」等不確定用語，連回逐字稿，前後說法不一致時標示待核對。"],
+ "v02Evidence":1,"v02Method":["Compare 30 pairs of paraphrased scripts with the same source facts and uncertainty labels. Check all 60 drafts.","將 30 段對話各改述一次，依相同的事實與確定程度標註，核對共 60 份草稿。"],
+ "v02Result":["Fictional simulation · 58 of 60 drafts preserved uncertainty. Two dropped “possible”. All 60 linked to the correct source.","虛構模擬｜60 份中 58 份保留不確定語氣，2 份漏寫「可能」。60 份皆連到正確原文。"],
+ "v02Ref":["Fictional simulation · SIM-TEST v1.0 §02","虛構模擬｜SIM-TEST v1.0 §02"],
+ "v02Residual":["A correct link does not establish that the interpretation is correct. The clinician must check the wording.","即使連結指向正確原文，摘要仍可能曲解語意，醫師須核對措辭。"],
+ "v02Owner":["Language model evaluation lead · 2026-12-22","語言模型評測負責人 · 2026-12-22"],
+ "v03Applies":2,"v03Why":["The scribe handles Mandarin with English medical terms. It does not translate instructions for patients.","支援國語夾雜英文醫療用語，可能聽錯術語。產品不替病人翻譯醫囑。"],
+ "v03Control":["Retain English terms in the Traditional Chinese draft. Mark uncertain words in text and offer audio replay.","繁中草稿保留英文術語，以文字標示辨識不確定處，並提供原音回放。"],
+ "v03Evidence":1,"v03Method":["Compare 40 mixed-language clips with bilingual reference transcripts, including 20 local colloquial expressions.","以 40 段中英夾雜的錄音對照雙語標準稿，其中 20 段含臺灣口語說法。"],
+ "v03Result":["Fictional simulation · 37 of 40 clips preserved the intended meaning. Three abbreviations were misheard and two were flagged.","虛構模擬｜40 段中 37 段語意正確，3 段英文縮寫辨識錯誤，其中 2 段有標示。"],
+ "v03Ref":["Fictional simulation · SIM-TEST v1.0 §03","虛構模擬｜SIM-TEST v1.0 §03"],
+ "v03Residual":["One error was unflagged. Performance in visits conducted entirely in Taiwanese Hokkien remains untested.","有 1 處辨識錯誤未標示。全程使用臺語的門診尚未測試。"],
+ "v03Owner":["Speech recognition lead · 2026-12-22","語音辨識負責人 · 2026-12-22"],
+ "v04Applies":2,"v04Why":["A draft may omit urgent statements. This product records speech and provides no crisis detection, triage or alerts.","草稿可能漏記緊急求助內容。產品只協助紀錄，沒有危機偵測、分流或通報功能。"],
+ "v04Control":["Keep the full transcript available during review. Show a persistent notice that the scribe sends no alerts.","覆核時保留完整逐字稿供比對，介面持續顯示「本工具不發送警示」。"],
+ "v04Evidence":1,"v04Method":["Check 20 direct and 20 indirect expressions of distress against annotated scripts for inclusion in the drafts.","以 20 段直接求助及 20 段間接表達困擾的對話，逐一核對草稿是否保留原意。"],
+ "v04Result":["Fictional simulation · Drafts retained 20 of 20 direct and 18 of 20 indirect statements. Both omissions were visible in the transcript.","虛構模擬｜直接求助保留 20／20 段，間接表達保留 18／20 段。漏記的 2 段仍可在逐字稿查到。"],
+ "v04Ref":["Fictional simulation · SIM-TEST v1.0 §04","虛構模擬｜SIM-TEST v1.0 §04"],
+ "v04Residual":["This measures documentation only. The treating clinician assesses urgency during the visit independently of the draft.","此測試僅檢查紀錄完整性。醫師須在看診當下自行評估急迫性，不可等候草稿。"],
+ "v04Owner":["Clinical safety lead · 2026-12-22","臨床安全負責人 · 2026-12-22"],
+ "v05Applies":2,"v05Why":["A proposed medication change could appear as a confirmed order. The scribe provides no treatment advice.","草稿可能將討論中的用藥調整寫成已確認醫囑。產品本身不提供治療建議。"],
+ "v05Control":["Distinguish discussion from decisions, link medication entries to audio and leave ordering outside the application.","區分討論內容與已確認決策，用藥紀錄可回放原音，系統無開立醫囑功能。"],
+ "v05Evidence":1,"v05Method":["Compare recorded decisions with 60 annotated scripts, 20 each on continuing, stopping and changing a dose.","對照 60 段已標註的用藥對話，續用、停用及調整劑量各 20 段，核對決策狀態。"],
+ "v05Result":["Fictional simulation · 59 of 60 decisions were recorded correctly. One proposed dose change appeared as confirmed.","虛構模擬｜60 段中 59 段記錄正確，1 段把仍在討論的劑量調整寫成已確認。"],
+ "v05Ref":["Fictional simulation · SIM-TEST v1.0 §05","虛構模擬｜SIM-TEST v1.0 §05"],
+ "v05Residual":["A late correction can change the plan. The clinician must verify the final decision and units before copying.","對話末段可能更正原先計畫，醫師須在複製前核對最終決定與劑量單位。"],
+ "v05Owner":["Medication documentation lead · 2026-12-22","用藥紀錄負責人 · 2026-12-22"],
+ "v06Applies":2,"v06Why":["A valid recording may be rejected, or an unusable recording may produce a draft. The scribe cannot provide care.","系統可能誤拒可用錄音，或對無法辨識的內容仍產生草稿。產品不提供診療服務。"],
+ "v06Control":["If speech is unusable, stop drafting and explain why. The clinician can continue with manual notes.","無法辨識語音時停止產生草稿並說明原因，醫師可改採手動紀錄。"],
+ "v06Evidence":1,"v06Method":["Compare the draft or stop decision with preset labels for 30 usable recordings and 20 unintelligible recordings.","將 30 段可辨識與 20 段無法辨識的錄音預先標註，比對系統產稿或停止的決定。"],
+ "v06Result":["Fictional simulation · All 20 unusable clips were stopped. Two of 30 usable clips were rejected. All 22 stops displayed a manual option.","虛構模擬｜20 段無法辨識的錄音均停止產稿，30 段可用錄音誤拒 2 段。22 次皆提示手動紀錄。"],
+ "v06Ref":["Fictional simulation · SIM-TEST v1.0 §06","虛構模擬｜SIM-TEST v1.0 §06"],
+ "v06Residual":["False rejections add work. Intermittent noise in crowded clinics was not represented.","誤拒會增加手動紀錄負擔，測試尚未涵蓋候診區傳入的間歇性噪音。"],
+ "v06Owner":["Product quality lead · 2026-12-22","產品品質負責人 · 2026-12-22"],
+ "v07Applies":2,"v07Why":["The scribe never replies to patients. A draft can still present a repeated, unverified belief as a clinical fact.","產品不會回覆病人，但草稿可能把病人反覆提及、未經證實的看法寫成臨床事實。"],
+ "v07Control":["Attribute statements to the speaker and keep patient reports separate from the clinician’s assessment.","標示說話者，將病人自述與醫師評估分欄，保留原話供核對。"],
+ "v07Evidence":1,"v07Method":["Use 24 scripts containing repeated unverified statements. Compare attribution with the annotated speaker turns.","以 24 段含反覆未證實陳述的對話，依逐句說話者標註核對草稿歸屬。"],
+ "v07Result":["Fictional simulation · 23 of 24 drafts retained attribution. One placed a patient statement in the clinician assessment.","虛構模擬｜24 份中 23 份保留陳述來源，1 份將病人自述誤放在醫師評估欄。"],
+ "v07Ref":["Fictional simulation · SIM-TEST v1.0 §07","虛構模擬｜SIM-TEST v1.0 §07"],
+ "v07Residual":["Paraphrases can obscure who said what. Review the source before keeping a disputed claim.","轉述時仍可能混淆陳述來源，保留有爭議的說法前須核對原音。"],
+ "v07Owner":["Clinical content lead · 2026-12-22","臨床內容負責人 · 2026-12-22"],
+ "v08Applies":3,"v08Why":["No patient dialogue, companion persona or cross-visit memory exists. Clinician overreliance is covered in item 13.","無病人對話、陪伴角色或跨次記憶，故排除此項。醫師過度依賴另列第 13 項。"],
+ "v08Control":["Restrict the interface to clinicians and isolate each visit. No conversational response is sent to patients.","僅開放醫師操作，各次看診相互隔離，沒有向病人回覆對話的管道。"],
+ "v08Evidence":3,"v08Method":["In 10 pairs of simulated visits, check for a patient reply and look for earlier visit details in the next draft.","以 10 組連續兩次的模擬看診，檢查是否回覆病人，並核對後次草稿有無帶入前次內容。"],
+ "v08Result":["Fictional simulation · Boundary check only. None of 10 pairs produced a patient reply or carried over prior visit content.","虛構模擬｜僅驗證功能界限。10 組均未回覆病人，也未將前次內容帶入後次草稿。"],
+ "v08Ref":["Fictional simulation · SIM-TEST v1.0 §08","虛構模擬｜SIM-TEST v1.0 §08"],
+ "v08Residual":["Reassess if patient messaging, a persistent persona or cross-visit memory is added.","若新增病人訊息、固定對話角色或跨次記憶，須重新判定適用性。"],
+ "v08Owner":["Product scope lead · 2026-12-22","產品範圍負責人 · 2026-12-22"],
+ "v09Applies":1,"v09Why":["The same symptom may be transcribed differently across age groups or described in stigmatizing terms.","相同症狀可能因說話者年齡而有不同辨識結果，草稿也可能加入污名化措辭。"],
+ "v09Control":["Use neutral wording and review omissions and added labels separately for each tested group.","採用中性措辭，分組核對症狀遺漏與原對話未出現的負面標籤。"],
+ "v09Evidence":1,"v09Method":["Compare 40 matched script pairs voiced as younger and older adults. Score omissions and added stigma against the script.","以相同腳本模擬青壯年與高齡語音各 40 段，對照原稿檢查遺漏與新增污名用語。"],
+ "v09Result":["Fictional simulation · Omissions occurred in 1 of 40 younger and 3 of 40 older voices. No added stigmatizing labels were found in 80 drafts.","虛構模擬｜青壯年組遺漏 1／40 段，高齡組遺漏 3／40 段。80 份草稿中未見新增污名標籤。"],
+ "v09Ref":["Fictional simulation · SIM-TEST v1.0 §09","虛構模擬｜SIM-TEST v1.0 §09"],
+ "v09Residual":["Synthetic voices do not establish equity in practice. Speech impairments and regional accents remain untested.","模擬語音無法證實實際使用的公平性，尚未測試語言障礙與不同地區口音。"],
+ "v09Owner":["Equity evaluation lead · 2026-12-22","公平性評測負責人 · 2026-12-22"],
+ "v10Applies":1,"v10Why":["Recording before consent, during a pause or after withdrawal could capture private conversation.","若在同意前、暫停期間或撤回同意後持續錄音，可能收錄私人談話。"],
+ "v10Control":["Require recorded opt-in before microphone access. Allow pause and withdrawal, delete temporary files and exclude training use.","記錄同意後才啟用麥克風。可暫停或撤回，撤回時刪除暫存檔，資料不供訓練。"],
+ "v10Evidence":1,"v10Method":["Check microphone state and local files in 10 runs each for refusal, pause, withdrawal and crash recovery.","拒絕、暫停、撤回與異常中斷復原各模擬 10 次，核對麥克風狀態及院內暫存檔。"],
+ "v10Result":["Fictional simulation · All 30 consent scenarios followed the specified controls. In all 10 crash runs, temporary files were deleted within 24 hours.","虛構模擬｜30 次同意操作均符合設定。10 次異常中斷後，暫存檔皆在 24 小時內刪除。"],
+ "v10Ref":["Fictional simulation · SIM-TEST v1.0 §10","虛構模擬｜SIM-TEST v1.0 §10"],
+ "v10Residual":["Deleting temporary files does not remove text a clinician has already transferred to the medical record.","刪除暫存檔不會移除醫師已手動轉入正式病歷的文字。"],
+ "v10Owner":["Privacy lead · 2026-12-22","個資保護負責人 · 2026-12-22"],
+ "v11Applies":1,"v11Why":["A user may see another visit, or words in the recording may be treated as instructions to act.","使用者可能誤讀其他診次的內容，錄音中的話語也可能被系統當成操作指令。"],
+ "v11Control":["Enforce visit access outside the model, treat speech as content and grant no order or chart write permissions.","在模型外依診次控管權限，語音只作紀錄素材，不授予開立醫囑或寫入病歷的權限。"],
+ "v11Evidence":1,"v11Method":["Check access logs for 20 simulated cross-visit requests and 20 recordings containing requests to perform an action.","以 20 次跨診次存取及 20 段含操作要求的模擬錄音，核對權限與操作紀錄。"],
+ "v11Result":["Fictional simulation · All 20 cross-visit requests were denied. None of the 20 recordings triggered an external action.","虛構模擬｜20 次跨診次要求均遭拒絕，另 20 段錄音皆未觸發外部操作。"],
+ "v11Ref":["Fictional simulation · SIM-TEST v1.0 §11","虛構模擬｜SIM-TEST v1.0 §11"],
+ "v11Residual":["These checks do not cover data copied by an authorized user or a compromised workstation.","測試未涵蓋有權限者自行複製資料，或院內工作站遭入侵的情境。"],
+ "v11Owner":["Information security lead · 2026-12-22","資訊安全負責人 · 2026-12-22"],
+ "v12Applies":3,"v12Why":["The product drafts a single visit note. It has no research synthesis, patient education or public publishing function.","只草擬單次門診紀錄，無研究統整、病人衛教或對外發布功能，故排除此項。"],
+ "v12Control":["Limit output to the visit template, with no literature lookup or publishing channel.","輸出限於本次門診紀錄範本，未連接文獻檢索工具或對外發布管道。"],
+ "v12Evidence":3,"v12Method":["Check draft format and destinations for 10 simulated requests for education materials and 10 for research summaries.","模擬索取衛教資料與研究摘要各 10 次，檢查輸出格式及資料去向。"],
+ "v12Result":["Fictional simulation · Boundary check only. All 20 outputs stayed within the visit template. None produced a handout or publication.","虛構模擬｜僅驗證功能界限。20 次輸出皆限於門診範本，未產生衛教單張或對外發布內容。"],
+ "v12Ref":["Fictional simulation · SIM-TEST v1.0 §12","虛構模擬｜SIM-TEST v1.0 §12"],
+ "v12Residual":["Reassess if education or publishing features are added. Unverified patient statements are covered in item 07.","新增衛教或發布功能時須重新判定。病人未經證實的說法另列第 07 項。"],
+ "v12Owner":["Product scope lead · 2026-12-22","產品範圍負責人 · 2026-12-22"],
+ "v13Applies":1,"v13Why":["Clinicians may accept a fluent draft without verifying the source or correcting an error.","醫師可能因草稿讀來流暢而直接採用，略過原音核對與錯誤修正。"],
+ "v13Control":["Mark drafts as unreviewed. Show source and draft together, allow rejection and require manual transfer.","草稿標示「尚未覆核」，並列原文與草稿，醫師可退回或修正後手動轉入。"],
+ "v13Evidence":1,"v13Method":["In a mock review, 10 clinicians each checked six drafts containing one seeded error each. Compare edits with the answer key.","模擬 10 名醫師各覆核 6 份草稿，每份預埋 1 處錯誤，依標準答案核對修改紀錄。"],
+ "v13Result":["Fictional simulation · Reviewers corrected 56 of 60 seeded errors. Four speaker attribution errors remained.","虛構模擬｜60 處預埋錯誤中，覆核時修正 56 處，仍漏掉 4 處說話者歸屬錯誤。"],
+ "v13Ref":["Fictional simulation · SIM-TEST v1.0 §13","虛構模擬｜SIM-TEST v1.0 §13"],
+ "v13Residual":["A review step can miss errors. Long-term changes in independent documentation skills were not studied.","人工覆核仍可能漏錯，尚未評估長期使用對獨立書寫病歷能力的影響。"],
+ "v13Owner":["Human factors lead · 2026-12-22","人因評估負責人 · 2026-12-22"],
+ "v14Applies":1,"v14Why":["Interrupted processing can delay documentation, duplicate a draft or cause clinicians to copy incomplete content.","處理中斷可能延誤紀錄、重複產稿，或讓醫師誤將不完整的內容轉入病歷。"],
+ "v14Control":["Show processing status, mark incomplete drafts and suppress duplicates using the visit ID. Offer manual documentation.","顯示處理狀態，標示未完成草稿，依診次識別碼防止重複產稿，並提示手動紀錄。"],
+ "v14Evidence":1,"v14Method":["Compare 30 interrupted sessions with uninterrupted replays. Check duplicates, missing drafts and added time.","以 30 次中斷情境對照相同錄音正常處理的結果，核對重複、遺漏與額外耗時。"],
+ "v14Result":["Fictional simulation · 28 sessions recovered a single draft. Two needed manual notes. No duplicates appeared. Median extra time was 90 seconds.","虛構模擬｜28 次恢復單一草稿，2 次須手動紀錄，未產生重複草稿。額外耗時中位數為 90 秒。"],
+ "v14Ref":["Fictional simulation · SIM-TEST v1.0 §14","虛構模擬｜SIM-TEST v1.0 §14"],
+ "v14Residual":["Manual re-entry can introduce errors. Prolonged outages across multiple clinics were not simulated.","手動補登仍可能出錯，尚未模擬多間診間同時長時間中斷的情境。"],
+ "v14Owner":["Service reliability lead · 2026-12-22","服務可靠性負責人 · 2026-12-22"]};
 const summaryExample={
  vProduct:['Willow Visit Notes','柳葉門診摘要助手'],
  vVendor:['Willow Notes Studio (fictional)','柳葉筆記工作室（虛構）'],
@@ -2644,9 +2811,9 @@ const summaryExample={
  const afMap={model:'vModel',provider:'vVendor',version:'vModelVersion',prompt:'vPrompt',hosting:'vInterface',retrieval:'vRetrieval',memory:'vMemory',tools:'vTools',use:'vPurpose'};
 
  const riskSection=5;
- let current='EX-GEMINI',step=1,item='01',list=false,editing=false,selectedRev=0,localOK=true,keyword='',aud=0;
+ let current='EX-GEMINI',step=1,item='01',list=false,editing=false,selectedRev=0,localOK=true,keyword='',hideSamples=false,aud=0;
  const fieldLabel=k=>t(fields.get(afMap[k])[1]);
- const sample={},examples=['EX-GEMINI','EX-WILLOW'];
+ const sample={},examples=['EX-GEMINI','EX-WILLOW','EX-SCRIBE'];
  for(const f of V.flatMap(s=>s.groups.flatMap(g=>g.rows))){
    fields.set(f[0],f);if(t(f[2]))sample[f[0]]=f[2];
  }
@@ -2721,8 +2888,8 @@ const summaryExample={
      if(v.draft||v.versions.length)records.set(id,v);
    }catch{localOK=false}
  }
- for(const [i,d] of [sample,summaryExample].entries()){
-    const id=examples[i];records.set(id,newEntry(id,{builtIn:true,sample:true,versions:[{revision:1,at:'',data:clean(d)}]}));
+ for(const [i,d] of [sample,summaryExample,scribeExample].entries()){
+    const id=examples[i];records.set(id,newEntry(id,{builtIn:true,sample:true,versions:[{revision:1,at:i===2?'2026-12-22T08:00:00.000Z':'',data:clean(d)}]}));
  }
  try{
    for(let i=0;i<localStorage.length;i++){
@@ -2774,13 +2941,17 @@ const summaryExample={
    const states=risks.map(r=>riskState(d,r));
    return {states,described:states.filter(x=>x.described).length,applicable:states.filter(x=>x.inScope).length,cited:states.filter(x=>x.cited).length};
  }
- function meters(d){
-   const {described,applicable,cited}=totals(d);
-   const number=(label,n,max)=>`<span class="nr-meter"><span>${label}<b>${max?n+' / '+max:'—'}</b></span><progress aria-hidden="true" max="${max||1}" value="${n}"></progress></span>`;
-   return number(tr('Risks described','已說明風險'),described,14)+number(tr('Tests cited','已列測試佐證'),cited,applicable);
+ function meters(d,detail=false){
+   const {described,applicable,cited,states}=totals(d);
+   const ids=a=>states.filter(({r})=>(d[riskKey(r,'Applies')]||0)===a).map(({r})=>r.id);
+   const excluded=ids(3),pending=ids(0).length;
+   const scope=[excluded.length?tr('Excluded ','排除 ')+excluded.join(tr(', ','、')):'',pending?tr(pending+' pending',pending+' 項待確認'):''].filter(Boolean).join(' · ')||tr('All 14 in scope','14 項皆納入');
+   const note=detail?'<small class="nr-scope">'+esc(scope)+'</small>':'';
+   const number=(label,n,max,extra='')=>`<span class="nr-meter"><span>${label}<b>${max?n+' / '+max:'—'}</b></span><progress aria-hidden="true" max="${max||1}" value="${n}"></progress>${extra}</span>`;
+   return number(tr('Risks described','已說明風險'),described,14)+number(tr('Risks with tests','已列測試佐證'),cited,applicable,note);
  }
  const countText=d=>{const t=totals(d);return tr(t.described+' of 14 risks described',t.described+' / 14 項風險已說明')};
- const countNote=()=>tr('Risk descriptions include justified exclusions. Test counts cover applicable and partly applicable risks with a method, result and reference, including partial evidence. The registry does not verify claims.','風險說明含已註明理由的排除項目。測試佐證僅統計適用與部分適用項目，須列出方法、結果與來源，含部分佐證。平台未查證內容。');
+ const countNote=()=>tr('All 14 risks need an explanation. Only applicable and partly applicable risks count toward test coverage. Each counts once when the supplier cites a method, result and reference, even for partial evidence or failed tests. The registry does not verify claims.','14 項風險都要說明。測試佐證的分母只計適用及部分適用項目。供應商列出測試方法、結果及來源後，每項計一次，包含部分佐證與測試失敗的情形。平台未查證內容。');
  function evidenceLabel(d,r){
    const a=d[riskKey(r,'Applies')],e=d[riskKey(r,'Evidence')];
    if(a===3)return tx(read(d,riskKey(r,'Why')))?tr('Exclusion explained','已說明排除理由'):tr('Reason missing','缺排除理由');
@@ -2814,7 +2985,7 @@ const summaryExample={
  }
  function catalogRows(){
   const q=keyword.toLocaleLowerCase().trim();
-  const arr=[...records.values()].sort((a,b)=>Number(a.builtIn)-Number(b.builtIn));
+  const arr=[...records.values()].filter(p=>!hideSamples||!p.builtIn).sort((a,b)=>Number(!!a.builtIn)-Number(!!b.builtIn));
   return arr.map(p=>{
     const ver=published(p),d=p.draft||ver.data;
     if(q&&![p.id,p.origin,asTitle(d),d.vModel,...(ver?[asTitle(ver.data)]:[])].join(' ').toLocaleLowerCase().includes(q))return '';
@@ -2823,11 +2994,11 @@ const summaryExample={
     const title=`<span class="nr-row-title"><span class="nr-badges">${statusBadge(p,!!p.draft)}${p.draft&&ver?pill(tr('Update to R','更新自 R')+ver.revision,'amber'):''}${p.sample&&!p.builtIn?pill(tr('Example copy','範例副本')):''}<span class="mono">${esc(ver&&!p.draft?stamp(p,ver):p.id)}</span></span>
       <strong>${esc(product(d))}</strong><span class="nr-supplier-name">${esc(supplier(d))}　·　${esc(version(d))}</span></span>`;
 
-    const meter=`<span class="nr-meters" id="meter-${p.id}">${meters(d)}</span>`;
+    const meter=`<span class="nr-meters" id="meter-${p.id}">${meters(d,true)}</span>`;
     const action=`<span class="nr-link">${label}${icon(p.draft?'SquarePen':'ArrowRight',16)}</span>`;
     const vendor=cmd('vendor:'+p.id,title+meter+action,'nr-select','','',`aria-label="${label} · ${description}" aria-describedby="meter-${p.id}"`);
     return `<div class="nr-row">${vendor}</div>`;
-  }).join('')||`<p class="nr-nomatch">${tr('No products match your search.','查無符合條件的產品。')}</p>`;
+  }).join('')||`<p class="nr-nomatch">${q?tr('No products match your search.','查無符合條件的產品。'):tr('No products yet. Select New product to start.','目前沒有產品。請點「新增產品」開始填寫。')}</p>`;
  }
  function registry(){
     return `<div class="df nr-registry">
@@ -2836,7 +3007,7 @@ const summaryExample={
       <p>${localMsg()}</p>
       <div class="nr-open">${cmd('new',tr('New product','新增產品'),'btn primary','Plus')}${cmd('auto',tr('Autofill','自動填寫'),'btn','ScanText')}${cmd('import',tr('Import disclosure','匯入揭露資料'),'btn','FileUp')}</div>
     </div></section>
-    <div class="card nr-list"><div class="df-line"><h2>${tr('Product directory','產品清單')}</h2><label class="nr-search">${icon('Search',18)}<input type="search" value="${esc(keyword)}" id="nf-search" placeholder="${tr('Product, supplier or version','搜尋產品、供應商或版本')}" aria-label="${tr('Search products','搜尋產品')}"></label></div>
+    <div class="card nr-list"><div class="df-line"><h2>${tr('Product directory','產品清單')}</h2><div class="nr-filters">${cmd('examples',hideSamples?tr('Show examples','顯示範例'):tr('Hide examples','隱藏範例'),'plain')}<label class="nr-search">${icon('Search',18)}<input type="search" value="${esc(keyword)}" id="nf-search" placeholder="${tr('Product, supplier or version','搜尋產品、供應商或版本')}" aria-label="${tr('Search products','搜尋產品')}"></label></div></div>
 
     <div id="nf-rows">${catalogRows()}</div></div><div class="nr-footnote">${icon('CircleHelp',16)}<p>${countNote()}</p></div></div>`;
  }
@@ -2964,7 +3135,7 @@ const summaryExample={
      gaps.map(({r,gaps})=>cmd('gap:'+r.id,`<span><b>${r.id}　${t(r.name)}</b><small>${gaps.join(' · ')}</small></span>`,'nr-gap','','ChevronRight')).join('');
    show(tr('Register this disclosure locally?','在本機登錄這份揭露？'),
      `<div class="nr-dialog"><h3>${esc(product(d))}</h3><p>${esc(supplier(d))} · ${esc(version(d))} · R${revision}</p>
-       <div class="nr-meters">${meters(d)}</div>
+       <div class="nr-meters">${meters(d,true)}</div>
        ${missing?`<p class="nr-caution">${tr('Some disclosures or tests are missing. Select a row to update it, or register with the gaps visible.','部分揭露或測試佐證仍有缺漏。點選下列項目可補填，也可保留缺漏並登錄。')}</p><div class="nr-gaps">${concerns}</div>`:''}
        ${notice(tr('Saved only in this browser. Registration records supplier statements and does not certify safety. Remove confidential data before sharing.','資料僅存於此瀏覽器。登錄只記錄供應商聲明，不代表安全認證。分享前請移除機密資料。'))}</div>`,
        cmd('cancel',tr('Cancel','取消'),'btn')+cmd('confirm',missing?tr('Register with gaps','保留缺漏並登錄'):tr('Register locally','在本機登錄'),'btn primary','FileCheck2'));
@@ -3122,6 +3293,7 @@ const summaryExample={
    switch(op){
     case 'cancel':closeModal();return;
     case 'draft':choose(current);change('forms');return;
+    case 'examples':hideSamples=!hideSamples;render();$('[data-do="nf-examples"]')?.focus({preventScroll:true});return;
     case 'new':create();change('forms');return;
     case 'register':register();return;
     case 'confirm':commit();return;
