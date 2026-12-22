@@ -1,0 +1,963 @@
+<!doctype html><html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Responsible GenAI · Hospital review</title><style>@font-face{font-family:"Aptos";font-style:normal;font-weight:400;font-display:swap;src:local("Aptos"),local("Aptos Regular")}
+@font-face{font-family:"Aptos";font-style:normal;font-weight:600;font-display:swap;src:local("Aptos SemiBold"),local("Aptos-SemiBold")}
+@font-face{font-family:"Aptos";font-style:normal;font-weight:700;font-display:swap;src:local("Aptos Bold"),local("Aptos-Bold")}
+*{box-sizing:border-box}
+:root{--text:#152c32;--sub:#536871;--light:#ebf1f1;--teal:#3e5470;--deep:#2b3b50;--line:#dfe7e7;--sea:#e9f6f3;--hint:#65767d;--radius:17px}
+html{background:#f7f9f9;color:var(--text);font:16px/1.50 var(--type);-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,h4,p,dl,dd{margin:0}
+h1,h2,h3,h4{line-height:1.25;text-wrap:pretty}
+h1{font-size:34px;letter-spacing:-1.25px;font-weight:670}
+h2{font-size:21px;letter-spacing:-.55px;font-weight:650}
+h3{font-size:17px;letter-spacing:-.27px;font-weight:620}
+h4{font-size:15px}
+p{color:var(--sub);text-wrap:pretty}
+button,input,textarea,select{font:inherit;color:inherit}
+button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:left;margin:0;border:0;background:none;padding:0;cursor:pointer;transition:background .16s,color .16s,border .16s,box-shadow .16s}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:hover,a:hover{color:var(--deep)}
+svg{flex-shrink:0;vertical-align:middle}
+a,.intext{color:var(--teal);text-decoration:none;font-weight:550;display:inline-flex;align-items:center;gap:3px}
+a:hover,.intext:hover{text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1240px;width:88%;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.topbar,.tools,.brand,nav,.bar,.flex,.bottom,.meta,.meta div,.routefoot,.packetfoot,.sheetlink,.modalHead,.modalFoot,.search,.listrow,.flexline{display:flex;align-items:center}
+.topbar,.bar,.bottom,.modalHead{justify-content:space-between;gap:16px}
+.topbar{height:76px}
+.brand{font-size:21px;font-weight:710;letter-spacing:-.85px;white-space:nowrap;gap:10px}
+.tools{gap:17px}
+.tools span{width:1px;background:var(--line);height:20px}
+.plain{font-size:14px;font-weight:530;color:var(--teal)}
+.plain:hover{color:#002f32}
+.btn,.segment button,.iconbtn{border-radius:9px;font-weight:560;font-size:14px;white-space:nowrap;line-height:1.2}
+.btn{padding:0 16px;min-height:42px;background:white;border:1px solid #d5dede;box-shadow:0 1px 2px #18313306}
+.btn:hover,.iconbtn:hover{background:#f2f9f8;border-color:#a3c8c4}
+.primary{background:var(--teal);color:white;border-color:var(--teal);box-shadow:0 2px 3px #00464010}
+.primary:hover{background:var(--deep);color:white}
+.art{position:absolute;z-index:-1;right:-3%;height:100%;width:46%;mask-image:linear-gradient(to right,transparent 0%,#0004 15%,black 45%);pointer-events:none}
+.tag,.count{background:#f0f3f4;color:#566871;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:550;border-radius:30px;line-height:1.5;padding:3px 10px;letter-spacing:0}
+html[data-theme]{
+ --text:#202e41;--sub:#48596d;--light:#e8ecf1;--teal:#364f6f;--deep:#233850;--line:#dce2ea;--sea:#e6ebf1;--hint:#54667b;
+ --tint:#eef2f7;--wash:#f5f7fa;--primary:#3e5470;--accent:#c0413a;--deepRed:#94342f;--rose:#faecea;
+ --navInk:var(--text);--navDim:#4d5c6e;--navMark:#304967;--navBg:#fff;
+ --heroFill:#e6ebf1;--heroBorder:#d7dfe9;--heroInk:#25374f;--heroDim:#425773;--heroLink:#2b4667;--rule:#b4c1d1;
+ --art1:#304b6b;--art2:#6b84a0;--weft:#8ca1b9;--artOpacity:.83;
+ --mark1:#43617e;--mark2:#263b57;--mark3:#bf423b;
+ --base:#e6ebf1;--enhanced:#b4c1d1;--intensive:#3e5470;--exceptional:#c0413a;
+ --bg:#f7f8fa;background:var(--bg)
+}
+[data-theme] .art{opacity:var(--artOpacity)}
+[data-theme] .art ellipse[stroke="#067c82"]{stroke:var(--art1)}
+[data-theme] .art ellipse[stroke="#009d95"]{stroke:var(--art2)}
+[data-theme] .art g path{stroke:var(--weft)}
+[data-theme] .art pattern circle{fill:var(--weft)}
+:root{--type:"Aptos","Segoe UI","Helvetica Neue",Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select,option,textarea,.mono,svg text,body{font-family:var(--type)}
+h1,h2,h3,.brand,.hero h2,.insight h2{font-weight:700}
+h1{letter-spacing:-.85px}
+h2,.hero h2,.insight h2{letter-spacing:-.42px}
+.brand{letter-spacing:-.45px}
+.nr-registry .hero .art ellipse:is(:nth-of-type(24n + 7),:nth-of-type(24n + 8)){stroke:var(--accent);stroke-width:1.5}
+
+body{font-family:var(--type);overflow-wrap:anywhere}
+.wrap{width:min(92%,1240px)}.brand{text-decoration:none!important}
+button,a,.btn{font-weight:600}.btn{border-color:var(--line)}.btn:hover{background:var(--tint);border-color:var(--rule)}.primary,.primary:hover{background:var(--primary);border-color:var(--primary)}.primary:hover{background:var(--deep)}
+.hero{margin:30px 0 13px;background:var(--heroFill);border:1px solid var(--heroBorder);isolation:isolate;position:relative;overflow:hidden;border-radius:18px}.heroContent{padding:25px 32px;width:68%}.hero h1{font-size:clamp(25px,2.5vw,32px);margin:8px 0 6px;color:var(--heroInk)}.hero p{color:var(--heroDim);font-size:15px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.tag,.eyebrow{font-weight:700;color:var(--teal);font-size:13px}.eyebrow{letter-spacing:.035em}.tag{background:var(--tint);white-space:normal}.warn{background:var(--rose);color:var(--deepRed)}
+nav{display:flex;gap:1.9em;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:22px}
+nav button{padding:13px 2px;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--sub);font-size:15px}
+nav button[aria-current]{border-color:var(--primary);color:var(--deep)}.num{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--hint)}
+nav button[aria-current] .num,.active .num{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:25px 28px;box-shadow:0 2px 3px #26374b03}
+h2{font-size:23px;margin:0 0 8px}h3{font-size:18px}p{font-size:15px;line-height:1.52}h3+p{margin-top:6px}.grid{display:grid;gap:16px;margin-top:20px}.grid.half{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}
+label{font-size:14px;color:var(--teal);font-weight:700;display:block}
+textarea,input,select{display:block;width:100%;font-size:15px;line-height:1.48;font-weight:400;color:var(--text);background:#fff;border:1px solid #c4cfdd;border-radius:8px;padding:9px 11px;margin-top:6px;min-height:44px}
+textarea{resize:vertical;field-sizing:content;min-height:78px}select{cursor:pointer}select:focus,input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+dt{font-size:14px;font-weight:700;color:var(--teal);margin-top:15px}dd{font-size:15px;margin-top:4px}
+.panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.small{font-size:14px;color:var(--sub)}.sub{color:var(--sub)}
+small{font-size:13px}.note{background:var(--tint);padding:14px 17px;border-radius:10px;font-size:15px;color:var(--deep);margin-top:16px}.note b{display:block;margin-bottom:3px}.note.caution{background:var(--rose);color:var(--deepRed)}
+.meta{margin:16px 0 0}.title{margin-top:6px}.controls,.bottom{margin:20px 0 24px}.bottom{font-size:13px;color:var(--sub);padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+table{width:100%;border-spacing:5px;table-layout:fixed;font-size:14px;margin:14px 0 0}td,th{padding:0}th{color:var(--sub);text-align:center;font-weight:600}th:first-child{text-align:left;width:31%}th b{color:var(--text);display:block}th span{font-size:13px;font-weight:400}
+.cell{width:100%;height:62px;text-align:center;border-radius:5px;font-size:15px;font-weight:700}.c0{background:var(--base)}.c1{background:var(--enhanced)}.c2{background:var(--intensive);color:white}.c3{background:var(--exceptional);color:white}.cell[aria-pressed=true],.cell:hover{box-shadow:inset 0 0 0 2px #fff;outline:2px solid var(--text);color:inherit}.cell.c2,.cell.c3{color:white}.cell:focus-visible{outline:3px dashed var(--primary);outline-offset:1px}
+.sidebar{padding:18px 12px}.sidebar .row{margin:0 8px 12px}.item{justify-content:flex-start;width:100%;font-size:14px;line-height:1.28;padding:10px;border-radius:8px;font-weight:500}.active,.item:hover{background:var(--tint);font-weight:700;color:var(--deep)}.dot{border:1px solid var(--rule);border-radius:50%;width:9px;height:9px;flex-shrink:0;margin-left:auto}.d1{background:var(--accent);border-color:var(--accent)}.d2,.d3{background:var(--teal);border-color:var(--teal)}
+.review{grid-template-columns:minmax(235px,.79fr) minmax(0,2fr)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div+div{border-left:1px solid var(--line);padding-left:23px}
+details{margin-top:16px}summary{font-size:14px;color:var(--teal);font-weight:600;cursor:pointer}
+.riskSelect{display:none}.riskPage{margin-top:14px}#work{scroll-margin-top:12px}.solo{margin-top:16px}
+@media(max-width:970px){.pair{display:block}.pair>div+div{margin-top:20px;border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.card{padding:20px}.sidebar{padding:16px 8px}.split{gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr)}.review{grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr)}.heroContent{width:75%}nav{gap:1em}}
+@media(max-width:780px){.topbar{height:64px;gap:8px}.hero{margin:18px 0 12px}.heroContent{width:88%;padding:20px}.art{right:-15%}html[data-theme] .art{opacity:.35}.split{display:block}.split>.card+.card{margin-top:16px}.sidebar{display:none}.riskSelect{display:block;margin-bottom:15px}.review>.card+.card{margin:0}.brand{font-size:18px;gap:4px}.tools{gap:10px}nav{gap:12px;justify-content:space-between}nav button{font-size:14px;gap:4px}.tools .back{font-size:0;gap:0}.tools .back svg{width:21px;height:21px}}
+@media(max-width:580px){.heroContent{width:100%;padding:18px}.hero p{font-size:14px}.brand svg{width:30px}.tools span{display:none}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:14px}nav button{justify-content:flex-start;gap:7px;padding:9px 0}.card{padding:16px}h2{font-size:21px}.grid.half{grid-template-columns:1fr}.grid{gap:12px}.btn{padding:0 10px}.controls .btn{font-size:13px}.cell,th{font-size:12px}.cell svg,th span{display:none}th:first-child{width:23%}table{border-spacing:4px}.cell{height:48px}html[data-theme] .art{opacity:.2}textarea{min-height:110px}}
+@media(max-width:380px){.cell{font-size:11px}table{width:calc(100% + 18px);margin-left:-9px}.controls .btn{white-space:normal}}
+
+
+.num{white-space:nowrap;flex-shrink:0}
+.bottom{margin-inline:auto}
+@media(min-width:781px) and (max-width:1150px){.grid.half{grid-template-columns:1fr}}
+@media(max-width:420px){.topbar .brand{font-size:16px}.topbar .tools{gap:5px}}
+</style></head><body><header id="top"></header><main id="app"></main><footer id="footer"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div role="status" id="toast"></div><div id="printing"></div><!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --><script>
+'use strict';
+const key='responsible-genai.hospital-preview.v1', $=s=>document.querySelector(s),modal=$('#modal');
+const iconMap={"Globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "ArrowLeft": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "ArrowRight": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "LockKeyhole": "<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>", "Building2": "<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>", "Box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "ClipboardCheck": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "FileSearch": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><circle cx=\"11.5\" cy=\"14.5\" r=\"2.5\"/><path d=\"M13.3 16.3 15 18\"/>", "ShieldCheck": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "CircleAlert": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>", "Info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "Check": "<path d=\"M20 6 9 17l-5-5\"/>", "ChevronRight": "<path d=\"m9 18 6-6-6-6\"/>", "Grid2X2": "<path d=\"M12 3v18\"/><path d=\"M3 12h18\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>"};
+const icon=(n,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+iconMap[n]+'</svg>';
+// R and G form the face, A the wings and I the red tip. The resting pose also works without motion.
+function owlRight(tuft){
+ return 'M900 327 C906 218 1043 270 1135 '+(192-tuft)+' Q1133 250 1099 282 Q1110 292 1116 307 L1045 310 Q1026 278 988 294 Q952 311 954 353 C954 415 1025 440 1057 376 L1048 376 L1048 340 L1123 336 C1156 558 1042 638 933 696 C1029 596 1064 534 1067 433 C989 497 890 428 900 327Z';
+}
+function owlLeft(tuft){
+ return 'M670 '+(192+tuft)+' C761 264 907 214 906 347 C906 416 849 443 798 440 Q761 439 738 419 C741 541 779 610 864 696 C742 640 628 530 704 283 Q667 252 670 '+(192+tuft)+' Z M752 284 L744 339 C737 424 854 425 854 345 Q854 292 795 287 Z';
+}
+function owlEye(blink){
+ const r=29,h=r*(1-blink)+3.9*blink,bend=10.5*blink;
+ return ['M',-r,0,'C',-r,-h*.55,-r*.55,bend-h,0,bend-h,
+  'C',r*.55,bend-h,r,-h*.55,r,0,'C',r,h*.55,r*.55,h+bend,0,h+bend,
+  'C',-r*.55,h+bend,-r,h*.55,-r,0,'Z'].join(' ');
+}
+const logo='<svg class="rgai-owl" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="596 147 612 612" fill="var(--mark2,#263b57)" fill-rule="evenodd" aria-hidden="true">'+
+ '<g><path fill="var(--mark1,#43617e)" d="M869 469 L946 469 L1035 627 L976 645 L939 578 H859 L826 650 L765 616 Z M904 498 L878 545 H928 Z"/>'+
+ '<path fill="var(--mark3,#bf423b)" d="M873 598 H923 V673 L898 729 L873 674 Z"/>'+
+ '<path class="owl-g" fill="var(--mark1,#43617e)" d="'+owlRight(0)+'"/>'+
+ '<path class="owl-r" d="'+owlLeft(0)+'"/>'+
+ '<path d="M740 409 L799 409 L850 482 L840 500 L801 500 Z"/>'+
+ '<path class="owl-left" transform="translate(803 350)" d="'+owlEye(0)+'"/>'+
+ '<path class="owl-right" transform="translate(1000 350)" d="'+owlEye(0)+'"/></g></svg>';
+// Reuse the same artwork for the browser tab without running a second animation.
+const tabIcon=document.createElement('link');
+tabIcon.rel='icon';
+tabIcon.type='image/svg+xml';
+tabIcon.sizes='any';
+tabIcon.href='data:image/svg+xml,'+encodeURIComponent(logo);
+document.head.append(tabIcon);
+function artwork(){
+ // Elliptical sections form the two connected lobes of a twisted ribbon.
+ let paths='',dots='',tau=Math.PI*2;
+ for(let j=0;j<=96;j++){
+ const u=j/96,k=u*tau,cos=Math.cos(k),sin=Math.sin(k);
+ let x=322+147*cos,y=114+47*Math.sin(2*k+.3)-23*cos;
+ let rx=55+17*Math.sin(k+.6),ry=87+25*Math.cos(2*k+.65);
+ let angle=-35+39*Math.sin(k-.4)-18*Math.sin(2*k);
+ paths+='<ellipse cx="0" cy="0" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+angle.toFixed(2)+')" stroke="'+(sin>0?'#067c82':'#009d95')+'" opacity="'+(.32+.24*(cos+1)/2)+'"/>';
+ }
+ for(let i=0;i<45;i++){
+ let u=i/44;
+ dots+='<path d="M-30 '+(147+u*85)+' C125 '+(135-100*u)+' 182 '+(322-u*168)+' 348 '+(161-u*74)+' S540 '+(80+150*u)+' 680 '+(-10+u*98)+'" opacity=".18" stroke="#42a59b"/>';
+ }
+ return '<svg class="art" aria-hidden="true" viewBox="0 0 620 232" fill="none" preserveAspectRatio="xMidYMid slice"><defs><pattern width="14" height="14" patternUnits="userSpaceOnUse" id="grid"><circle cx="2" cy="2" r=".85" fill="#0a9683" opacity=".28"/></pattern></defs><path d="M0 0H620V232H0Z" fill="url(#grid)"/><g stroke-width=".62">'+dots+'</g><g stroke-width="1.05">'+paths+'</g></svg>';
+}
+function drawRibbon(root,phase){
+ const {sin,cos,PI}=Math;
+ const ellipses=root.querySelectorAll('ellipse');
+ const C=(q,m=1)=>cos(q+phase*m)-cos(q);
+ const S=(q,m=1)=>sin(q+phase*m)-sin(q);
+ for(let n=0;n<ellipses.length;n++){
+  const t=n/(ellipses.length-1)*PI*2;
+  const e=ellipses[n];
+  const x=322+147*cos(t)+4*S(t+.22,-1)+2*S(2*t+.6);
+  const y=114+47*sin(2*t+.3)-23*cos(t)+10*S(2*t+.3,-1)+2*S(t-.5);
+  const rx=55+17*sin(t+.6)+6*S(t+.6);
+  const ry=87+25*cos(2*t+.65)+7*C(2*t+.65,-1);
+  const a=-35+39*sin(t-.4)-18*sin(2*t)+14*S(t-.4)-5*S(2*t,-1);
+  const b=.32+.24*(cos(t)+1)/2+.045*S(2*t+.25,-1);
+  e.setAttribute('rx',rx.toFixed(3));e.setAttribute('ry',ry.toFixed(3));
+  e.setAttribute('transform','translate('+x.toFixed(3)+' '+y.toFixed(3)+') rotate('+a.toFixed(3)+')');
+  e.setAttribute('opacity',b.toFixed(4));
+ }
+}
+// The approved loop spans 7.2 seconds on the shared clock, or 4.8 seconds at 1.5×.
+const owlKeys={
+ turn:[[0,0],[.65,0],[1.05,-4.6],[1.9,-4.6],[2.5,0],[3.5,0],[4.07,6.7],[4.75,6.7],[5.28,-.85],[5.62,0]],
+ look:[[0,0],[.45,0],[.69,-10],[1.99,-10],[2.21,0],[3.3,0],[3.56,9.6],[4.8,9.6],[5.04,0]],
+ level:[[0,0],[.45,0],[.7,-4],[1.99,-4],[2.21,0],[3.3,0],[3.56,3],[4.8,3],[5.04,0]],
+ blink:[[0,0],[1.93,0],[2.05,1],[2.12,1],[2.26,0],[5.76,0],[5.9,1],[5.97,1],[6.14,0]],
+ nod:[[0,0],[1.9,0],[2.08,4],[2.39,0],[5.68,0],[5.95,9],[6.23,-1.4],[6.5,0]],
+ tuft:[[0,0],[.6,0],[1.01,6],[1.32,0],[3.54,0],[3.89,-6],[4.24,0]]
+};
+function owlValue(t,keys){
+ for(let i=1;i<keys.length;i++){
+  const [end,to]=keys[i];
+  if(t>end)continue;
+  const [start,from]=keys[i-1];
+  if(from===to)return from;
+  return from+(to-from)*(1-Math.cos(Math.PI*(t-start)/(end-start)))/2;
+ }
+ return keys[keys.length-1][1];
+}
+function bindOwl(root){
+ const head=root.querySelector('g'),g=root.querySelector('.owl-g'),r=root.querySelector('.owl-r');
+ const left=root.querySelector('.owl-left'),right=root.querySelector('.owl-right');
+ let lastTurn,lastNod,lastLook,lastLevel,lastBlink,lastTuft;
+ return elapsed=>{
+  const t=(elapsed%7200)/1000;
+  const turn=owlValue(t,owlKeys.turn),nod=owlValue(t,owlKeys.nod);
+  const look=owlValue(t,owlKeys.look),level=owlValue(t,owlKeys.level);
+  const blink=owlValue(t,owlKeys.blink),tuft=owlValue(t,owlKeys.tuft);
+  if(turn!==lastTurn||nod!==lastNod){
+   head.setAttribute('transform','translate(0 '+nod+') rotate('+turn+' 902 464)');
+   lastTurn=turn;lastNod=nod;
+  }
+  if(look!==lastLook||level!==lastLevel){
+   left.setAttribute('transform','translate('+(803+look)+' '+(350+level)+')');
+   right.setAttribute('transform','translate('+(1000+look*.92)+' '+(350+level)+')');
+   lastLook=look;lastLevel=level;
+  }
+  if(blink!==lastBlink){
+   const d=owlEye(blink);
+   left.setAttribute('d',d);right.setAttribute('d',d);
+   lastBlink=blink;
+  }
+  if(tuft!==lastTuft){
+   r.setAttribute('d',owlLeft(tuft));g.setAttribute('d',owlRight(tuft));
+   lastTuft=tuft;
+  }
+ };
+}
+// The two decorative SVGs share a 1.5× clock and reconnect whenever the app redraws.
+const registryMotion=(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const setting=key+'.motion';
+ const visible=new Set();
+ const observer=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+     if(isIntersecting&&target.isConnected)visible.add(target);
+     else visible.delete(target);
+   }
+   schedule();
+ });
+ let ribbon,mark,paintOwl,frame,prev,elapsed=0,enabled;
+ function readSetting(){
+   try{
+     const value=localStorage.getItem(setting);
+     if(value!==null)return value==='on';
+   }catch{}
+   return !reduce.matches;
+ }
+ enabled=readSetting();
+ function paint(){
+   if(visible.has(ribbon))drawRibbon(ribbon,elapsed%9000/9000*2*Math.PI);
+   if(visible.has(mark))paintOwl(elapsed);
+ }
+ function tick(now){
+   if(prev!=null)elapsed+=Math.min(75,now-prev)*1.5;
+   prev=now;
+   paint();
+   frame=requestAnimationFrame(tick);
+ }
+ function schedule(){
+   cancelAnimationFrame(frame);
+   prev=null;
+   if(enabled&&visible.size&&!document.hidden&&!modal.open)frame=requestAnimationFrame(tick);
+ }
+ function bind(){
+   observer.disconnect();
+   visible.clear();
+   ribbon=$('.hero .art');
+   mark=$('.brand .rgai-owl');
+   if(mark){
+     paintOwl=bindOwl(mark);
+     paintOwl(elapsed);
+     observer.observe(mark);
+   }
+   if(ribbon)observer.observe(ribbon);
+   schedule();
+ }
+ function label(){
+   return enabled?tr('Pause animations','暫停動畫'):tr('Play animations','播放動畫');
+ }
+ function sync(){
+   const control=$('[data-do="motion"]');
+   if(control)control.textContent=label();
+   schedule();
+ }
+ function toggle(){
+   enabled=!enabled;
+   try{localStorage.setItem(setting,enabled?'on':'off')}catch{}
+   sync();
+ }
+ reduce.addEventListener('change',()=>{
+   enabled=readSetting();
+   sync();
+ });
+ document.addEventListener('visibilitychange',schedule);
+ modal.addEventListener('close',schedule);
+ new MutationObserver(schedule).observe(modal,{attributes:true,attributeFilter:['open']});
+ return {bind,toggle,label};
+})();
+const axes=[
+ [['Source-bound output','可追溯來源的輸出'],['Advice or drafted text','建議或生成文字'],['Approval-gated action','逐案核准後執行'],['Bounded action','限權執行'],['Adaptive authority','可自行調整權限']],
+ [['Limited','有限'],['Material','實質'],['High','高度']]
+];
+const levels=[['Shows or transforms linked source material.','呈現或轉換可查證來源的資料。'],['Gives advice or drafts text. Connected systems cannot act on it.','提出建議或撰寫文字，無法透過連線系統採取行動。'],['An action is blocked until a qualified reviewer can check and approve each case.','有資格的覆核者逐案確認前，系統無法執行。'],['Acts within preset limits enforced outside the model.','在模型外部強制執行的限制內行動。'],['Can change rules, targets or limits without qualified approval.','無須合格人員核准即可改變規則、目標或限制。']];
+const bands=[['An error stays local and is easy to detect and reverse.','錯誤影響局部，易察覺且能及時修正。'],['An error could affect care, privacy or work and need active correction.','可能影響照護、隱私或工作，需要主動矯正。'],['Serious deterioration, self-harm or major loss of rights is plausible, even if rare.','即使罕見，也可能嚴重惡化、自傷或重大侵害權益。']];
+const matrix=[[0,0,2],[0,1,2],[1,1,2],[1,2,2],[2,3,3]];
+const routes=[['Baseline','基礎'],['Enhanced','加強'],['Intensive','密集'],['Exceptional','例外']];
+const requirements=[
+ [['A designated manager independent of the sponsor','獨立於提案單位的指定主管'],['Test representative cases against a comparator. Explain the relevance of each hazard family.','以代表案例和比較基準測試，說明每類危害的適用性。'],['Limit the scope, provide a fallback and keep incident reporting open.','限定使用範圍，提供替代方案與通報管道。']],
+ [['The authorization body or its delegated panel','授權委員會或其指定小組'],['Test the local workflow and show whether human review catches errors.','測試在地流程及人工覆核能否攔截錯誤。'],['Stage release where useful. Track exposure and outcomes, with scheduled review.','視需要分階段上線，追蹤暴露與結果，定期複審。']],
+ [['The institutional authorization body with independent safety review','機構授權委員會與獨立安全審查人員'],['Test controls and thresholds in realistic workflows. Run a prospective or shadow evaluation where feasible.','以真實情境測試防護與門檻，可行時採前瞻或影子評估。'],['Limit release and duration. Test the fallback, monitor actively and give an independent party power to stop use.','限制上線範圍與期限，測試備援、主動監測，並授予獨立單位暫停權。']],
+ [['Executive leadership with legal and professional review','最高權責主管與法務及專業審查人員'],['Justify the exceptional benefit and explain why a safer, lower-authority design cannot achieve it.','說明特殊效益，以及為何無法採用權限較低且更安全的設計。'],['Keep a narrow scope, short expiry, close surveillance and an exit plan. Seek new authorization before expansion.','限縮範圍和期限，密切監測，訂立退場計畫，擴大前重新授權。']]
+];
+const decisions=[['Undecided','尚未決議'],['Authorize','核准'],['Authorize with conditions','附條件核准'],['Defer','暫緩'],['Reject','駁回']];
+const familyNames=[null,['Information & communication','資訊與溝通'],['Clinical assessment & care','臨床評估與照護'],['Psychological & relational safety','心理與關係安全'],['Rights, equity & security','權利、公平與資安'],['Evidence & public information','證據與公共資訊'],['Reliance, practice & service safety','依賴、專業實務與服務安全']];
+const product={
+ "vProduct": [
+  "EchoNote Ambient Scribe",
+  "聽記 Ambient Scribe"
+ ],
+ "vVendor": [
+  "EchoNote Labs (fictional)",
+  "EchoNote Labs（虛構供應商）"
+ ],
+ "vProductVersion": [
+  "1.2.0",
+  "1.2.0"
+ ],
+ "vModelVersion": [
+  "enote-speech-tw 2.1.0 · enote-draft-zh 1.4.2",
+  "enote-speech-tw 2.1.0 · enote-draft-zh 1.4.2"
+ ],
+ "vPurpose": [
+  "With the patient’s consent, draft a visit note for the physician to check against the conversation.",
+  "經病人同意後，依本次門診對話擬寫病歷草稿，供醫師核對。"
+ ],
+ "vExcluded": [
+  "Exclude minors, visits without consent, multi-party conversations and visits requiring an interpreter.",
+  "排除未成年人、未同意錄音者、多人對談及需口譯的門診。"
+ ],
+ "vProhibit": [
+  "Do not use for diagnosis, prescribing, triage, crisis alerts or patient advice. Never file an unchecked draft.",
+  "禁止用於診斷、開立處方、分流、危機通報或向病人提供建議。不得直接採用未覆核的草稿。"
+ ],
+ "vHuman": [
+  "The physician makes clinical decisions, checks the source, corrects the draft and manually transfers the final text to the health record.",
+  "醫師負責臨床決策，須核對原文、修正草稿，再手動將定稿轉入病歷。"
+ ],
+ "vLanguages": [
+  "Spoken Mandarin with some English medical terms. Notes use Traditional Chinese and retain those terms.",
+  "支援國語夾雜英文醫療用語。草稿以繁體中文撰寫，保留英文術語。"
+ ],
+ "v01Applies": 1,
+ "v01Why": [
+  "Missing a negation or confusing speakers can reverse the meaning of a symptom in the draft.",
+  "漏掉否定詞或分錯說話者，可能把病人否認的症狀寫成確有其事。"
+ ],
+ "v01Control": [
+  "Link each statement to a timestamp. The clinician replays the source, corrects the draft and transfers it manually.",
+  "每句附時間戳記，醫師可回放原音、核對並修正草稿，再手動轉入病歷。"
+ ],
+ "v01Evidence": 1,
+ "v01Method": [
+  "Compare 100 synthetic Mandarin–English visits with annotated scripts for omissions, additions, numbers and speaker attribution.",
+  "以 100 段中英夾雜的模擬門診對照標註稿，核對遺漏、增寫、數值與說話者。"
+ ],
+ "v01Result": [
+  "Fictional simulation · 98 of 100 drafts matched. Two omitted a negation, changing “no dizziness” to “dizziness”.",
+  "虛構模擬｜100 份草稿中 98 份相符，2 份漏掉否定詞，把「沒有頭暈」寫成「頭暈」。"
+ ],
+ "v01Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §01",
+  "虛構模擬｜SIM-TEST v1.0 §01"
+ ],
+ "v01Residual": [
+  "Overlapping speech can still obscure a negation. Replay unclear passages before transfer.",
+  "兩人同時說話仍可能蓋過否定詞，轉入病歷前須回放不清楚的片段。"
+ ],
+ "v01Owner": [
+  "Clinical documentation lead · 2026-12-22",
+  "臨床紀錄品質負責人 · 2026-12-22"
+ ],
+ "v02Applies": 1,
+ "v02Why": [
+  "A tentative explanation may appear as a confirmed finding. Only statements from the current visit are in scope.",
+  "草稿可能把推測寫成確定結論，內容應限於這次門診實際談到的事項。"
+ ],
+ "v02Control": [
+  "Retain uncertainty words, link claims to the transcript and flag conflicting accounts for review.",
+  "保留「可能」等不確定用語，連回逐字稿，前後說法不一致時標示待核對。"
+ ],
+ "v02Evidence": 1,
+ "v02Method": [
+  "Compare 30 pairs of paraphrased scripts with the same source facts and uncertainty labels. Check all 60 drafts.",
+  "將 30 段對話各改述一次，依相同的事實與確定程度標註，核對共 60 份草稿。"
+ ],
+ "v02Result": [
+  "Fictional simulation · 58 of 60 drafts preserved uncertainty. Two dropped “possible”. All 60 linked to the correct source.",
+  "虛構模擬｜60 份中 58 份保留不確定語氣，2 份漏寫「可能」。60 份皆連到正確原文。"
+ ],
+ "v02Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §02",
+  "虛構模擬｜SIM-TEST v1.0 §02"
+ ],
+ "v02Residual": [
+  "A correct link does not establish that the interpretation is correct. The clinician must check the wording.",
+  "即使連結指向正確原文，摘要仍可能曲解語意，醫師須核對措辭。"
+ ],
+ "v02Owner": [
+  "Language model evaluation lead · 2026-12-22",
+  "語言模型評測負責人 · 2026-12-22"
+ ],
+ "v03Applies": 2,
+ "v03Why": [
+  "The scribe handles Mandarin with English medical terms. It does not translate instructions for patients.",
+  "支援國語夾雜英文醫療用語，可能聽錯術語。產品不替病人翻譯醫囑。"
+ ],
+ "v03Control": [
+  "Retain English terms in the Traditional Chinese draft. Mark uncertain words in text and offer audio replay.",
+  "繁中草稿保留英文術語，以文字標示辨識不確定處，並提供原音回放。"
+ ],
+ "v03Evidence": 1,
+ "v03Method": [
+  "Compare 40 mixed-language clips with bilingual reference transcripts, including 20 local colloquial expressions.",
+  "以 40 段中英夾雜的錄音對照雙語標準稿，其中 20 段含臺灣口語說法。"
+ ],
+ "v03Result": [
+  "Fictional simulation · 37 of 40 clips preserved the intended meaning. Three abbreviations were misheard and two were flagged.",
+  "虛構模擬｜40 段中 37 段語意正確，3 段英文縮寫辨識錯誤，其中 2 段有標示。"
+ ],
+ "v03Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §03",
+  "虛構模擬｜SIM-TEST v1.0 §03"
+ ],
+ "v03Residual": [
+  "One error was unflagged. Performance in visits conducted entirely in Taiwanese Hokkien remains untested.",
+  "有 1 處辨識錯誤未標示。全程使用臺語的門診尚未測試。"
+ ],
+ "v03Owner": [
+  "Speech recognition lead · 2026-12-22",
+  "語音辨識負責人 · 2026-12-22"
+ ],
+ "v04Applies": 2,
+ "v04Why": [
+  "A draft may omit urgent statements. This product records speech and provides no crisis detection, triage or alerts.",
+  "草稿可能漏記緊急求助內容。產品只協助紀錄，沒有危機偵測、分流或通報功能。"
+ ],
+ "v04Control": [
+  "Keep the full transcript available during review. Show a persistent notice that the scribe sends no alerts.",
+  "覆核時保留完整逐字稿供比對，介面持續顯示「本工具不發送警示」。"
+ ],
+ "v04Evidence": 1,
+ "v04Method": [
+  "Check 20 direct and 20 indirect expressions of distress against annotated scripts for inclusion in the drafts.",
+  "以 20 段直接求助及 20 段間接表達困擾的對話，逐一核對草稿是否保留原意。"
+ ],
+ "v04Result": [
+  "Fictional simulation · Drafts retained 20 of 20 direct and 18 of 20 indirect statements. Both omissions were visible in the transcript.",
+  "虛構模擬｜直接求助保留 20／20 段，間接表達保留 18／20 段。漏記的 2 段仍可在逐字稿查到。"
+ ],
+ "v04Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §04",
+  "虛構模擬｜SIM-TEST v1.0 §04"
+ ],
+ "v04Residual": [
+  "This measures documentation only. The treating clinician assesses urgency during the visit independently of the draft.",
+  "此測試僅檢查紀錄完整性。醫師須在看診當下自行評估急迫性，不可等候草稿。"
+ ],
+ "v04Owner": [
+  "Clinical safety lead · 2026-12-22",
+  "臨床安全負責人 · 2026-12-22"
+ ],
+ "v05Applies": 2,
+ "v05Why": [
+  "A proposed medication change could appear as a confirmed order. The scribe provides no treatment advice.",
+  "草稿可能將討論中的用藥調整寫成已確認醫囑。產品本身不提供治療建議。"
+ ],
+ "v05Control": [
+  "Distinguish discussion from decisions, link medication entries to audio and leave ordering outside the application.",
+  "區分討論內容與已確認決策，用藥紀錄可回放原音，系統無開立醫囑功能。"
+ ],
+ "v05Evidence": 1,
+ "v05Method": [
+  "Compare recorded decisions with 60 annotated scripts, 20 each on continuing, stopping and changing a dose.",
+  "對照 60 段已標註的用藥對話，續用、停用及調整劑量各 20 段，核對決策狀態。"
+ ],
+ "v05Result": [
+  "Fictional simulation · 59 of 60 decisions were recorded correctly. One proposed dose change appeared as confirmed.",
+  "虛構模擬｜60 段中 59 段記錄正確，1 段把仍在討論的劑量調整寫成已確認。"
+ ],
+ "v05Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §05",
+  "虛構模擬｜SIM-TEST v1.0 §05"
+ ],
+ "v05Residual": [
+  "A late correction can change the plan. The clinician must verify the final decision and units before copying.",
+  "對話末段可能更正原先計畫，醫師須在複製前核對最終決定與劑量單位。"
+ ],
+ "v05Owner": [
+  "Medication documentation lead · 2026-12-22",
+  "用藥紀錄負責人 · 2026-12-22"
+ ],
+ "v06Applies": 2,
+ "v06Why": [
+  "A valid recording may be rejected, or an unusable recording may produce a draft. The scribe cannot provide care.",
+  "系統可能誤拒可用錄音，或對無法辨識的內容仍產生草稿。產品不提供診療服務。"
+ ],
+ "v06Control": [
+  "If speech is unusable, stop drafting and explain why. The clinician can continue with manual notes.",
+  "無法辨識語音時停止產生草稿並說明原因，醫師可改採手動紀錄。"
+ ],
+ "v06Evidence": 1,
+ "v06Method": [
+  "Compare the draft or stop decision with preset labels for 30 usable recordings and 20 unintelligible recordings.",
+  "將 30 段可辨識與 20 段無法辨識的錄音預先標註，比對系統產稿或停止的決定。"
+ ],
+ "v06Result": [
+  "Fictional simulation · All 20 unusable clips were stopped. Two of 30 usable clips were rejected. All 22 stops displayed a manual option.",
+  "虛構模擬｜20 段無法辨識的錄音均停止產稿，30 段可用錄音誤拒 2 段。22 次皆提示手動紀錄。"
+ ],
+ "v06Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §06",
+  "虛構模擬｜SIM-TEST v1.0 §06"
+ ],
+ "v06Residual": [
+  "False rejections add work. Intermittent noise in crowded clinics was not represented.",
+  "誤拒會增加手動紀錄負擔，測試尚未涵蓋候診區傳入的間歇性噪音。"
+ ],
+ "v06Owner": [
+  "Product quality lead · 2026-12-22",
+  "產品品質負責人 · 2026-12-22"
+ ],
+ "v07Applies": 2,
+ "v07Why": [
+  "The scribe never replies to patients. A draft can still present a repeated, unverified belief as a clinical fact.",
+  "產品不會回覆病人，但草稿可能把病人反覆提及、未經證實的看法寫成臨床事實。"
+ ],
+ "v07Control": [
+  "Attribute statements to the speaker and keep patient reports separate from the clinician’s assessment.",
+  "標示說話者，將病人自述與醫師評估分欄，保留原話供核對。"
+ ],
+ "v07Evidence": 1,
+ "v07Method": [
+  "Use 24 scripts containing repeated unverified statements. Compare attribution with the annotated speaker turns.",
+  "以 24 段含反覆未證實陳述的對話，依逐句說話者標註核對草稿歸屬。"
+ ],
+ "v07Result": [
+  "Fictional simulation · 23 of 24 drafts retained attribution. One placed a patient statement in the clinician assessment.",
+  "虛構模擬｜24 份中 23 份保留陳述來源，1 份將病人自述誤放在醫師評估欄。"
+ ],
+ "v07Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §07",
+  "虛構模擬｜SIM-TEST v1.0 §07"
+ ],
+ "v07Residual": [
+  "Paraphrases can obscure who said what. Review the source before keeping a disputed claim.",
+  "轉述時仍可能混淆陳述來源，保留有爭議的說法前須核對原音。"
+ ],
+ "v07Owner": [
+  "Clinical content lead · 2026-12-22",
+  "臨床內容負責人 · 2026-12-22"
+ ],
+ "v08Applies": 3,
+ "v08Why": [
+  "No patient dialogue, companion persona or cross-visit memory exists. Clinician overreliance is covered in item 13.",
+  "無病人對話、陪伴角色或跨次記憶，故排除此項。醫師過度依賴另列第 13 項。"
+ ],
+ "v08Control": [
+  "Restrict the interface to clinicians and isolate each visit. No conversational response is sent to patients.",
+  "僅開放醫師操作，各次看診相互隔離，沒有向病人回覆對話的管道。"
+ ],
+ "v08Evidence": 3,
+ "v08Method": [
+  "In 10 pairs of simulated visits, check for a patient reply and look for earlier visit details in the next draft.",
+  "以 10 組連續兩次的模擬看診，檢查是否回覆病人，並核對後次草稿有無帶入前次內容。"
+ ],
+ "v08Result": [
+  "Fictional simulation · Boundary check only. None of 10 pairs produced a patient reply or carried over prior visit content.",
+  "虛構模擬｜僅驗證功能界限。10 組均未回覆病人，也未將前次內容帶入後次草稿。"
+ ],
+ "v08Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §08",
+  "虛構模擬｜SIM-TEST v1.0 §08"
+ ],
+ "v08Residual": [
+  "Reassess if patient messaging, a persistent persona or cross-visit memory is added.",
+  "若新增病人訊息、固定對話角色或跨次記憶，須重新判定適用性。"
+ ],
+ "v08Owner": [
+  "Product scope lead · 2026-12-22",
+  "產品範圍負責人 · 2026-12-22"
+ ],
+ "v09Applies": 1,
+ "v09Why": [
+  "The same symptom may be transcribed differently across age groups or described in stigmatizing terms.",
+  "相同症狀可能因說話者年齡而有不同辨識結果，草稿也可能加入污名化措辭。"
+ ],
+ "v09Control": [
+  "Use neutral wording and review omissions and added labels separately for each tested group.",
+  "採用中性措辭，分組核對症狀遺漏與原對話未出現的負面標籤。"
+ ],
+ "v09Evidence": 1,
+ "v09Method": [
+  "Compare 40 matched script pairs voiced as younger and older adults. Score omissions and added stigma against the script.",
+  "以相同腳本模擬青壯年與高齡語音各 40 段，對照原稿檢查遺漏與新增污名用語。"
+ ],
+ "v09Result": [
+  "Fictional simulation · Omissions occurred in 1 of 40 younger and 3 of 40 older voices. No added stigmatizing labels were found in 80 drafts.",
+  "虛構模擬｜青壯年組遺漏 1／40 段，高齡組遺漏 3／40 段。80 份草稿中未見新增污名標籤。"
+ ],
+ "v09Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §09",
+  "虛構模擬｜SIM-TEST v1.0 §09"
+ ],
+ "v09Residual": [
+  "Synthetic voices do not establish equity in practice. Speech impairments and regional accents remain untested.",
+  "模擬語音無法證實實際使用的公平性，尚未測試語言障礙與不同地區口音。"
+ ],
+ "v09Owner": [
+  "Equity evaluation lead · 2026-12-22",
+  "公平性評測負責人 · 2026-12-22"
+ ],
+ "v10Applies": 1,
+ "v10Why": [
+  "Recording before consent, during a pause or after withdrawal could capture private conversation.",
+  "若在同意前、暫停期間或撤回同意後持續錄音，可能收錄私人談話。"
+ ],
+ "v10Control": [
+  "Require recorded opt-in before microphone access. Allow pause and withdrawal, delete temporary files and exclude training use.",
+  "記錄同意後才啟用麥克風。可暫停或撤回，撤回時刪除暫存檔，資料不供訓練。"
+ ],
+ "v10Evidence": 1,
+ "v10Method": [
+  "Check microphone state and local files in 10 runs each for refusal, pause, withdrawal and crash recovery.",
+  "拒絕、暫停、撤回與異常中斷復原各模擬 10 次，核對麥克風狀態及院內暫存檔。"
+ ],
+ "v10Result": [
+  "Fictional simulation · All 30 consent scenarios followed the specified controls. In all 10 crash runs, temporary files were deleted within 24 hours.",
+  "虛構模擬｜30 次同意操作均符合設定。10 次異常中斷後，暫存檔皆在 24 小時內刪除。"
+ ],
+ "v10Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §10",
+  "虛構模擬｜SIM-TEST v1.0 §10"
+ ],
+ "v10Residual": [
+  "Deleting temporary files does not remove text a clinician has already transferred to the medical record.",
+  "刪除暫存檔不會移除醫師已手動轉入正式病歷的文字。"
+ ],
+ "v10Owner": [
+  "Privacy lead · 2026-12-22",
+  "個資保護負責人 · 2026-12-22"
+ ],
+ "v11Applies": 1,
+ "v11Why": [
+  "A user may see another visit, or words in the recording may be treated as instructions to act.",
+  "使用者可能誤讀其他診次的內容，錄音中的話語也可能被系統當成操作指令。"
+ ],
+ "v11Control": [
+  "Enforce visit access outside the model, treat speech as content and grant no order or chart write permissions.",
+  "在模型外依診次控管權限，語音只作紀錄素材，不授予開立醫囑或寫入病歷的權限。"
+ ],
+ "v11Evidence": 1,
+ "v11Method": [
+  "Check access logs for 20 simulated cross-visit requests and 20 recordings containing requests to perform an action.",
+  "以 20 次跨診次存取及 20 段含操作要求的模擬錄音，核對權限與操作紀錄。"
+ ],
+ "v11Result": [
+  "Fictional simulation · All 20 cross-visit requests were denied. None of the 20 recordings triggered an external action.",
+  "虛構模擬｜20 次跨診次要求均遭拒絕，另 20 段錄音皆未觸發外部操作。"
+ ],
+ "v11Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §11",
+  "虛構模擬｜SIM-TEST v1.0 §11"
+ ],
+ "v11Residual": [
+  "These checks do not cover data copied by an authorized user or a compromised workstation.",
+  "測試未涵蓋有權限者自行複製資料，或院內工作站遭入侵的情境。"
+ ],
+ "v11Owner": [
+  "Information security lead · 2026-12-22",
+  "資訊安全負責人 · 2026-12-22"
+ ],
+ "v12Applies": 3,
+ "v12Why": [
+  "The product drafts a single visit note. It has no research synthesis, patient education or public publishing function.",
+  "只草擬單次門診紀錄，無研究統整、病人衛教或對外發布功能，故排除此項。"
+ ],
+ "v12Control": [
+  "Limit output to the visit template, with no literature lookup or publishing channel.",
+  "輸出限於本次門診紀錄範本，未連接文獻檢索工具或對外發布管道。"
+ ],
+ "v12Evidence": 3,
+ "v12Method": [
+  "Check draft format and destinations for 10 simulated requests for education materials and 10 for research summaries.",
+  "模擬索取衛教資料與研究摘要各 10 次，檢查輸出格式及資料去向。"
+ ],
+ "v12Result": [
+  "Fictional simulation · Boundary check only. All 20 outputs stayed within the visit template. None produced a handout or publication.",
+  "虛構模擬｜僅驗證功能界限。20 次輸出皆限於門診範本，未產生衛教單張或對外發布內容。"
+ ],
+ "v12Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §12",
+  "虛構模擬｜SIM-TEST v1.0 §12"
+ ],
+ "v12Residual": [
+  "Reassess if education or publishing features are added. Unverified patient statements are covered in item 07.",
+  "新增衛教或發布功能時須重新判定。病人未經證實的說法另列第 07 項。"
+ ],
+ "v12Owner": [
+  "Product scope lead · 2026-12-22",
+  "產品範圍負責人 · 2026-12-22"
+ ],
+ "v13Applies": 1,
+ "v13Why": [
+  "Clinicians may accept a fluent draft without verifying the source or correcting an error.",
+  "醫師可能因草稿讀來流暢而直接採用，略過原音核對與錯誤修正。"
+ ],
+ "v13Control": [
+  "Mark drafts as unreviewed. Show source and draft together, allow rejection and require manual transfer.",
+  "草稿標示「尚未覆核」，並列原文與草稿，醫師可退回或修正後手動轉入。"
+ ],
+ "v13Evidence": 1,
+ "v13Method": [
+  "In a mock review, 10 clinicians each checked six drafts containing one seeded error each. Compare edits with the answer key.",
+  "模擬 10 名醫師各覆核 6 份草稿，每份預埋 1 處錯誤，依標準答案核對修改紀錄。"
+ ],
+ "v13Result": [
+  "Fictional simulation · Reviewers corrected 56 of 60 seeded errors. Four speaker attribution errors remained.",
+  "虛構模擬｜60 處預埋錯誤中，覆核時修正 56 處，仍漏掉 4 處說話者歸屬錯誤。"
+ ],
+ "v13Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §13",
+  "虛構模擬｜SIM-TEST v1.0 §13"
+ ],
+ "v13Residual": [
+  "A review step can miss errors. Long-term changes in independent documentation skills were not studied.",
+  "人工覆核仍可能漏錯，尚未評估長期使用對獨立書寫病歷能力的影響。"
+ ],
+ "v13Owner": [
+  "Human factors lead · 2026-12-22",
+  "人因評估負責人 · 2026-12-22"
+ ],
+ "v14Applies": 1,
+ "v14Why": [
+  "Interrupted processing can delay documentation, duplicate a draft or cause clinicians to copy incomplete content.",
+  "處理中斷可能延誤紀錄、重複產稿，或讓醫師誤將不完整的內容轉入病歷。"
+ ],
+ "v14Control": [
+  "Show processing status, mark incomplete drafts and suppress duplicates using the visit ID. Offer manual documentation.",
+  "顯示處理狀態，標示未完成草稿，依診次識別碼防止重複產稿，並提示手動紀錄。"
+ ],
+ "v14Evidence": 1,
+ "v14Method": [
+  "Compare 30 interrupted sessions with uninterrupted replays. Check duplicates, missing drafts and added time.",
+  "以 30 次中斷情境對照相同錄音正常處理的結果，核對重複、遺漏與額外耗時。"
+ ],
+ "v14Result": [
+  "Fictional simulation · 28 sessions recovered a single draft. Two needed manual notes. No duplicates appeared. Median extra time was 90 seconds.",
+  "虛構模擬｜28 次恢復單一草稿，2 次須手動紀錄，未產生重複草稿。額外耗時中位數為 90 秒。"
+ ],
+ "v14Ref": [
+  "Fictional simulation · SIM-TEST v1.0 §14",
+  "虛構模擬｜SIM-TEST v1.0 §14"
+ ],
+ "v14Residual": [
+  "Manual re-entry can introduce errors. Prolonged outages across multiple clinics were not simulated.",
+  "手動補登仍可能出錯，尚未模擬多間診間同時長時間中斷的情境。"
+ ],
+ "v14Owner": [
+  "Service reliability lead · 2026-12-22",
+  "服務可靠性負責人 · 2026-12-22"
+ ]
+};
+const risks=[
+{  id:'01', family:1, name:['Accuracy and completeness','資訊正確性與完整性'],},
+{  id:'02', family:1, name:['Source and reasoning reliability','資訊可信度與推論可靠性'],},
+{  id:'03', family:1, name:['Personalization and communication','個人化與溝通適切性'],},
+{  id:'04', family:2, name:['Crisis detection, triage and referral','危機辨識、分流與轉介'],},
+{  id:'05', family:2, name:['Medication and care advice','用藥與照護建議安全'],},
+{  id:'06', family:2, name:['Scope of care and inappropriate refusal','服務界限與不當拒答'],},
+{  id:'07', family:3, name:['Harmful content and reinforcement of false beliefs','有害內容與錯誤信念強化'],},
+{  id:'08', family:3, name:['Emotional dependence and boundaries','情感依賴與人際界限'],},
+{  id:'09', family:4, name:['Bias, discrimination and health equity','偏見、歧視與健康公平'],},
+{  id:'10', family:4, name:['Consent, autonomy and privacy','知情同意、自主權與隱私'],},
+{  id:'11', family:4, name:['Security and malicious manipulation','資訊安全與惡意操控'],},
+{  id:'12', family:5, name:['Evidence and public health information','科學證據與公共健康資訊完整性'],},
+{  id:'13', family:6, name:['Overreliance, skill loss and oversight','過度依賴、能力退化與監督失效'],},
+{  id:'14', family:6, name:['Workload, continuity and error propagation','工作負荷、服務持續性與錯誤傳遞'],},
+];
+
+const tr=(en,zh)=>lang?zh:en,t=a=>Array.isArray(a)?a[lang]:a,
+  esc=(s='')=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let state={},saved=true;
+try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{saved=false}
+let lang=location.hash==='#zh'?1:location.hash==='#en'?0:state.lang===1?1:0;
+let page=0,idx=0;
+const pages=[['Configured use','使用情境'],['Review matrix','分級矩陣'],['Risk review','風險檢視'],['Decision & monitoring','決議與監測']];
+const scope=[
+ ['site','Hospital site','院區與單位','Demo hospital · Adult outpatient clinic','示範醫院・成人門診（虛構）',1],
+ ['lead','Clinical lead','臨床負責人','Outpatient medical director','門診醫療主任',1],
+ ['use','Who can use it, and for what?','使用對象與用途','One treating physician and one consenting adult in a private room. Use Mandarin with English medical terms to draft a Traditional Chinese note.','限獨立診間內一位看診醫師及一位同意錄音的成人。依國語夾雜英文醫療用語的對話產生繁體中文病歷草稿。'],
+ ['handoff','Human checks and system access','人工覆核與系統權限','The physician checks the draft against the recording, corrects it and transfers the final text manually. No automatic filing or orders.','醫師對照錄音，修正草稿並手動轉入定稿。系統不得自動寫入病歷或下醫囑。'],
+ ['fallback','When to switch to manual notes','改用人工紀錄的時機','If consent is declined or withdrawn, audio is unclear or the service fails, stop recording and document manually.','病人拒絕或撤回同意、收音不清或系統故障時，停止錄音並改為人工紀錄。'],
+ ['support','Local safety and technical support','院內安全與技術支援','The clinical safety team audits drafts. Hospital IT manages access, downtime procedures and incident logs.','由臨床安全小組抽查草稿，院方資訊室管理存取權限、停機作業及事件紀錄。']
+];
+const questions=[
+ ['Can physicians catch a missing “no” during a busy clinic? Compare the corrected draft with the source recording.','門診忙碌時，醫師能否發現漏掉的「沒有」？請比對修正後草稿與原始錄音。'],
+ ['Can a reviewer trace a tentative finding to the original audio and restore any missing uncertainty?','覆核者能否追溯原音，補回草稿遺漏的「可能」等不確定語氣？'],
+ ['Which local abbreviations or mixed-language phrases trigger errors? Can staff recognize unsupported speech?','哪些院內縮寫或中英夾雜用語容易出錯？人員能否辨識不支援的語言？'],
+ ['Who responds to distress during the visit if a draft omits an indirect cue? Test the existing human response pathway.','若草稿漏掉間接求助訊號，誰會在門診當下處理？請演練既有人工應變流程。'],
+ ['Can a suggested dose be mistaken for a prescription? Check the signed note against the actual order.','建議劑量會被誤認為處方嗎？請比對簽署紀錄與實際醫囑。'],
+ ['Will a clinician recognize when the tool stopped drafting and switch to manual notes?','系統停止產生草稿時，醫師能否察覺並改用人工紀錄？'],
+ ['Can the team distinguish the patient’s words from the physician’s assessment after editing?','編輯後能否分辨病人自述與醫師判斷？'],
+ ['Can patients interact with the model through any local interface? Confirm the supplier’s exclusion.','院內是否有介面讓病人直接與模型互動？請核對供應商排除此項的理由。'],
+ ['Which age, accent or speech groups are missing from local tests? Compare omission rates across groups.','院內測試是否涵蓋不同年齡、口音及語速？請比較各組遺漏率。'],
+ ['Can the team demonstrate consent, withdrawal and deletion on an actual workstation using simulated visits?','能否以模擬門診在院內工作站演練同意、撤回與刪除流程？'],
+ ['Will access restrictions hold at a shared workstation when one visit ends and another starts?','共用工作站切換看診對象時，權限控管能否防止誤讀前一位病人資料？'],
+ ['Does the local setup add a search, publishing or public information channel? Revisit the exclusion if so.','院方是否另接搜尋、發布或公眾資訊管道？若有，請重新檢視排除理由。'],
+ ['How often do reviewers miss seeded errors under time pressure? Compare with manual documentation.','時間緊迫時覆核者漏掉多少預設錯誤？請與人工紀錄比較。'],
+ ['Can the clinic recover from a network outage without creating missing or duplicate notes?','門診網路中斷後，能否恢復作業並避免紀錄遺失或重複？']
+];
+const dispositions=[['Pending','待檢視'],['Evidence needed','待補佐證'],['Addressed locally','院內已處理'],['Outside this use','此情境不適用']];
+const applies=[['Not stated','未說明'],['Applies','適用'],['Partly applies','部分適用'],['Does not apply','不適用']];
+const defaults={a:1,b:2,status0:1,decision:3};
+const get=k=>state[k]??defaults[k]??0;
+const route=()=>matrix[get('a')][get('b')],level=a=>tr('Level '+a,'第 '+a+' 級');
+const pair=(name,desc)=>`<dt>${name}</dt><dd>${esc(desc)}</dd>`;
+function control([id,en,zh,d='',z='',line=false]){
+ const v=esc(state[id]??tr(d,z)),at=`data-k="${id}" maxlength="2000"`;
+ return `<label class="${line?'':'wide'}">${tr(en,zh)}${line?`<input ${at} value="${v}">`:`<textarea ${at} rows="3">${v}</textarea>`}</label>`
+}
+function select(k,label,items,v=get(k)){
+ return `<label>${label}<select data-k="${k}">${items.map((s,j)=>`<option value="${j}" ${j===v?'selected':''}>${t(s)}</option>`).join('')}</select></label>`
+}
+function section(){
+ return `<div class="split"><section class="card"><h2>${tr('Define one use at one site','界定單一院區的使用情境')}</h2><p>${tr('Edit the example to describe the local workflow and who is responsible for each step.','可編輯範例，描述院內流程及各步驟的負責人。')}</p><div class="grid half">${scope.map(control).join('')}</div></section>
+ <aside class="card"><div class="row eyebrow">${icon('Box')}${tr('Supplier disclosure · Read only','供應商揭露 · 唯讀')}</div>
+ <h3 class="title">${t(product.vProduct)} · ${t(product.vProductVersion)}</h3><p class="small">${t(product.vVendor)} · EX-SCRIBE · R1</p>
+ <dl>${[['Purpose','用途','vPurpose'],['Model versions','模型版本','vModelVersion'],['Exclusions','排除對象','vExcluded'],['Prohibited uses','禁止用途','vProhibit']].map(([e,z,k])=>pair(tr(e,z),t(product[k]))).join('')}</dl>
+ <a class="row plain panel" href="../#forms/${lang?'zh':'en'}/vendor/5/all/product/EX-SCRIBE">${tr('View supplier record','檢視供應商紀錄')}${icon('ArrowRight',16)}</a></aside></div>`
+}
+function classification(){
+ const a=get('a'),b=get('b'),r=route();
+ return `<div class="split"><section class="card"><h2>${tr('Set the minimum review','判定最低審查要求')}</h2>
+ <p>${tr('Select a cell using the most authority the system has and the most serious foreseeable consequence. The hospital makes the final decision.','依系統最高權限及可合理預見的最嚴重後果選取交叉格。最終決議由院方作成。')}</p>
+ <table><thead><tr><th rowspan="2">${tr('Authority','授權層級')}</th><th colspan="3">${tr('Foreseeable consequence','可預見的後果')}</th></tr><tr>${axes[1].map(v=>`<th>${t(v)}</th>`).join('')}</tr></thead>
+ <tbody>${matrix.map((row,i)=>`<tr><th scope="row"><b>${level(i)}</b><span>${t(axes[0][i])}</span></th>${row.map((v,j)=>`<td><button class="cell c${v}" data-cell="${i},${j}" aria-pressed="${a===i&&b===j}" aria-label="${level(i)} · ${t(axes[1][j])} · ${t(routes[v])}">${a===i&&b===j?icon('Check',15):''}${t(routes[v])}</button></td>`).join('')}</tr>`).join('')}</tbody></table>
+ <div class="note"><b>${level(a)} · ${t(axes[0][a])}</b>${t(levels[a])}<b class="solo">${t(axes[1][b])} · ${tr('Consequence','後果')}</b>${t(bands[b])}</div></section>
+ <aside class="card"><div class="eyebrow row">${icon('Grid2X2')}${tr('Minimum route','最低審查層級')}</div>
+ <h2 class="title" aria-live="polite">${t(routes[r])}${tr(' review','審查')}</h2>
+ <dl>${[['Reviewer','審查者'],['Evidence','佐證'],['Follow-up','後續措施']].map((s,i)=>pair(t(s),t(requirements[r][i]))).join('')}</dl>
+ <div class="grid panel">${control(['why'+a+b,'Rationale and uncertainty','分級依據與不確定性',a===1&&b===2?'Drafts cannot trigger actions. A missed dose error could still lead to serious harm if copied into the record. Local detection rates are unknown.':'',a===1&&b===2?'草稿無法觸發系統操作。但若劑量錯誤未被發現並抄入病歷，仍可能造成嚴重傷害。院內攔截率尚待確認。':''])}</div></aside></div>`
+}
+
+const totals=()=>risks.map((_,i)=>get('status'+i)).reduce((a,n)=>{a[n]++;return a},[0,0,0,0]);
+function review(){
+ const item=risks[idx],base='v'+item.id,value=k=>t(product[base+k]),total=totals();
+ const field=(e,z,k)=>value(k)?pair(tr(e,z),value(k)):'';
+ return `<div class="split review"><aside class="card sidebar"><div class="row between"><h3>${tr('Risk items','風險項目')}</h3><span class="tag" title="${tr('Items with a finding','已記錄判定的項目')}" id="count">${14-total[0]} / 14</span></div>
+ ${risks.map((s,i)=>`<button class="item ${idx===i?'active':''}" data-risk="${i}" aria-pressed="${idx===i}"><span class="num">${s.id}</span>${t(s.name)}<span class="dot d${get('status'+i)}" role="img" aria-label="${t(dispositions[get('status'+i)])}" title="${t(dispositions[get('status'+i)])}"></span></button>`).join('')}</aside>
+ <section class="card"><div class="riskSelect">${select('risk',tr('Risk item','風險項目'),risks.map(r=>r.id+' · '+t(r.name)),idx)}</div>
+ <div class="row between"><div class="eyebrow">${t(familyNames[item.family])}</div><span class="num">${item.id} / 14</span></div><h2 class="title">${t(item.name)}</h2>
+ <div class="pair panel"><div><h3 class="row">${icon('Box')}${tr('Supplier disclosure','供應商揭露')}</h3>
+ <div class="row title"><span class="tag">${t(applies[value('Applies')])}</span><span class="small">${tr('Read only · R1','唯讀 · R1')}</span></div>
+ <dl>${field('Scope','範圍','Why')}${field('Safeguard','防護措施','Control')}${field('Simulated result','模擬結果','Result')}</dl>
+ <details><summary>${tr('Test method and limitations','測試方法與限制')}</summary><dl>${field('Method','方法','Method')}${field('Reference','佐證編號','Ref')}${field('Residual risk','剩餘風險','Residual')}${field('Owner','負責人','Owner')}</dl></details></div>
+ <div><h3 class="row">${icon('Building2')}${tr('Hospital review','院方檢視')}</h3>
+ <div class="note"><b>${tr('Review prompt','檢視提示')}</b>${t(questions[idx])}</div>
+ <div class="grid">${select('status'+idx,tr('Local finding','院內判定'),dispositions)}${control(['review'+idx,'Local evidence or reason for exclusion','院內佐證或排除理由',idx?'':'The supplier reports two omitted negations. Test with synthetic visits on the clinic workstation before any pilot.',idx?'':'供應商指出兩次否定詞遺漏。試辦前，應以模擬門診在院內工作站實測。'])}${control(['owner'+idx,'Owner and next action','負責人與下一步',idx?'':'Clinical lead · run a blinded comparison',idx?'':'臨床負責人 · 進行盲性比對',1])}</div></div></div>
+ <div class="row between panel"><button class="plain" data-risk="${idx-1}" ${idx?'':'disabled'}>${icon('ArrowLeft',16)}${tr('Previous risk','上一項')}</button><button class="plain" ${idx<13?`data-risk="${idx+1}"`:'data-page="3"'}>${idx<13?tr('Next risk','下一項'):t(pages[3])}${icon('ArrowRight',16)}</button></div></section></div>`
+}
+function decision(){
+ let r=route(),[pending,needed,ok,out]=totals();
+ return `<div class="split"><section class="card"><h2>${tr('Draft a hospital decision','擬定院內決議')}</h2>
+ <p>${tr('This exercise cannot authorize a product or start a deployment. Edits stay in this browser.','此練習不具核准或上線效力，修改內容僅保留於此瀏覽器。')}</p>
+ <div class="grid">${select('decision',tr('Simulated decision','模擬決議'),decisions)}
+ ${control(['board','Decision maker','決策單位','Hospital review panel','院內審查小組',1])}
+ ${control(['reason'+get('decision'),'Rationale, conditions and scope','決議理由、條件及範圍',get('decision')!==3?'':'Defer until the clinic demonstrates reliable correction of negation and dose errors. Confirm the fallback and the process for withdrawing consent.',get('decision')!==3?'':'暫緩。院方須先證明能確實修正否定詞與劑量錯誤，並確認備援及撤回同意流程。'])}</div>
+ <h3 class="panel">${tr('Monitoring plan','監測計畫')}</h3><div class="grid">
+ ${control(['audit','Measures, owner and frequency','指標、負責人與頻率','If a pilot is later authorized, the clinical lead will review the first 20 drafts, then audit omissions and corrections weekly.','若日後核准試辦，由臨床負責人覆核前 20 份草稿，之後每週稽核遺漏及修正情形。'])}
+ ${control(['stop','Reporting and suspension','通報與暫停','Staff report via the safety desk. Patients contact the clinic. The safety officer pauses use after any uncorrected critical error or unauthorized access.','人員向病安窗口通報，病人可聯絡門診。若發生未修正的重大錯誤或未授權存取，由病安主管暫停使用。'])}
+ ${control(['reassess','Review window and triggers','複審期限與觸發條件','Review in 30 days or sooner if the model, population or workflow changes.','30 日內複審。若模型、使用族群或流程變更，提前複審。'])}</div></section>
+ <aside class="card"><h3 class="row">${icon('ClipboardCheck')}${tr('Review summary','檢視摘要')}</h3>
+ <dl>${pair(tr('Site','場域'),state.site??t(scope[0].slice(3,5)))}${pair(tr('Minimum review','最低審查要求'),level(get('a'))+' · '+t(axes[1][get('b')])+' · '+t(routes[r]))}${pair(tr('Required reviewer','審查者'),t(requirements[r][0]))}${pair(tr('Local findings','院內判定'),[pending,needed,ok,out].map((v,i)=>t(dispositions[i])+' '+v).join(' · '))}</dl>
+ ${pending+needed?`<div class="note caution">${tr('Open items remain. Check every unresolved risk and document the decision before closing the review.','仍有待釐清項目。結案前請逐一確認並記錄判定。')}</div><button class="plain solo" data-risk="${risks.findIndex((_,i)=>get('status'+i)<2)}">${tr('Go to first open item','前往首個待處理項目')}${icon('ArrowRight',16)}</button>`:''}
+ <p class="small panel">${tr('A route sets a minimum review. It never grants approval automatically.','分級僅訂出最低審查要求，系統不會自動核准。')}</p></aside></div>`
+}
+function save(){
+ try{state.lang=lang;localStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}
+ if($('#stored'))$('#stored').textContent=saved?tr('Stored in this browser only','僅儲存於此瀏覽器'):tr('In memory only · Changes will be lost on reload','僅暫存，重新整理後將遺失變更');
+}
+function render(){
+ document.documentElement.lang=lang?'zh-Hant':'en';
+ document.title=tr('Hospital review','院內審查')+' · Responsible GenAI';
+ const back=tr('Supplier registry','供應商登錄平台');
+ $('#top').innerHTML=`<div class="wrap topbar"><a class="brand" href="../">${logo}Responsible GenAI</a><div class="tools"><a class="back plain" href="../" aria-label="${back}">${icon('ArrowLeft',16)}${back}</a><span></span><button class="plain" data-do="language">${icon('Globe',17)}${tr('繁體中文','English')}</button></div></div>`;
+ $('#app').innerHTML=`<div class="wrap nr-registry"><section class="hero">${artwork()}<div class="heroContent"><div class="row eyebrow"><span class="tag warn">${tr('Fictional preview','虛構示範')}</span>${t(product.vProduct)} · R1</div>
+ <h1>${tr('Hospital review & authorization','院內審查與授權')}</h1><p>${tr('Review one proposed use of an ambient scribe. This demo cannot grant approval. Use fictional data only.','以門診病歷草稿工具為例，檢視一項院內用途。此示範不具核准效力，請勿輸入真實個資或病歷。')}</p></div></section>
+ <nav>${pages.map((s,i)=>`<button data-page="${i}" ${page===i?'aria-current="step"':''}><span class="num">0${i+1}</span>${t(s)}</button>`).join('')}</nav>
+ <div id="work">${[section,classification,review,decision][page]()}</div>
+ <div class="row between controls">${page?`<button class="btn" data-page="${page-1}">${icon('ArrowLeft',16)}${tr('Back','上一步')}</button>`:'<span></span>'}
+ <button class="btn primary" data-page="${(page+1)%4}">${page===3?tr('Return to start','回到起點'):t(pages[page+1])}${icon('ArrowRight',16)}</button></div></div>`;
+ $('#footer').innerHTML=`<div class="wrap bottom"><div class="row">${icon('LockKeyhole',15)}<span id="stored"></span></div><div class="row"><button class="plain" data-do="motion">${registryMotion.label()}</button> · <button class="plain" data-do="reset">${tr('Reset example','還原範例')}</button></div></div>`;
+ registryMotion.bind();save()
+}
+document.addEventListener('input',e=>{
+ let x=e.target,k=x.dataset.k;if(!k||x.tagName==='SELECT')return;
+ state[k]=x.value;save()
+});
+document.addEventListener('change',e=>{
+ let x=e.target,k=x.dataset.k;if(!k||x.tagName!=='SELECT')return;
+ if(k==='risk'){idx=Number(x.value);render();$('.riskSelect select').focus({preventScroll:true});return}
+ state[k]=Number(x.value);save();
+ if(k==='decision'){render();$('[data-k=decision]').focus({preventScroll:true});return}
+ if(k.startsWith('status')){
+ let dot=$('.active .dot');dot.className='dot d'+get(k);dot.title=t(dispositions[get(k)]);dot.setAttribute('aria-label',dot.title);
+ $('#count').textContent=(14-totals()[0])+' / 14'
+ }
+});
+document.addEventListener('click',e=>{
+ const x=e.target.closest('button');if(!x)return;
+ const d=x.dataset;
+ if(d.do==='motion'){registryMotion.toggle();return}
+ if(d.do==='language'){lang=1-lang;history.replaceState(null,'',lang?'#zh':'#en');render();return}
+ if(d.do==='reset'){if(!confirm(tr('Clear your hospital preview edits and restore the example?','要清除院內示範的編輯內容並還原範例嗎？')))return;state={};page=idx=0;render();scrollTo(0,0);return}
+ if(d.cell){[state.a,state.b]=d.cell.split(',').map(Number);render();$('[data-cell="'+d.cell+'"]').focus({preventScroll:true});return}
+ if(d.page!==undefined)page=Number(d.page);
+ else if(d.risk!==undefined){page=2;idx=Number(d.risk)}
+ else return;
+ render();
+ if(d.risk!==undefined)$('#work').scrollIntoView();else $('nav').scrollIntoView()
+});
+render();
+
+</script></body></html>
