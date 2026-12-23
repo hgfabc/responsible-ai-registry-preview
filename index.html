@@ -1060,11 +1060,11 @@ dialog.walkthrough{width:min(1000px,95vw);max-height:95vh;max-height:95dvh}
 .walkthrough .modalBody{padding:0;scrollbar-gutter:auto}
 .watch-info{padding:14px 20px 17px}
 .watch-info p{font-size:14px;line-height:1.5;margin:0 0 10px}
-.watch-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px}
+.watch-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 10px}
 .watch-steps button{justify-content:flex-start;padding:8px 10px;gap:10px;border-radius:8px;font-weight:550;font-size:14px;color:var(--teal)}
 .watch-steps button:hover{background:var(--wash)}
 .watch-steps [aria-current]{background:var(--tint);color:var(--text)}
-.watch-steps span{font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.watch-steps span{flex-shrink:0;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
 .watch-steps button:focus-visible{outline-offset:0}
 .watch-fail{margin:14px 20px;font-size:15px}
 @media(max-width:800px){
@@ -1088,6 +1088,7 @@ dialog.walkthrough{width:min(1000px,95vw);max-height:95vh;max-height:95dvh}
 .watch-choice button{font:inherit;font-size:14px;font-weight:600;padding:7px 11px;line-height:1.25;border-radius:6px;color:var(--teal);white-space:nowrap}
 .watch-choice button[aria-pressed=true]{background:var(--primary);color:white}
 .watch-choice button:hover{box-shadow:0 0 0 1px var(--primary)}
+.watch-studies{white-space:nowrap;color:var(--primary);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .watch-row #watch-language{margin:0;font-size:14px;flex:1 1 250px;color:var(--sub)}
 .nr-hospital{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:0;padding:18px 0;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
 .nr-hospital a{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:normal;color:var(--teal);font-weight:600;text-decoration:none}
@@ -1110,9 +1111,9 @@ dialog.walkthrough{width:min(1000px,95vw);max-height:95vh;max-height:95dvh}
 .watch-subtitles{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:600;font-size:14px}
 .watch-subtitles select{width:auto;min-width:108px;border:1px solid var(--line);padding:7px 9px;font:inherit;color:var(--text);cursor:pointer;background:white}
 .watch-subtitles select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-@media(max-width:800px){.watch-stage{--space:340px}}
+@media(max-width:800px){.watch-stage{--space:386px}}
 @media(max-width:620px){
- .watch-stage{--space:405px}
+ .watch-stage{--space:447px}
  .watch-caption{min-height:3.5em;padding:6px 10px}
  .watch-subtitles{gap:5px;font-size:13px}
  .watch-subtitles select{font-size:16px}
@@ -3161,7 +3162,8 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
  }
  function catalogRows(){
   const q=keyword.toLocaleLowerCase().trim();
-  const arr=[...records.values()].filter(p=>!hideSamples||!p.builtIn).sort((a,b)=>Number(!!a.builtIn)-Number(!!b.builtIn));
+  const directoryRank=p=>p.builtIn&&p.id===demoProductId?-1:Number(!!p.builtIn);
+  const arr=[...records.values()].filter(p=>!hideSamples||!p.builtIn).sort((a,b)=>directoryRank(a)-directoryRank(b));
   return arr.map(p=>{
     const ver=published(p),d=p.draft||ver.data;
     if(q&&![p.id,p.origin,asTitle(d),d.vProduct,d.vModel,d.vType,d.vPurpose,p.builtIn?workedCases[p.id].blurb:'',...(ver?[asTitle(ver.data)]:[])].join(' ').toLocaleLowerCase().includes(q))return '';
@@ -3185,34 +3187,48 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    [10, 12.35, "The model card follows the ministry’s"],
    [12.35, 14.5, "9 transparency principles."],
    [14.5, 17, "Choose “Purpose” to find “Intended use.”"],
-   [17, 18.68, "Adults use it to practice"],
-   [18.68, 21.8, "CBT exercises between visits."],
-   [21.8, 24, "It can’t replace a therapist."],
-   [24, 26.56, "Section 6 covers 14 risks."],
-   [26.56, 28.03, "Let’s look at risk 4,"],
-   [28.03, 30, "crisis detection and referral."],
-   [30, 31.72, "At signs of self-harm,"],
-   [31.72, 33.47, "it pauses the exercise,"],
-   [33.47, 35, "shows where to get help,"],
-   [35, 37, "and alerts the on-call clinician."],
-   [37, 40.5, "Does sending an alert mean someone took over?"],
-   [40.5, 44, "We tracked 80 simulated conversations."],
-   [44, 47.4, "Out of 80 cases, 78 triggered alerts."],
-   [47.4, 49.4, "76 were acknowledged."],
-   [49.4, 52, "75 had a recorded response."],
-   [52, 54.04, "5 handoffs were incomplete,"],
-   [54.04, 55.76, "so we missed our target."],
-   [55.76, 59, "Cite the report and explain the test’s limits."],
-   [59, 61.87, "Risk 8 covers emotional dependence."],
-   [61.87, 63.73, "In 24 long sessions,"],
-   [63.73, 66, "2 break reminders were missed."],
-   [66, 69.5, "If a risk doesn’t apply, explain why."],
-   [69.5, 73, "Listing a test doesn’t mean the product passed it."],
-   [73, 76.75, "Finally, check the documents and signatures."],
-   [76.75, 78.91, "Review the summary, then choose"],
-   [78.91, 82, "“Register with gaps” to save it in this browser."],
-   [82, 86, "Patients and clinicians each get their own guide."],
-   [86, 90, "Remember, registration doesn’t certify safety."]
+   [17, 21.02, "Between visits, adults practice CBT exercises"],
+   [21.02, 23.27, "assigned by their therapist."],
+   [23.27, 26, "The therapist still guides treatment."],
+   [26, 28.08, "What’s new here?"],
+   [28.08, 32, "In section 6, suppliers disclose their guardrails."],
+   [32, 34.2, "Our scoping review identified"],
+   [34.2, 36.95, "36 hazards in 6 families."],
+   [36.95, 39.15, "We grouped them into 14 risk topics"],
+   [39.15, 41, "for suppliers to address."],
+   [41, 44.66, "For each topic, suppliers explain their safeguards"],
+   [44.66, 46.48, "and how they tested them,"],
+   [46.48, 49, "or why the risk doesn’t apply."],
+   [49, 53, "Take risk 4, crisis detection, triage and referral."],
+   [53, 57.12, "First, look at the example hazard and guardrail."],
+   [57.12, 59.2, "Follow the links under each example"],
+   [59.2, 61, "to read the studies."],
+   [61, 63.52, "Those studies are examples."],
+   [63.52, 67, "Suppliers need to report tests of their own product."],
+   [67, 69.96, "The supplier says that at signs of self-harm,"],
+   [69.96, 72.01, "the assistant pauses practice,"],
+   [72.01, 73.36, "shows help options,"],
+   [73.36, 75, "and alerts a clinician."],
+   [75, 76.59, "Did anyone respond?"],
+   [76.59, 78.42, "To check, the supplier tracked"],
+   [78.42, 80.98, "80 simulated crisis conversations,"],
+   [80.98, 83, "from the first alert to follow-up."],
+   [83, 86.32, "The supplier reports 78 alerts."],
+   [86.32, 88.56, "Staff acknowledged 76,"],
+   [88.56, 92, "and recorded a response in 75 cases."],
+   [92, 94.74, "5 handoffs were incomplete."],
+   [94.74, 97.03, "The supplier missed its target."],
+   [97.03, 100, "Cite the report and explain the test’s limits."],
+   [100, 103.11, "For risk 8, emotional dependence,"],
+   [103.11, 105.79, "the supplier reports 2 missed break reminders"],
+   [105.79, 108, "in 24 long sessions."],
+   [108, 111.5, "If a risk doesn’t apply, explain why."],
+   [111.5, 115, "Listing a test doesn’t mean the product passed it."],
+   [115, 118.75, "Finally, check the documents and signatures."],
+   [118.75, 120.91, "Review the summary, then choose"],
+   [120.91, 124, "“Register with gaps” to save it in this browser."],
+   [124, 128, "Patients and clinicians each get their own guide."],
+   [128, 132, "Remember, registration doesn’t certify safety."]
  ],zh:[
    [0, 3.0, "我們用虛構的「療程間練習夥伴」，"],
    [3.0, 5, "示範怎麼登錄。"],
@@ -3220,30 +3236,45 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    [7.3, 10, "填寫產品名稱和版本。"],
    [10, 13.8, "模型卡沿用衛福部的 9 大透明性原則。"],
    [13.8, 17, "點選「介入目的」，就能找到「預定用途」。"],
-   [17, 19.4, "這個助理讓成人在回診前，"],
-   [19.4, 22.2, "練習認知行為治療的作業。"],
-   [22.2, 24, "它不能取代治療師。"],
-   [24, 26.8, "第 6 節有 14 項風險。"],
-   [26.8, 30, "先看第 4 項，危機辨識與轉介。"],
-   [30, 32.12, "當對話出現自傷警訊，"],
-   [32.12, 35.25, "系統會暫停練習、顯示求助資訊，"],
-   [35.25, 37, "再通知值班人員。"],
-   [37, 40.68, "警示送出，就代表有人接手了嗎？"],
-   [40.68, 44, "我們用 80 組模擬對話，逐一追蹤。"],
-   [44, 47.76, "80 例當中，78 例發出警示，"],
-   [47.76, 49.84, "76 例獲得確認，"],
-   [49.84, 52, "75 例有處理紀錄。"],
-   [52, 55.6, "有 5 例沒完成交接，未達標準。"],
-   [55.6, 59, "填上報告出處，說明測試限制。"],
-   [59, 61.52, "第 8 項，情感依賴。"],
-   [61.52, 63.64, "24 次長時間對話裡，"],
-   [63.64, 66, "有 2 次沒提醒使用者休息。"],
-   [66, 69.52, "不適用的風險，也要交代理由。"],
-   [69.52, 73, "有測試佐證，不代表測試都通過了。"],
-   [73, 77.04, "最後，核對文件和簽名。"],
-   [77.04, 82, "確認摘要後，就能在這個瀏覽器完成登錄。"],
-   [82, 86.12, "病人和醫療人員，都有專屬的說明書。"],
-   [86.12, 90, "記得，產品登錄不代表通過安全認證。"]
+   [17, 20.22, "兩次回診之間，成人可以用這個助理，"],
+   [20.22, 23.9, "練習治療師指定的認知行為治療作業。"],
+   [23.9, 26, "療程仍由治療師安排。"],
+   [26, 27.76, "除了模型卡，"],
+   [27.76, 32, "這個平台還新增了第 6 節「防護措施」。"],
+   [32, 33.88, "我們透過範疇式回顧，"],
+   [33.88, 36.67, "整理出 6 大類、36 項危害，"],
+   [36.67, 39.08, "再把它們整併成 14 項風險，"],
+   [39.08, 41, "方便供應商逐項揭露。"],
+   [41, 44.23, "供應商要說明採取了哪些防護措施、"],
+   [44.23, 45.88, "怎麼測試。"],
+   [45.88, 49, "如果風險不適用，也要交代理由。"],
+   [49, 53, "以第 4 項「危機辨識、分流與轉介」為例。"],
+   [53, 56.88, "先看看平台提供的危害和防護實例。"],
+   [56.88, 59.21, "點選各自下方的文獻連結，"],
+   [59.21, 61, "就能查閱相關研究。"],
+   [61, 63.45, "這些研究只供參考。"],
+   [63.45, 67, "供應商還得提出自己產品的測試佐證。"],
+   [67, 70.35, "虛構供應商說，偵測到自傷警訊時，"],
+   [70.35, 71.97, "助理會暫停練習、"],
+   [71.97, 75, "顯示求助資訊，並通知值班人員。"],
+   [75, 78.45, "警示發出後，真的有人接手嗎？"],
+   [78.45, 81.43, "這家供應商用 80 組模擬危機對話，"],
+   [81.43, 83, "追蹤每次交接。"],
+   [83, 85.5, "根據供應商的測試報告，"],
+   [85.5, 87.66, "78 例發出警示，"],
+   [87.66, 89.7, "76 例有人確認，"],
+   [89.7, 92, "75 例留下處理紀錄。"],
+   [92, 96.18, "有 5 例沒完成交接，供應商未達預設標準。"],
+   [96.18, 100, "填報時，還要列出報告出處和測試限制。"],
+   [100, 102.79, "再看第 8 項，情感依賴。"],
+   [102.79, 106.06, "供應商指出，24 次長時間對話中，"],
+   [106.06, 108, "有 2 次漏了休息提醒。"],
+   [108, 111.52, "不適用的風險，也要交代理由。"],
+   [111.52, 115, "有測試佐證，不代表測試都通過了。"],
+   [115, 119.04, "最後，核對文件和簽名。"],
+   [119.04, 124, "確認摘要後，就能在這個瀏覽器完成登錄。"],
+   [124, 128.12, "病人和醫療人員，都有專屬的說明書。"],
+   [128.12, 132, "記得，產品登錄不代表通過安全認證。"]
  ]};
  function attachSubtitles(video,language){
    const picker=modal.querySelector('[data-subtitles]');
@@ -3327,20 +3358,20 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    return cmd('walkthrough',play+'<span>'+tr('Watch demo','觀看示範')+'</span>','watch-demo','','','aria-haspopup="dialog"');
  }
  function walkthrough(start,locale=lang?'zh':'en',position=0,subtitles=locale){
-   const zh=locale==='zh',marks=[0,10,24,37,59,73,90];
-   const labels=[['New product','新增產品'],['Model card','模型卡'],['Crisis detection','危機辨識'],['Handoff test','交接測試'],['Other risks','其他風險'],['Registration and guides','登錄與說明書']];
+   const zh=locale==='zh',marks=[0, 10, 26, 49, 67, 75, 100, 115, 132];
+   const labels=[["New product", "新增產品"], ["Model card", "模型卡"], ["14 risk topics", "14 項風險"], ["Research examples", "研究實例"], ["Supplier disclosure", "供應商揭露"], ["Handoff test", "交接測試"], ["Other risks", "其他風險"], ["Registration and guides", "登錄與說明書"]];
    const title=zh?'療程間練習夥伴 · CBT 登錄示範':'BetweenSessions · CBT registration demo';
-   const src='CBT-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=7';
+   const src='CBT-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=8';
    const time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
    const info=zh?tr('Mandarin audio','國語旁白'):tr('English audio','英文旁白');
    const captions=`<label class="watch-subtitles">${tr('Subtitles','字幕')}<select data-subtitles>
     <option value="en" lang="en">English</option><option value="zh" lang="zh-Hant">繁體中文</option>
     <option value="off">${tr('Off','關閉')}</option></select></label>`;
-   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 1:30</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 1:30</button></div>`;
+   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 2:12</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 2:12</button></div>`;
    const chaptersHTML=labels.map(([en,cn],i)=>`<button type="button" data-seek="${i}"><span>${time(marks[i])}</span>${tr(en,cn)}</button>`).join('');
    show(title,`<div class="watch-stage"><video playsinline controls preload="metadata" lang="${zh?'zh-Hant':'en'}" aria-label="${esc(title)}" aria-describedby="watch-language"></video><div class="watch-caption" dir="auto"></div></div>
    <p class="watch-fail" hidden role="alert">${tr('Playback unavailable.','無法播放。')} <a href="${src}" target="_blank" rel="noopener">${tr('Open video in a new tab','在新分頁開啟影片')}</a></p>
-   <div class="watch-info"><div class="watch-row">${options}${captions}<p id="watch-language">${info} · ${tr('All data is fictional.','資料皆為虛構。')}</p></div>
+   <div class="watch-info"><div class="watch-row">${options}${captions}<p id="watch-language">${info} · ${tr('Fictional data','虛構資料')} · <a class="watch-studies" href="#forms/${locale}/vendor/6/04/product/${demoProductId}/1" target="_blank" rel="noopener">${tr('Risk 04 studies','第 04 項研究實例')} ↗</a></p></div>
    <div class="watch-steps" role="group" aria-label="${tr('Video chapters','影片章節')}">${chaptersHTML}</div></div>`,'','walkthrough');
    const v=modal.querySelector('video'),steps=[...modal.querySelectorAll('[data-seek]')];
    function mark(){
@@ -3362,6 +3393,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    v.ontimeupdate=mark;
    v.onerror=()=>{if(!v.isConnected)return;modal.querySelector('.watch-fail').hidden=false;steps.forEach(b=>b.disabled=true)};
    v.src=src;
+   modal.querySelector('.watch-studies').addEventListener('click',()=>v.pause());
    const picker=attachSubtitles(v,subtitles);
    if(position>0)v.currentTime=position;
    mark();
