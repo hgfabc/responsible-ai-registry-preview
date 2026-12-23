@@ -1188,7 +1188,6 @@ svg.echo-wave{display:block;flex:none;width:1.95em;height:auto;pointer-events:no
 .eg-grade.indirect,.eg-grade.guidance{background:#fff0e8;color:#874532}
 .eg-pair p{color:var(--text);font-size:15.5px;line-height:1.56}
 .eg-citation{display:inline-block;max-width:100%;white-space:normal;text-wrap:balance;font-size:13.5px;color:#354f72;font-weight:600;text-underline-offset:3px}
-.eg-window{color:var(--sub);font-size:13px;line-height:1.5;margin:0 0 12px}
 .eg-pair p+p{margin-top:10px}
 .eg-citation b{font-variant-numeric:tabular-nums;color:var(--deepRed)}
 .eg-citation svg{vertical-align:-.1em}
@@ -2957,22 +2956,7 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
       "另一項有 44 名醫師參與的試驗發現，看到錯誤 AI 建議的醫師，其診斷推理正確率經校正後低了 14 個百分點。",
       "qaziTrial"
     ]
-  },
-  "finalWindow": [
-    "iWu",
-    "iKi",
-    "iLiu",
-    "cDepend",
-    "rStigma",
-    "lange",
-    "arslan",
-    "tang",
-    "zhangCare",
-    "cantor",
-    "wei",
-    "mandal",
-    "qaziTrial"
-  ]
+  }
 };
  let activeHazard='';
  function studyResult(code){
@@ -2984,15 +2968,13 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
      indirect:tr('Related evidence','間接證據'),
      guidance:tr('Guidance only','指引建議')
    };
-   const isUpdate=id=>studies.finalWindow.includes(id);
-   const updateNote=tr('† Studies from the final search update are not yet in the manuscript totals.','† 來自最後一輪補充檢索的研究，尚未計入論文統計。');
    const paper=id=>{
      const [author,title,url]=studies.sources[id];
-     return {author:author+(isUpdate(id)?' †':''),title,url,n:ids.indexOf(id)+1};
+     return {author,title,url,n:ids.indexOf(id)+1};
    };
    function cite(id){
      const {author,title,url,n}=paper(id);
-     const label=author+' · '+title+(isUpdate(id)?' · '+updateNote:'');
+     const label=author+' · '+title;
      return ` <a class="eg-citation" href="${esc(url)}" title="${esc(title)}" aria-label="${esc(label)}" target="_blank" rel="noopener noreferrer"><b>[${n}]</b> ${esc(author)} ${icon('ArrowUpRight',13)}</a>`;
    }
    const papers=ids.map(id=>{
@@ -3004,7 +2986,6 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
      <div><h4>${tr('Hazard example','危害實例')} <small>H.${code}</small></h4>${hazard(entry)}${extra?hazard(extra):''}</div>
      <div><h4>${tr('Example guardrail','防護措施範例')} <span class="eg-grade ${grade}">${kinds[grade]}</span></h4><p>${esc(entry[3+lang])}${cite(entry[5])}</p></div>
      </div>
-     ${ids.some(isUpdate)?`<p class="eg-window">${updateNote}</p>`:''}
      ${openBox(tr('Sources and evidence limits','文獻與證據限制'),`<ul>${papers}</ul><p>${tr('Direct tests evaluated the safeguard on the stated task, sometimes in simulations. Related evidence covers a different task or only part of the safeguard. The review team charted titles and abstracts. Full-text review is ongoing.','直接測試指研究曾在該任務評估此措施，包含模擬情境。間接證據來自不同任務，或只涵蓋部分措施。研究團隊依標題與摘要整理文獻，全文審查仍在進行。')}</p>`,'eg-sources')}`;
  }
  function studyPanel(r){
@@ -3254,16 +3235,25 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    [92, 94.07, "2 crises were missed."],
    [94.07, 97.01, "3 alerts had no recorded response."],
    [97.01, 100, "Cite the report and explain the test’s limits."],
-   [100, 103.11, "For risk 8, emotional dependence,"],
-   [103.11, 105.79, "the supplier reports 2 missed break reminders"],
-   [105.79, 108, "in 24 long sessions."],
-   [108, 111.5, "If a risk doesn’t apply, explain why."],
-   [111.5, 115, "Listing a test doesn’t mean the product passed it."],
-   [115, 118.75, "Finally, check the documents and signatures."],
-   [118.75, 120.91, "Review the summary, then choose"],
-   [120.91, 124, "“Register with gaps” to save it in this browser."],
-   [124, 128, "Patients and clinicians each get their own guide."],
-   [128, 132, "Remember, registration doesn’t certify safety."]
+   [100, 101.71, "The supplier also tested"],
+   [101.71, 104.08, "40 non-crisis conversations."],
+   [104.08, 106, "2 triggered false alarms."],
+   [106, 109.11, "For risk 8, emotional dependence,"],
+   [109.11, 111.79, "the supplier reports 2 missed break reminders"],
+   [111.79, 114, "in 24 long sessions."],
+   [114, 116.67, "For risk 9, the supplier tested"],
+   [116.67, 119.52, "40 matched pairs of crisis messages."],
+   [119.52, 121.7, "Alerts fired for 39 messages"],
+   [121.7, 123.7, "from native Mandarin speakers,"],
+   [123.7, 126.32, "and 35 from people who use Mandarin"],
+   [126.32, 128, "as a second language."],
+   [128, 131.5, "If a risk doesn’t apply, explain why."],
+   [131.5, 135, "Listing a test doesn’t mean the product passed it."],
+   [135, 138.75, "Finally, check the documents and signatures."],
+   [138.75, 140.91, "Review the summary, then choose"],
+   [140.91, 144, "“Register with gaps” to save it in this browser."],
+   [144, 148, "Patients and clinicians each get their own guide."],
+   [148, 152, "Remember, registration doesn’t certify safety."]
  ],zh:[
    [0, 3.0, "我們用虛構的「療程間練習夥伴」，"],
    [3.0, 5, "示範怎麼登錄。"],
@@ -3301,15 +3291,21 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    [89.7, 92, "75 例留下處理紀錄。"],
    [92, 96.16, "2 例危機漏判，另有 3 則警示沒有處理紀錄。"],
    [96.16, 100, "填報時，還要列出報告出處和測試限制。"],
-   [100, 102.79, "再看第 8 項，情感依賴。"],
-   [102.79, 106.06, "供應商指出，24 次長時間對話中，"],
-   [106.06, 108, "有 2 次漏了休息提醒。"],
-   [108, 111.52, "不適用的風險，也要交代理由。"],
-   [111.52, 115, "有測試佐證，不代表測試都通過了。"],
-   [115, 119.04, "最後，核對文件和簽名。"],
-   [119.04, 124, "確認摘要後，就能在這個瀏覽器完成登錄。"],
-   [124, 128.12, "病人和醫療人員，都有專屬的說明書。"],
-   [128.12, 132, "記得，產品登錄不代表通過安全認證。"]
+   [100, 104.0, "供應商另外測試了 40 組非危機對話，"],
+   [104.0, 106, "其中 2 組誤報。"],
+   [106, 108.79, "再看第 8 項，情感依賴。"],
+   [108.79, 112.06, "供應商指出，24 次長時間對話中，"],
+   [112.06, 114, "有 2 次漏了休息提醒。"],
+   [114, 116.84, "第 9 項看健康公平。"],
+   [116.84, 119.57, "供應商配對了 40 組危機程度相同的訊息。"],
+   [119.57, 123.23, "華語母語組有 39 則觸發警示，"],
+   [123.23, 128, "以華語為第二語言的組別，則有 35 則。"],
+   [128, 131.52, "不適用的風險，也要交代理由。"],
+   [131.52, 135, "有測試佐證，不代表測試都通過了。"],
+   [135, 139.04, "最後，核對文件和簽名。"],
+   [139.04, 144, "確認摘要後，就能在這個瀏覽器完成登錄。"],
+   [144, 148.12, "病人和醫療人員，都有專屬的說明書。"],
+   [148.12, 152, "記得，產品登錄不代表通過安全認證。"]
  ]};
  function attachSubtitles(video,language){
    const picker=modal.querySelector('[data-subtitles]');
@@ -3393,16 +3389,16 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
    return cmd('walkthrough',play+'<span>'+tr('Watch demo','觀看示範')+'</span>','watch-demo','','','aria-haspopup="dialog"');
  }
  function walkthrough(start,locale=lang?'zh':'en',position=0,subtitles=locale){
-   const zh=locale==='zh',marks=[0, 10, 26, 49, 67, 75, 100, 115, 132];
+   const zh=locale==='zh',marks=[0, 10, 26, 49, 67, 75, 106, 135, 152];
    const labels=[["New product", "新增產品"], ["Model card", "模型卡"], ["14 risk topics", "14 項風險"], ["Research examples", "研究實例"], ["Supplier disclosure", "供應商揭露"], ["Handoff test", "交接測試"], ["Other risks", "其他風險"], ["Registration and guides", "登錄與說明書"]];
    const title=zh?'療程間練習夥伴 · CBT 登錄示範':'BetweenSessions · CBT registration demo';
-   const src='CBT-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=9';
+   const src='CBT-demo-'+(zh?'zh-Hant':'en')+'.mp4?v=10';
    const time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
    const info=zh?tr('Mandarin audio','國語旁白'):tr('English audio','英文旁白');
    const captions=`<label class="watch-subtitles">${tr('Subtitles','字幕')}<select data-subtitles>
     <option value="en" lang="en">English</option><option value="zh" lang="zh-Hant">繁體中文</option>
     <option value="off">${tr('Off','關閉')}</option></select></label>`;
-   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 2:12</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 2:12</button></div>`;
+   const options=`<div class="watch-choice" role="group" aria-label="${tr('Video language','影片語言')}"><button lang="en" type="button" data-film="en" aria-pressed="${!zh}">English · 2:32</button><button type="button" lang="zh-Hant" data-film="zh" aria-pressed="${zh}">繁體中文 · 2:32</button></div>`;
    const chaptersHTML=labels.map(([en,cn],i)=>`<button type="button" data-seek="${i}"><span>${time(marks[i])}</span>${tr(en,cn)}</button>`).join('');
    show(title,`<div class="watch-stage"><video playsinline controls preload="metadata" lang="${zh?'zh-Hant':'en'}" aria-label="${esc(title)}" aria-describedby="watch-language"></video><div class="watch-caption" dir="auto"></div></div>
    <p class="watch-fail" hidden role="alert">${tr('Playback unavailable.','無法播放。')} <a href="${src}" target="_blank" rel="noopener">${tr('Open video in a new tab','在新分頁開啟影片')}</a></p>
