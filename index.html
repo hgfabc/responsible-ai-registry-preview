@@ -1263,6 +1263,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --><script>
+// Legacy links, including slide links, keep the selected language and section.
+function useOriginalRegistry() {
+  if (location.hostname !== 'hgfabc.github.io') return true;
+  if (new URLSearchParams(location.search).get('legacy') === '1') return true;
+  // Locally authored records belong to this browser origin. Keep their direct links here.
+  if (/^#forms\/.+\/product\/(?!EX-)[A-Z0-9-]+(?:\/\d+)?$/.test(location.hash)) return true;
+  return false;
+}
+if (!useOriginalRegistry()) {
+  location.replace('https://responsible-genai.github.io/registry/' + location.search + location.hash);
+} else {
+  // The previous version remains available at ?legacy=1 for browser-local drafts and exports.
+  (() => {
 // EchoNote's 15-bar waveform mark.
 const echoMark=`<svg class="echo-wave" aria-hidden="true" focusable="false" viewBox="0 0 164 100" fill="none" stroke="#395371" stroke-width="6" stroke-linecap="round">${[14,26,44,21,33,76,57,31,45,68,36,22,32,12,22].map((v,i)=>{
   const h=v*.54*.94;
@@ -3850,4 +3863,6 @@ const scribeExample={"vProduct":["EchoNote Ambient Scribe","聽記 Ambient Scrib
 
 })();
 render();
+  })();
+}
 </script></body></html>

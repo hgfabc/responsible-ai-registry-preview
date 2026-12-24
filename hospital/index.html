@@ -149,6 +149,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --><script>
+// Legacy links, including slide links, keep the selected language and section.
+function useOriginalRegistry() {
+  if (location.hostname !== 'hgfabc.github.io') return true;
+  if (new URLSearchParams(location.search).get('legacy') === '1') return true;
+  return false;
+}
+if (!useOriginalRegistry()) {
+  location.replace('https://responsible-genai.github.io/registry/hospital/' + location.search + location.hash);
+} else {
+  // The previous version remains available at ?legacy=1 for browser-local drafts and exports.
+  (() => {
 'use strict';
 const key='responsible-genai.hospital-preview.v1', $=s=>document.querySelector(s),modal=$('#modal');
 // EchoNote's 15-bar mark follows the waveform from the bilingual walkthrough.
@@ -976,4 +987,6 @@ document.addEventListener('click',e=>{
 });
 render();
 
+  })();
+}
 </script></body></html>
